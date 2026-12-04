@@ -1,23 +1,56 @@
-import { useSearchParams } from "react-router-dom";
+
+import {
+  useSearchParams,
+  useNavigate,
+} from "react-router-dom";
+
+import { useState } from "react";
+
 import ModelViewer from "../viewer/ModelViewer";
+
+import "../styles/StudioPage.css";
 
 export default function Studio() {
   const [params] = useSearchParams();
 
-  const modelUrl =
-    params.get("model") ||
-    "/models/household/Telescope.glb";
+  const navigate = useNavigate();
+
+  const [error, setError] = useState("");
 
   return (
-    <section
-      className="morphix-studio-page"
-      style={{
-        width: "100%",
-        minWidth: 0,
-        minHeight: 0,
-      }}
-    >
-      <ModelViewer modelUrl={modelUrl} />
+    <section className="mx-studio-page">
+
+      <ModelViewer
+        modelUrl={
+          params.get("model") ||
+          "/models/household/Telescope.glb"
+        }
+        onGenerate={() =>
+          navigate("/app/creation")
+        }
+        onError={(error) =>
+          setError(
+            String(error?.message || error)
+          )
+        }
+      />
+
+      {error && (
+        <div
+          role="alert"
+          className="mx-studio-page-error"
+        >
+          {error}
+
+          <button
+            onClick={() => setError("")}
+            aria-label="Dismiss error"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
     </section>
   );
 }
