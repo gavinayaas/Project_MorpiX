@@ -1887,3 +1887,62 @@
     transition: none;
   }
 }
+
+/* MORPHIX ORANGE ARROW CURSOR */
+
+.mxd-custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 17px;
+  height: 23px;
+  z-index: 999999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+  will-change: transform;
+}
+
+.mxd-custom-cursor svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.2s ease;
+  filter:
+    drop-shadow(0 3px 3px rgba(0,0,0,0.25))
+    drop-shadow(0 0 9px rgba(255,101,8,0.55));
+}
+
+.mxd-custom-cursor path {
+  fill: #ff6508;
+  stroke: #ffffff;
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+}
+
+.mxd-custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.mxd-custom-cursor.is-hover svg {
+  transform: scale(1.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mxd-shell,
+  .mxd-shell * {
+    cursor: none !important;
+  }
+
+  .mxd-shell input,
+  .mxd-shell textarea,
+  .mxd-shell [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .mxd-custom-cursor {
+    display: none;
+  }
+}
