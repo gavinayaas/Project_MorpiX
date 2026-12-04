@@ -1,0 +1,293 @@
+
+/* ==========================================
+   MORPHIX — COMPACT PROFESSIONAL STUDIO
+========================================== */
+
+.mxd-shell .mxd-main:has(.mx-studio-page) {
+  padding: 12px !important;
+  min-width: 0;
+}
+
+.mx-studio-page {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+/* Workspace dimensions */
+
+.mx-studio-page .mx-workspace {
+  --mx-rail-width: 64px;
+  --mx-inspector-width: 270px;
+  --mx-header-height: 56px;
+
+  min-width: 0;
+  min-height: 0;
+
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Compact header */
+
+.mx-studio-page .mx-workspace .mx-studio-header {
+  position: relative;
+  top: auto;
+
+  min-height: 56px;
+
+  padding: 8px 14px;
+  gap: 10px;
+}
+
+/* Remove duplicate branding */
+
+.mx-studio-page .mx-studio-brand,
+.mx-studio-page .mxw-header-divider {
+  display: none;
+}
+
+/* Main layout */
+
+.mx-studio-page .mx-workspace .mx-studio-layout {
+  gap: 10px;
+  padding: 10px;
+  align-items: start;
+}
+
+/* Tool navigation */
+
+.mx-studio-page .mx-workspace .mx-studio-rail {
+  position: relative;
+  top: auto;
+
+  min-width: 0;
+  width: 100%;
+
+  max-height: calc(100dvh - 155px);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+
+  padding: 5px;
+  gap: 4px;
+}
+
+.mx-studio-page .mx-workspace .mx-rail-button {
+  min-height: 44px;
+  width: 100%;
+
+  padding: 6px 2px;
+  gap: 3px;
+}
+
+.mx-studio-page .mx-workspace .mx-rail-button small {
+  font-size: 9px;
+}
+
+/* Central workspace */
+
+.mx-studio-page .mx-workspace .mx-studio-main {
+  min-width: 0;
+  padding: 0;
+  gap: 10px;
+}
+
+.mx-studio-page .mxw-workspace-heading {
+  padding: 0;
+  gap: 8px;
+}
+
+.mx-studio-page .mxw-workspace-heading h1 {
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.mx-studio-page .mxw-workspace-heading p {
+  font-size: 11px;
+  margin: 3px 0 0;
+}
+
+/* Expanded 3D viewport */
+
+.mx-studio-page .mx-workspace .mxw-model-viewport {
+  height: calc(100dvh - 220px);
+  min-height: 380px;
+  max-height: none;
+}
+
+.mx-studio-page .mx-workspace .mx2-canvas {
+  width: 100% !important;
+  height: 100% !important;
+
+  min-height: 0 !important;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+/* Independent inspector */
+
+.mx-studio-page .mx-workspace .mx-studio-inspector {
+  min-width: 0;
+
+  max-height: calc(100dvh - 155px);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 10px;
+
+  scrollbar-width: thin;
+}
+
+.mx-studio-page .mx-premium-viewer-panel {
+  padding: 0;
+  gap: 10px;
+}
+
+/* Two-column toolbar */
+
+.mx-studio-page
+.mx-workspace
+.mx-premium-viewer-panel
+.mx2-toolbar {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 7px;
+  padding: 10px;
+}
+
+.mx-studio-page .mx-workspace .mx2-toolbar > button,
+.mx-studio-page .mx-workspace .mx2-toolbar > select {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+
+  padding: 6px;
+
+  font-size: 11px;
+  white-space: normal;
+}
+
+.mx-studio-page .mx-workspace .mx2-toolbar > label,
+.mx-studio-page
+.mx-workspace
+.mx2-toolbar > input[type="range"] {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.mx-studio-page .mx-workspace .mx2-toolbar > select {
+  grid-column: 1 / -1;
+}
+
+/* Neutral secondary buttons */
+
+.mx-studio-page
+.mx-workspace
+.mx2-toolbar > button:not(.mx2-save-version) {
+  background: var(--mx-surface-secondary, #f5f6f8);
+
+  color: var(--mx-text, #18212e);
+
+  border: 1px solid var(--mx-border, #e5e8ed);
+
+  box-shadow: none;
+}
+
+.mx-studio-page
+.mx-workspace
+.mx2-toolbar > button[aria-pressed="true"] {
+  background: #ff650822;
+  color: #ff6508;
+  border-color: #ff6508;
+}
+
+/* Error notification */
+
+.mx-studio-page-error {
+  position: fixed;
+
+  bottom: 20px;
+  right: 20px;
+
+  z-index: 1000;
+
+  background: #fff0e5;
+  color: #a54b12;
+
+  padding: 14px;
+  border-radius: 12px;
+
+  max-width: 90vw;
+}
+
+.mx-studio-page-error button {
+  margin-left: 12px;
+
+  border: 0;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+/* Prevent horizontal overflow */
+
+.mxd-shell,
+.mxd-shell .mxd-workspace,
+.mxd-shell .mxd-main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mxd-shell .mxd-topbar {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.mxd-shell .mxd-topbar-actions {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+/* Responsive workspace */
+
+@media (max-width: 1200px) {
+  .mx-studio-page .mx-workspace {
+    --mx-inspector-width: 240px;
+    --mx-rail-width: 58px;
+  }
+}
+
+@media (max-width: 800px) {
+  .mx-studio-page
+  .mx-workspace
+  .mxw-model-viewport {
+    height: 55vh;
+    min-height: 320px;
+  }
+
+  .mx-studio-page
+  .mx-workspace
+  .mx-studio-inspector {
+    max-height: 420px;
+  }
+
+  .mx-studio-page
+  .mx-workspace
+  .mx-studio-header {
+    flex-wrap: wrap;
+  }
+}
