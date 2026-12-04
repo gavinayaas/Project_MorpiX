@@ -12,3 +12,11 @@ backend/outputs/
 *.db
 *.sqlite*
 *.log
+
+# MorphiX AI environment
+backend/.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
