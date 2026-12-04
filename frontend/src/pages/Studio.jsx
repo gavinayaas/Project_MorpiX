@@ -1,1 +1,56 @@
-import {useState,useEffect} from 'react';import {useSearchParams} from 'react-router-dom';import Frame,{Notice} from '../components/modules/ModuleFrame';import ModelViewer from '../viewer/ModelViewer';export default function Studio(){const [p]=useSearchParams();const [local,setLocal]=useState(null),[gesture,setGesture]=useState(false),[voice,setVoice]=useState(false),[error,setError]=useState('');useEffect(()=>()=>{if(local)URL.revokeObjectURL(local)},[local]);const url=local||p.get('model')||'/models/household/Telescope.glb';return <Frame title="3D Studio" description="Interactive model workspace"><div className="mx-tools"><input type="file" accept=".glb" onChange={e=>{if(e.target.files[0])setLocal(URL.createObjectURL(e.target.files[0]))}}/><button onClick={()=>setGesture(!gesture)}>Gesture {gesture?'on':'off'}</button><button onClick={()=>setVoice(!voice)}>Voice {voice?'on':'off'}</button></div><div className="mx-view"><ModelViewer modelUrl={url} gestureEnabled={gesture} voiceEnabled={voice} onError={e=>setError(String(e?.message||e))} onGenerate={()=>setError('Open AI Creation Studio to generate.')} onDownload={()=>setError('Export integration pending.')}/></div>{error&&<Notice>{error}</Notice>}</Frame>}
+
+import {
+  useSearchParams,
+  useNavigate,
+} from "react-router-dom";
+
+import { useState } from "react";
+
+import ModelViewer from "../viewer/ModelViewer";
+
+import "../styles/StudioPage.css";
+
+export default function Studio() {
+  const [params] = useSearchParams();
+
+  const navigate = useNavigate();
+
+  const [error, setError] = useState("");
+
+  return (
+    <section className="mx-studio-page">
+
+      <ModelViewer
+        modelUrl={
+          params.get("model") ||
+          "/models/household/Telescope.glb"
+        }
+        onGenerate={() =>
+          navigate("/app/creation")
+        }
+        onError={(error) =>
+          setError(
+            String(error?.message || error)
+          )
+        }
+      />
+
+      {error && (
+        <div
+          role="alert"
+          className="mx-studio-page-error"
+        >
+          {error}
+
+          <button
+            onClick={() => setError("")}
+            aria-label="Dismiss error"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
+    </section>
+  );
+}

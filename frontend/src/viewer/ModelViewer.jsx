@@ -488,6 +488,7 @@ const initialSettings = {
 ========================================= */
 
 export default function ModelViewer({
+  initialModule = "viewer",
   modelUrl: externalModelUrl,
   gestureEnabled = false,
   voiceEnabled = false,
@@ -554,7 +555,8 @@ export default function ModelViewer({
 
   const [sceneContext, setSceneContext] = useState(null);
 
-  const [activeModule, setActiveModule] = useState("viewer");
+ const [activeModule, setActiveModule] =
+  useState(initialModule);
 
   const [workspacePreferences, setWorkspacePreferences] = useState({
     theme: "dark",
@@ -569,9 +571,10 @@ export default function ModelViewer({
     ? PERFORMANCE_PROFILES.performance
     : PERFORMANCE_PROFILES.balanced;
 
-  const [modules, setModules] = useState({
-    ...DEFAULT_MODULE_STATE,
-  });
+ const [modules, setModules] = useState({
+  ...DEFAULT_MODULE_STATE,
+  editing: initialModule === "editing",
+});
 
   const [grabSettings, setGrabSettings] = useState({
     ...DEFAULT_GRAB_SETTINGS,
