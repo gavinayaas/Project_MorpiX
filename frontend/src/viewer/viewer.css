@@ -1,0 +1,1325 @@
+/* =========================================
+   MORPHIX - ADVANCED 3D VIEWER
+   Orange + White Premium Theme
+========================================= */
+
+.mx2-viewer {
+  --mx-orange: #ff6508;
+  --mx-orange-dark: #e95500;
+  --mx-orange-light: #fff0e4;
+  --mx-background: #f8f9fc;
+  --mx-surface: #ffffff;
+  --mx-border: #e8e9ed;
+  --mx-text: #202632;
+  --mx-muted: #858b98;
+
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  color: var(--mx-text);
+  background: var(--mx-background);
+  border: 1px solid var(--mx-border);
+  border-radius: 22px;
+  font-family: inherit;
+  box-sizing: border-box;
+  animation: mxViewerEnter 0.5s ease;
+}
+
+.mx2-viewer *,
+.mx2-viewer *::before,
+.mx2-viewer *::after {
+  box-sizing: border-box;
+}
+
+@keyframes mxViewerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   COMMON BUTTONS
+========================================= */
+
+.mx2-viewer button,
+.mx2-viewer select {
+  min-height: 38px;
+  padding: 9px 13px;
+  border: 1px solid var(--mx-border);
+  border-radius: 10px;
+  background: var(--mx-surface);
+  color: var(--mx-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mx2-viewer button:hover:not(:disabled),
+.mx2-viewer select:hover {
+  color: var(--mx-orange);
+  border-color: #ffc49e;
+  background: #fff8f3;
+  box-shadow: 0 4px 12px rgba(255, 101, 8, 0.08);
+}
+
+.mx2-viewer button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.mx2-viewer button[aria-pressed="true"] {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff8a35, #ff6508);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(255, 101, 8, 0.2);
+}
+
+.mx2-viewer button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mx2-viewer button:focus-visible,
+.mx2-viewer select:focus-visible,
+.mx2-viewer input:focus-visible {
+  outline: 2px solid var(--mx-orange);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   TOP TOOLBAR
+========================================= */
+
+.mx2-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  padding: 14px;
+  margin-bottom: 16px;
+
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--mx-border);
+  border-radius: 16px;
+
+  box-shadow: 0 5px 20px rgba(31, 41, 55, 0.035);
+}
+
+.mx2-toolbar button,
+.mx2-toolbar select {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.mx2-toolbar select {
+  padding-right: 24px;
+  max-width: 180px;
+}
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
+
+.mx2-workspace {
+  display: grid;
+  grid-template-columns:
+    minmax(155px, 0.8fr)
+    minmax(0, 3fr)
+    minmax(190px, 1fr);
+
+  gap: 14px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* =========================================
+   LEFT PANEL - SCENE HIERARCHY
+========================================= */
+
+.mx2-hierarchy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+  max-height: 680px;
+  overflow-y: auto;
+
+  padding: 16px;
+  background: var(--mx-surface);
+  border: 1px solid var(--mx-border);
+  border-radius: 16px;
+}
+
+.mx2-hierarchy h3,
+.mx2-properties h3 {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+  color: var(--mx-text);
+}
+
+.mx2-hierarchy h3:not(:first-child),
+.mx2-properties h3:not(:first-child) {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--mx-border);
+}
+
+.mx2-hierarchy button {
+  width: 100%;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mx2-hierarchy small {
+  display: block;
+  color: var(--mx-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CENTER - 3D VIEWPORT
+========================================= */
+
+.mx2-canvas {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+  height: clamp(480px, 65vh, 680px);
+
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #f1dfd0;
+
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #ffffff 0%,
+    #fff7ef 45%,
+    #f6eee6 100%
+  );
+
+  box-shadow:
+    inset 0 0 40px rgba(255, 101, 8, 0.025),
+    0 6px 24px rgba(31, 41, 55, 0.04);
+}
+
+.mx2-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+.mx2-canvas::before {
+  content: "MORPHIX / 3D WORKSPACE";
+
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #a18b7c;
+
+  pointer-events: none;
+}
+
+.mx2-canvas::after {
+  content: "Drag to rotate • Scroll to zoom • Right drag to pan";
+
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+
+  max-width: 90%;
+  padding: 9px 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+
+  color: #82776d;
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   RIGHT PANEL - MODEL PROPERTIES
+========================================= */
+
+.mx2-properties {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  min-width: 0;
+  max-height: 680px;
+  overflow-y: auto;
+
+  padding: 16px;
+  background: var(--mx-surface);
+  border: 1px solid var(--mx-border);
+  border-radius: 16px;
+}
+
+.mx2-properties button {
+  width: 100%;
+}
+
+.mx2-properties label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 10px 0;
+  color: #626977;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   SLIDER CONTROLS
+========================================= */
+
+.mx2-viewer input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 100%;
+  height: 6px;
+  margin: 8px 0;
+
+  border: none;
+  border-radius: 20px;
+  background: #e9e9ee;
+  cursor: pointer;
+}
+
+.mx2-viewer input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 17px;
+  height: 17px;
+
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--mx-orange);
+
+  box-shadow: 0 2px 8px rgba(255, 101, 8, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.mx2-viewer input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.mx2-viewer input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: var(--mx-orange);
+
+  box-shadow: 0 2px 8px rgba(255, 101, 8, 0.35);
+}
+
+/* =========================================
+   COLOR PICKER
+========================================= */
+
+.mx2-viewer input[type="color"] {
+  width: 100%;
+  height: 40px;
+
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid var(--mx-border);
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+.mx2-viewer input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.mx2-viewer input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 6px;
+}
+
+.mx2-viewer input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: 6px;
+}
+
+/* =========================================
+   GESTURE AND VOICE INTERACTION PANEL
+========================================= */
+
+.mx2-interaction {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+  gap: 16px;
+
+  margin-top: 16px;
+  padding: 16px;
+
+  border: 1px solid var(--mx-border);
+  border-radius: 16px;
+  background: var(--mx-surface);
+}
+
+.mx2-interaction > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mx2-interaction video {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+
+  object-fit: contain;
+  background: #202632;
+  border-radius: 14px;
+}
+
+/* =========================================
+   MEASUREMENT RESULT
+========================================= */
+
+.mx2-measurement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 16px;
+  padding: 16px 20px;
+
+  background: linear-gradient(135deg, #fff7ed, #ffeddc);
+
+  border: 1px solid #ffd0ae;
+  border-left: 4px solid var(--mx-orange);
+  border-radius: 12px;
+
+  color: #b84c06;
+  font-size: 14px;
+  font-weight: 650;
+
+  animation: mxViewerEnter 0.25s ease;
+}
+
+.mx2-measurement::before {
+  content: "↔";
+  font-size: 24px;
+  color: var(--mx-orange);
+}
+
+/* =========================================
+   MODEL STATISTICS
+========================================= */
+
+.mx2-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.mx2-stats > div {
+  position: relative;
+  overflow: hidden;
+
+  min-width: 0;
+  min-height: 100px;
+  padding: 18px;
+
+  border: 1px solid var(--mx-border);
+  border-radius: 15px;
+  background: var(--mx-surface);
+
+  box-shadow: 0 4px 15px rgba(31, 41, 55, 0.025);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.mx2-stats > div::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(90deg, #ff6508, #ffbd89);
+}
+
+.mx2-stats > div:hover {
+  transform: translateY(-3px);
+  border-color: #ffd0ae;
+
+  box-shadow: 0 8px 24px rgba(255, 101, 8, 0.08);
+}
+
+.mx2-stats small {
+  display: block;
+  margin-bottom: 12px;
+
+  color: var(--mx-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.mx2-stats strong {
+  display: block;
+
+  color: var(--mx-text);
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -0.7px;
+
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   STATUS AND ERROR MESSAGES
+========================================= */
+
+.mx2-viewer p[role="status"] {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+
+  color: #166534;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mx2-viewer p[role="alert"] {
+  margin: 20px;
+  padding: 18px;
+
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 12px;
+
+  color: #be123c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   CUSTOM SCROLLBAR
+========================================= */
+
+.mx2-hierarchy,
+.mx2-properties {
+  scrollbar-width: thin;
+  scrollbar-color: #ffd1b1 transparent;
+}
+
+.mx2-hierarchy::-webkit-scrollbar,
+.mx2-properties::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mx2-hierarchy::-webkit-scrollbar-track,
+.mx2-properties::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mx2-hierarchy::-webkit-scrollbar-thumb,
+.mx2-properties::-webkit-scrollbar-thumb {
+  background: #ffd1b1;
+  border-radius: 20px;
+}
+
+/* =========================================
+   FULLSCREEN MODE
+========================================= */
+
+.mx2-viewer:fullscreen {
+  width: 100vw;
+  height: 100vh;
+
+  padding: 20px;
+  border: none;
+  border-radius: 0;
+
+  overflow-y: auto;
+  background: #f8f9fc;
+}
+
+.mx2-viewer:fullscreen .mx2-workspace {
+  grid-template-columns:
+    200px
+    minmax(0, 1fr)
+    240px;
+}
+
+.mx2-viewer:fullscreen .mx2-canvas {
+  height: calc(100vh - 170px);
+  min-height: 400px;
+}
+
+.mx2-viewer:fullscreen .mx2-hierarchy,
+.mx2-viewer:fullscreen .mx2-properties {
+  max-height: calc(100vh - 170px);
+}
+
+/* =========================================
+   RESPONSIVE - SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1250px) {
+  .mx2-workspace {
+    grid-template-columns:
+      150px
+      minmax(0, 1fr)
+      180px;
+
+    gap: 10px;
+  }
+
+  .mx2-hierarchy,
+  .mx2-properties {
+    padding: 12px;
+  }
+
+  .mx2-toolbar {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .mx2-toolbar button,
+  .mx2-toolbar select {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+  .mx2-workspace,
+  .mx2-viewer:fullscreen .mx2-workspace {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+  }
+
+  .mx2-canvas {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    height: 520px;
+  }
+
+  .mx2-hierarchy,
+  .mx2-properties {
+    max-height: 350px;
+  }
+
+  .mx2-stats {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .mx2-viewer {
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .mx2-workspace,
+  .mx2-viewer:fullscreen .mx2-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mx2-canvas {
+    height: 400px;
+    min-height: 320px;
+  }
+
+  .mx2-toolbar {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .mx2-toolbar button,
+  .mx2-toolbar select {
+    flex: 1 1 auto;
+    min-height: 36px;
+  }
+
+  .mx2-hierarchy,
+  .mx2-properties {
+    max-height: 320px;
+  }
+
+  .mx2-interaction {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .mx2-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mx2-stats strong {
+    font-size: 18px;
+  }
+
+  .mx2-canvas::before {
+    font-size: 8px;
+    top: 12px;
+    left: 12px;
+  }
+
+  .mx2-canvas::after {
+    font-size: 9px;
+    width: max-content;
+    max-width: 90%;
+  }
+
+  .mx2-viewer:fullscreen {
+    padding: 10px;
+  }
+
+  .mx2-viewer:fullscreen .mx2-canvas {
+    height: 60vh;
+    min-height: 300px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mx2-viewer,
+  .mx2-viewer *,
+  .mx2-viewer *::before,
+  .mx2-viewer *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   MORPHIX ADVANCED MODULE WORKSPACE
+========================================= */
+
+.mx2-advanced-modules {
+  position: relative;
+  isolation: isolate;
+  padding: 28px;
+  margin-top: 24px;
+  border: 1px solid rgba(255, 101, 8, 0.12);
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(255, 101, 8, 0.08),
+      transparent 45%
+    ),
+    linear-gradient(145deg, #ffffff, #f7f8fa);
+  box-shadow:
+    0 20px 60px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: mxModuleReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mx2-module-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.mx2-module-heading h2 {
+  margin: 0 0 5px;
+  color: #15171c;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.mx2-module-heading p {
+  margin: 0;
+  color: #777e8c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mx2-module-indicator {
+  position: relative;
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ff6508;
+  box-shadow: 0 0 18px rgba(255, 101, 8, 0.65);
+}
+
+.mx2-module-indicator::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid #ff6508;
+  border-radius: 50%;
+  animation: mxModulePulse 2.4s infinite;
+}
+
+.mx2-module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+
+.mx2-module-grid > * {
+  min-width: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+  animation: mxModuleReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mx2-module-grid > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.mx2-module-grid > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.mx2-module-grid > *:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.mx2-module-grid > *:nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.mx2-module-grid > *:nth-child(6) {
+  animation-delay: 300ms;
+}
+
+@media (hover: hover) {
+  .mx2-module-grid > *:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.09);
+  }
+}
+
+@keyframes mxModuleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mxModulePulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .mx2-module-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .mx2-advanced-modules {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .mx2-module-heading h2 {
+    font-size: 20px;
+  }
+
+  .mx2-module-grid {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx2-advanced-modules,
+  .mx2-module-grid > *,
+  .mx2-module-indicator::after {
+    animation: none;
+    transition: none;
+  }
+
+  .mx2-module-grid > *:hover {
+    transform: none;
+  }
+}
+
+/* COLLABORATION WORKSPACE */
+
+.mx2-module-grid > .mx-collaboration-panel {
+  grid-column: 1 / -1;
+  animation: mxCollaborationEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mx2-canvas {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+@keyframes mxCollaborationEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx2-module-grid > .mx-collaboration-panel {
+    animation: none;
+  }
+}
+
+/* =========================================
+   MORPHIX SCENE VERSION CONTROL
+========================================= */
+
+.mx2-module-grid > .mx-scene-history-panel {
+  grid-column: 1 / -1;
+
+  animation: mxHistoryReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mx2-toolbar .mx2-save-version {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 101, 8, 0.35);
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #ff8b35, #ff6508, #ed4c00);
+
+  color: #ffffff;
+  font-weight: 700;
+  overflow: hidden;
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 20px rgba(255, 101, 8, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mx2-save-version::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.35),
+    transparent 75%
+  );
+
+  transform: translateX(-150%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.mx2-save-version:hover::before {
+  transform: translateX(150%);
+}
+
+.mx2-toolbar .mx2-save-version:hover:not(:disabled) {
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 32px rgba(255, 101, 8, 0.35);
+}
+
+.mx2-save-version:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.mx2-save-version:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mx2-save-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+
+  animation: mxSavePulse 2s ease-in-out infinite;
+}
+
+@keyframes mxSavePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes mxHistoryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx2-save-indicator,
+  .mx2-module-grid > .mx-scene-history-panel {
+    animation: none;
+  }
+
+  .mx2-save-version,
+  .mx2-save-version::before {
+    transition: none;
+  }
+}
+
+/* =========================================
+   MORPHIX IMMERSIVE STUDIO INTEGRATION
+========================================= */
+
+.mx-studio-shell .mx2-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mx-studio-shell .mx2-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+  touch-action: none;
+}
+
+.mx-studio-shell .mx2-properties,
+.mx-studio-shell .mx2-hierarchy {
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mx-studio-shell .mx2-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.mx-studio-shell .mx2-toolbar button,
+.mx-studio-shell .mx2-toolbar select {
+  min-height: 38px;
+  border-radius: 10px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mx-studio-shell .mx2-toolbar button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 101, 8, 0.16);
+}
+
+.mx-studio-shell .mx2-toolbar button[aria-pressed="true"] {
+  color: #ff6508;
+  background: rgba(255, 101, 8, 0.12);
+  border-color: rgba(255, 101, 8, 0.3);
+}
+
+.mx-studio-shell .mx2-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+}
+
+.mx-studio-shell .mx2-stats > div {
+  min-width: 0;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(128, 128, 128, 0.14);
+  background: rgba(128, 128, 128, 0.04);
+  transition: transform 0.3s ease;
+}
+
+.mx-studio-shell .mx2-stats > div:hover {
+  transform: translateY(-3px);
+}
+
+.mx-studio-shell .mx2-stats strong {
+  overflow-wrap: anywhere;
+}
+
+.mx-studio-shell .mx2-measurement {
+  position: absolute;
+  bottom: 85px;
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 14px;
+  color: #ffffff;
+  background: rgba(15, 17, 23, 0.85);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 101, 8, 0.3);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .mx-studio-shell .mx2-canvas {
+    min-height: 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-studio-shell .mx2-toolbar button,
+  .mx-studio-shell .mx2-stats > div {
+    transition: none;
+  }
+
+  .mx-studio-shell .mx2-toolbar button:hover,
+  .mx-studio-shell .mx2-stats > div:hover {
+    transform: none;
+  }
+}
+/* Premium workspace integration */
+.morphix-studio-root {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  isolation: isolate;
+}
+.mx-studio-shell .mx2-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.mx-premium-viewer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px;
+  animation: mxPanelEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mx-studio-shell .mx2-toolbar,
+.mx-studio-shell .mx2-properties,
+.mx-studio-shell .mx2-hierarchy,
+.mx-panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #8883;
+  border-radius: 16px;
+  background: #8881;
+  color: inherit;
+  box-shadow: none;
+}
+.mx-premium-viewer-panel button,
+.mx-premium-viewer-panel select {
+  min-height: 36px;
+  border: 1px solid #8884;
+  border-radius: 10px;
+  background: #8881;
+  color: inherit;
+  padding: 8px;
+  transition:
+    transform 0.25s,
+    background 0.25s,
+    border-color 0.25s;
+  cursor: pointer;
+}
+.mx-premium-viewer-panel button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #ff6508;
+  background: #ff65081a;
+}
+.mx-premium-viewer-panel button[aria-pressed="true"] {
+  color: #ff873d;
+  border-color: #ff6508;
+  background: #ff650822;
+}
+.mx-premium-viewer-panel button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.mx-premium-viewer-panel input[type="range"] {
+  width: 100%;
+  accent-color: #ff6508;
+}
+.mx-studio-notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 48px);
+  padding: 15px 18px;
+  border: 1px solid #ff650855;
+  border-radius: 15px;
+  background: #14161eee;
+  color: white;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px #0004;
+  animation: mxPanelEnter 0.4s both;
+}
+.mx-studio-notification button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font-size: 22px;
+  cursor: pointer;
+}
+@keyframes mxPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mx-premium-viewer-panel,
+  .mx-studio-notification {
+    animation: none;
+  }
+  .mx-premium-viewer-panel button {
+    transition: none;
+  }
+}

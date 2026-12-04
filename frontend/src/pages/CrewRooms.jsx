@@ -1,0 +1,1 @@
+import Frame from '../components/modules/ModuleFrame';import RoomManager from '../collaboration/RoomManager';import AdvancedRoom from '../collaboration/AdvancedRoom';export default function CrewRooms(){return <Frame title="MorphiX Crew Rooms" description="Local practice and backend transport"><AdvancedRoom/><RoomManager/></Frame>}

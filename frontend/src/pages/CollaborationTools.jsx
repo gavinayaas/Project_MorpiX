@@ -1,0 +1,1 @@
+import Frame from '../components/modules/ModuleFrame';import AdvancedRoom from '../collaboration/AdvancedRoom';export default function CollaborationTools(){return <Frame title="Collaboration Tools" description="Practice presenter control, voting and shared cursors"><AdvancedRoom/></Frame>}

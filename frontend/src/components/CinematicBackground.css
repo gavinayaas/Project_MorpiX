@@ -1,0 +1,1129 @@
+/* =====================================================
+   MORPHIX — CINEMATIC 3D BACKGROUND
+   Premium Orange / Black / White Experience
+===================================================== */
+
+.mx-cinematic-background {
+  --cinematic-orange: #ff6508;
+  --cinematic-light-orange: #ffad76;
+  --cinematic-base: #090b10;
+  --cinematic-surface: #171a22;
+  --cinematic-grid-color: rgba(255, 255, 255, 0.035);
+
+  position: absolute;
+  isolation: isolate;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: var(--cinematic-base);
+
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+
+  transition:
+    opacity 0.7s ease,
+    background 0.6s ease;
+}
+
+.mx-cinematic-background *,
+.mx-cinematic-background *::before,
+.mx-cinematic-background *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   DARK CINEMATIC THEME
+===================================================== */
+
+.mx-cinematic-background.dark {
+  --cinematic-base: #090b10;
+  --cinematic-surface: #171a22;
+  --cinematic-grid-color: rgba(255, 255, 255, 0.035);
+}
+
+/* =====================================================
+   LIGHT CINEMATIC THEME
+===================================================== */
+
+.mx-cinematic-background.light {
+  --cinematic-base: #f7f8fa;
+  --cinematic-surface: #ffffff;
+  --cinematic-grid-color: rgba(30, 41, 59, 0.055);
+}
+
+/* =====================================================
+   BACKGROUND GRADIENT
+===================================================== */
+
+.mx-cinematic-gradient {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(255, 101, 8, 0.13),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 15% 75%,
+      rgba(62, 88, 140, 0.13),
+      transparent 45%
+    ),
+    radial-gradient(ellipse at 50% 50%, #20232d, #101218 55%, #08090d 100%);
+
+  transition: background 0.6s ease;
+}
+
+.mx-cinematic-background.light .mx-cinematic-gradient {
+  background:
+    radial-gradient(
+      ellipse at 80% 15%,
+      rgba(255, 101, 8, 0.12),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 10% 80%,
+      rgba(180, 198, 224, 0.25),
+      transparent 45%
+    ),
+    linear-gradient(145deg, #ffffff, #f1f3f7 60%, #e7ebf1);
+}
+
+/* =====================================================
+   ANIMATED PERSPECTIVE GRID
+===================================================== */
+
+.mx-cinematic-grid {
+  position: absolute;
+  z-index: 1;
+
+  left: -50%;
+  bottom: -65%;
+
+  width: 200%;
+  height: 140%;
+
+  background-image:
+    linear-gradient(var(--cinematic-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cinematic-grid-color) 1px, transparent 1px);
+
+  background-size: 65px 65px;
+
+  transform: perspective(600px) rotateX(58deg);
+
+  transform-origin: center top;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 25%,
+    #000 65%,
+    transparent
+  );
+
+  opacity: 0.8;
+
+  animation: mxc-grid-travel 18s linear infinite;
+}
+
+@keyframes mxc-grid-travel {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 130px;
+  }
+}
+
+/* =====================================================
+   ATMOSPHERIC ORANGE LIGHTING
+===================================================== */
+
+.mx-cinematic-glow {
+  position: absolute;
+  z-index: 2;
+
+  width: 55%;
+  height: 65%;
+
+  border-radius: 50%;
+
+  filter: blur(75px);
+
+  pointer-events: none;
+
+  will-change: transform, opacity;
+}
+
+.mx-cinematic-glow.glow-one {
+  top: -15%;
+  right: -12%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 101, 8, 0.23),
+    rgba(255, 101, 8, 0.05) 45%,
+    transparent 72%
+  );
+
+  animation: mxc-glow-one 13s ease-in-out infinite;
+}
+
+.mx-cinematic-glow.glow-two {
+  bottom: -25%;
+  left: -15%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 128, 52, 0.13),
+    rgba(255, 101, 8, 0.025) 45%,
+    transparent 72%
+  );
+
+  animation: mxc-glow-two 16s ease-in-out infinite;
+}
+
+@keyframes mxc-glow-one {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translate(-8%, 12%) scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes mxc-glow-two {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translate(12%, -8%) scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+.mx-cinematic-background.light .mx-cinematic-glow {
+  filter: blur(85px);
+  opacity: 0.55;
+}
+
+/* =====================================================
+   REAL THREE.JS CANVAS
+===================================================== */
+
+.mx-cinematic-canvas {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  animation: mxc-canvas-enter 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mx-cinematic-canvas > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mx-cinematic-canvas canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  outline: none;
+
+  pointer-events: none;
+}
+
+@keyframes mxc-canvas-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =====================================================
+   CINEMATIC VIGNETTE
+===================================================== */
+
+.mx-cinematic-vignette {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    rgba(5, 6, 10, 0.12) 65%,
+    rgba(5, 6, 10, 0.65) 100%
+  );
+
+  pointer-events: none;
+}
+
+.mx-cinematic-background.light .mx-cinematic-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(245, 247, 250, 0.15) 70%,
+    rgba(245, 247, 250, 0.65) 100%
+  );
+}
+
+/* =====================================================
+   CINEMATIC FILM GRAIN
+===================================================== */
+
+.mx-cinematic-noise {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+
+  opacity: 0.035;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+
+  background-repeat: repeat;
+  background-size: 180px 180px;
+
+  mix-blend-mode: soft-light;
+
+  pointer-events: none;
+}
+
+.mx-cinematic-background.light .mx-cinematic-noise {
+  opacity: 0.025;
+  mix-blend-mode: multiply;
+}
+
+/* =====================================================
+   FUTURISTIC SCANNING EFFECT
+===================================================== */
+
+.mx-cinematic-scanline {
+  position: absolute;
+  z-index: 6;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 101, 8, 0.025),
+    rgba(255, 101, 8, 0.065),
+    transparent
+  );
+
+  opacity: 0;
+
+  animation: mxc-scanline 14s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes mxc-scanline {
+  0% {
+    top: -100px;
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.8;
+  }
+
+  45% {
+    top: 100%;
+    opacity: 0.5;
+  }
+
+  50%,
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   SMOOTH EDGE FADING
+===================================================== */
+
+.mx-cinematic-edge-fade {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+
+  background:
+    linear-gradient(to bottom, rgba(9, 11, 16, 0.35), transparent 22%),
+    linear-gradient(to top, rgba(9, 11, 16, 0.65), transparent 25%);
+
+  pointer-events: none;
+}
+
+.mx-cinematic-background.light .mx-cinematic-edge-fade {
+  background:
+    linear-gradient(to bottom, rgba(247, 248, 250, 0.4), transparent 22%),
+    linear-gradient(to top, rgba(247, 248, 250, 0.7), transparent 25%);
+}
+
+/* =====================================================
+   WEBGL FALLBACK
+===================================================== */
+
+.mx-cinematic-fallback {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 75% 35%,
+      rgba(255, 101, 8, 0.13),
+      transparent 30%
+    ),
+    radial-gradient(circle at 20% 70%, rgba(255, 101, 8, 0.08), transparent 25%);
+}
+
+.mx-cinematic-fallback::before,
+.mx-cinematic-fallback::after {
+  content: "";
+
+  position: absolute;
+
+  width: 360px;
+  height: 360px;
+
+  border: 1px solid rgba(255, 101, 8, 0.15);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 45px rgba(255, 101, 8, 0.06),
+    inset 0 0 45px rgba(255, 101, 8, 0.04);
+}
+
+.mx-cinematic-fallback::before {
+  top: 5%;
+  right: 8%;
+
+  transform: rotateX(55deg) rotateZ(30deg);
+}
+
+.mx-cinematic-fallback::after {
+  bottom: -10%;
+  left: 5%;
+
+  transform: rotateY(45deg) rotateZ(-25deg);
+}
+
+/* =====================================================
+   DASHBOARD BACKGROUND HOST
+===================================================== */
+
+.mx-cinematic-host {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+  min-height: 420px;
+
+  overflow: hidden;
+
+  background: #101116;
+
+  border-radius: 24px;
+}
+
+.mx-cinematic-host > .mx-cinematic-background {
+  z-index: 0;
+}
+
+.mx-cinematic-content {
+  position: relative;
+  z-index: 10;
+
+  width: 100%;
+  min-height: inherit;
+
+  padding: 40px;
+
+  color: #fff;
+}
+
+.mx-cinematic-host.light {
+  background: #f5f6f8;
+}
+
+.mx-cinematic-host.light .mx-cinematic-content {
+  color: #172033;
+}
+
+/* =====================================================
+   PREMIUM HERO CONTENT
+===================================================== */
+
+.mx-cinematic-hero {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-height: 480px;
+
+  padding: 50px;
+
+  color: #fff;
+}
+
+.mx-cinematic-hero-content {
+  width: min(100%, 600px);
+
+  animation: mxc-content-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mxc-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mx-cinematic-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  width: fit-content;
+
+  margin-bottom: 18px;
+  padding: 8px 13px;
+
+  color: #ffad76;
+  background: rgba(255, 101, 8, 0.09);
+
+  border: 1px solid rgba(255, 101, 8, 0.25);
+  border-radius: 30px;
+
+  backdrop-filter: blur(12px);
+
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.mx-cinematic-eyebrow::before {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+
+  background: #ff6508;
+  border-radius: 50%;
+
+  box-shadow: 0 0 12px rgba(255, 101, 8, 0.9);
+
+  animation: mxc-indicator-pulse 2s ease-in-out infinite;
+}
+
+@keyframes mxc-indicator-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.mx-cinematic-title {
+  margin: 0 0 18px;
+
+  font-size: clamp(36px, 5vw, 76px);
+  font-weight: 850;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+
+  text-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+}
+
+.mx-cinematic-title span {
+  color: #ff6508;
+
+  background: linear-gradient(110deg, #ff6508, #ffad76, #ff6508);
+
+  background-size: 200% auto;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: mxc-title-shine 7s ease-in-out infinite;
+}
+
+@keyframes mxc-title-shine {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+}
+
+.mx-cinematic-description {
+  max-width: 480px;
+
+  margin: 0 0 28px;
+
+  color: #aab3c3;
+
+  font-size: 15px;
+  line-height: 1.85;
+  font-weight: 450;
+}
+
+.mx-cinematic-host.light .mx-cinematic-title {
+  color: #182033;
+  text-shadow: none;
+}
+
+.mx-cinematic-host.light .mx-cinematic-description {
+  color: #657084;
+}
+
+.mx-cinematic-host.light .mx-cinematic-eyebrow {
+  color: #c94d00;
+}
+
+/* =====================================================
+   HERO ACTION BUTTONS
+===================================================== */
+
+.mx-cinematic-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.mx-cinematic-primary {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 49px;
+
+  padding: 13px 23px;
+
+  color: #fff;
+
+  background: linear-gradient(135deg, #ff914d, #ff6508 65%, #eb5500);
+
+  border: 1px solid #ff914d;
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 750;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 8px 25px rgba(255, 101, 8, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+
+.mx-cinematic-primary::after {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+
+  transform: translateX(-140%);
+
+  transition: transform 0.7s ease;
+}
+
+.mx-cinematic-primary:hover:not(:disabled) {
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 35px rgba(255, 101, 8, 0.4);
+}
+
+.mx-cinematic-primary:hover::after {
+  transform: translateX(140%);
+}
+
+.mx-cinematic-primary:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.mx-cinematic-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 49px;
+  padding: 13px 23px;
+
+  color: #e5e8ef;
+
+  background: rgba(255, 255, 255, 0.055);
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px;
+
+  backdrop-filter: blur(15px);
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.mx-cinematic-secondary:hover:not(:disabled) {
+  transform: translateY(-3px);
+
+  color: #ffad76;
+
+  background: rgba(255, 101, 8, 0.08);
+  border-color: rgba(255, 101, 8, 0.5);
+}
+
+.mx-cinematic-host.light .mx-cinematic-secondary {
+  color: #263247;
+
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(30, 41, 59, 0.12);
+}
+
+.mx-cinematic-primary:disabled,
+.mx-cinematic-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mx-cinematic-primary:focus-visible,
+.mx-cinematic-secondary:focus-visible {
+  outline: 2px solid #ff6508;
+  outline-offset: 4px;
+}
+
+/* =====================================================
+   GLASS INFORMATION CARDS
+===================================================== */
+
+.mx-cinematic-glass {
+  position: relative;
+
+  padding: 18px;
+
+  color: #e5e8ef;
+
+  background: rgba(20, 23, 31, 0.65);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 17px;
+
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mx-cinematic-glass:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(255, 101, 8, 0.35);
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.25),
+    0 0 25px rgba(255, 101, 8, 0.05);
+}
+
+.mx-cinematic-host.light .mx-cinematic-glass {
+  color: #172033;
+
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(30, 41, 59, 0.08);
+
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+/* =====================================================
+   FLOATING TECHNOLOGY LABELS
+===================================================== */
+
+.mx-cinematic-tech-label {
+  position: absolute;
+  z-index: 12;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  color: #b9c3d4;
+
+  background: rgba(15, 17, 24, 0.65);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+
+  backdrop-filter: blur(12px);
+
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.5px;
+
+  animation: mxc-label-float 5s ease-in-out infinite;
+}
+
+.mx-cinematic-tech-label svg {
+  width: 15px;
+  height: 15px;
+
+  color: #ff914d;
+}
+
+.mx-cinematic-tech-label.top-right {
+  top: 25px;
+  right: 25px;
+}
+
+.mx-cinematic-tech-label.bottom-right {
+  right: 25px;
+  bottom: 25px;
+
+  animation-delay: -2s;
+}
+
+@keyframes mxc-label-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* =====================================================
+   STAGGERED CONTENT REVEAL
+===================================================== */
+
+.mx-cinematic-reveal > * {
+  animation: mxc-content-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mx-cinematic-reveal > :nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.mx-cinematic-reveal > :nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.mx-cinematic-reveal > :nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.mx-cinematic-reveal > :nth-child(4) {
+  animation-delay: 320ms;
+}
+
+.mx-cinematic-reveal > :nth-child(5) {
+  animation-delay: 400ms;
+}
+
+/* =====================================================
+   PERFORMANCE AND PAUSE CONTROL
+===================================================== */
+
+.mx-cinematic-background.paused .mx-cinematic-grid,
+.mx-cinematic-background.paused .mx-cinematic-glow,
+.mx-cinematic-background.paused .mx-cinematic-scanline {
+  animation-play-state: paused;
+}
+
+.mx-cinematic-background.paused .mx-cinematic-canvas {
+  animation: none;
+}
+
+.mx-performance-mode .mx-cinematic-noise,
+.mx-performance-mode .mx-cinematic-scanline {
+  display: none;
+}
+
+.mx-performance-mode .mx-cinematic-glow {
+  animation: none;
+  filter: blur(35px);
+}
+
+.mx-performance-mode .mx-cinematic-grid {
+  animation: none;
+}
+
+.mx-performance-mode .mx-cinematic-glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* =====================================================
+   RESPONSIVE LARGE DESKTOP
+===================================================== */
+
+@media (min-width: 1600px) {
+  .mx-cinematic-hero {
+    min-height: 560px;
+    padding: 65px;
+  }
+
+  .mx-cinematic-content {
+    padding: 50px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE LAPTOP
+===================================================== */
+
+@media (max-width: 1200px) {
+  .mx-cinematic-hero {
+    min-height: 440px;
+    padding: 35px;
+  }
+
+  .mx-cinematic-title {
+    font-size: clamp(34px, 5vw, 60px);
+  }
+
+  .mx-cinematic-glow {
+    filter: blur(55px);
+  }
+
+  .mx-cinematic-content {
+    padding: 30px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+  .mx-cinematic-hero {
+    min-height: 400px;
+    padding: 28px;
+  }
+
+  .mx-cinematic-description {
+    font-size: 13px;
+  }
+
+  .mx-cinematic-vignette {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 20%,
+      rgba(5, 6, 10, 0.25) 65%,
+      rgba(5, 6, 10, 0.6)
+    );
+  }
+
+  .mx-cinematic-grid {
+    background-size: 45px 45px;
+  }
+
+  .mx-cinematic-tech-label {
+    font-size: 9px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+  .mx-cinematic-host {
+    min-height: 380px;
+    border-radius: 17px;
+  }
+
+  .mx-cinematic-content {
+    padding: 20px;
+  }
+
+  .mx-cinematic-hero {
+    min-height: 380px;
+    padding: 24px;
+  }
+
+  .mx-cinematic-title {
+    font-size: clamp(30px, 9vw, 46px);
+    letter-spacing: -0.045em;
+  }
+
+  .mx-cinematic-description {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .mx-cinematic-eyebrow {
+    font-size: 9px;
+    padding: 7px 10px;
+  }
+
+  .mx-cinematic-actions {
+    gap: 8px;
+  }
+
+  .mx-cinematic-primary,
+  .mx-cinematic-secondary {
+    min-height: 43px;
+
+    padding: 10px 15px;
+
+    font-size: 11px;
+    border-radius: 10px;
+  }
+
+  .mx-cinematic-canvas {
+    opacity: 0.6;
+  }
+
+  .mx-cinematic-glow {
+    filter: blur(40px);
+  }
+
+  .mx-cinematic-noise,
+  .mx-cinematic-scanline,
+  .mx-cinematic-tech-label {
+    display: none;
+  }
+
+  .mx-cinematic-edge-fade {
+    background: linear-gradient(to top, rgba(9, 11, 16, 0.7), transparent 65%);
+  }
+
+  .mx-cinematic-glass {
+    padding: 13px;
+    border-radius: 13px;
+  }
+}
+
+/* =====================================================
+   TOUCH DEVICE OPTIMIZATION
+===================================================== */
+
+@media (hover: none) {
+  .mx-cinematic-glass:hover,
+  .mx-cinematic-primary:hover,
+  .mx-cinematic-secondary:hover {
+    transform: none;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY — REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-cinematic-background *,
+  .mx-cinematic-background *::before,
+  .mx-cinematic-background *::after,
+  .mx-cinematic-hero-content,
+  .mx-cinematic-title span,
+  .mx-cinematic-tech-label,
+  .mx-cinematic-eyebrow::before,
+  .mx-cinematic-reveal > * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .mx-cinematic-scanline {
+    display: none;
+  }
+
+  .mx-cinematic-primary:hover,
+  .mx-cinematic-secondary:hover,
+  .mx-cinematic-glass:hover {
+    transform: none;
+  }
+}
+
+/* =====================================================
+   END — MORPHIX CINEMATIC EXPERIENCE
+===================================================== */
