@@ -224,3 +224,1111 @@
     transition: none;
   }
 }
+
+/* =====================================
+   MORPHIX INTELLIGENT AI WORKSPACE
+===================================== */
+
+.mai-page {
+  --mai-orange: #ff6508;
+  --mai-orange-dark: #e65c00;
+  --mai-text: #17212e;
+  --mai-muted: #8390a0;
+  --mai-border: #e7ebf0;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--mai-text);
+
+  border: 1px solid var(--mai-border);
+  border-radius: 22px;
+
+  background: #ffffff;
+
+  overflow: hidden;
+
+  box-shadow: 0 12px 45px #18212e0a;
+
+  animation: mai-enter .5s ease both;
+}
+
+.mai-page * {
+  box-sizing: border-box;
+}
+
+.mai-page button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mai-page button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.mai-page button:focus-visible,
+.mai-page a:focus-visible {
+  outline: 2px solid #ff6508;
+  outline-offset: 3px;
+}
+
+/* HEADER */
+
+.mai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 18px;
+  padding: 22px;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #fff7f0
+  );
+
+  border-bottom: 1px solid #f0e6df;
+}
+
+.mai-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mai-logo {
+  display: grid;
+  place-items: center;
+
+  width: 55px;
+  height: 55px;
+
+  flex-shrink: 0;
+
+  border-radius: 17px;
+
+  color: white;
+
+  background: linear-gradient(
+    145deg,
+    #ffac70,
+    #ff6508
+  );
+
+  box-shadow: 0 8px 25px #ff650833;
+}
+
+.mai-eyebrow {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+
+  color: var(--mai-orange-dark);
+}
+
+.mai-brand h1 {
+  margin: 3px 0;
+
+  font-size: 27px;
+  font-weight: 800;
+
+  letter-spacing: -1px;
+}
+
+.mai-brand p {
+  margin: 0;
+
+  color: var(--mai-muted);
+  font-size: 11px;
+}
+
+.mai-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.mai-page .mai-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #e7ebf0;
+  border-radius: 10px;
+
+  background: #f7f9fb;
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.mai-page .mai-status.online {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+
+.mai-status i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #94a3b8;
+}
+
+.mai-status.online i {
+  background: #22c55e;
+
+  animation: mai-online 2s infinite;
+}
+
+.mai-page .mai-new-chat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 11px 15px;
+
+  border: 0;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    135deg,
+    #ff944d,
+    #ff6508
+  );
+
+  color: white;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  box-shadow: 0 5px 15px #ff650825;
+
+  transition:
+    transform .25s,
+    box-shadow .25s;
+}
+
+.mai-new-chat:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #ff650840;
+}
+
+/* MODEL INFORMATION */
+
+.mai-model-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 22px;
+  padding: 12px 22px;
+
+  background: #fafbfc;
+
+  border-bottom: 1px solid var(--mai-border);
+}
+
+.mai-model-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mai-model-bar svg {
+  color: var(--mai-orange);
+}
+
+/* MAIN LAYOUT */
+
+.mai-workspace {
+  display: grid;
+
+  grid-template-columns:
+    195px
+    minmax(0, 1fr);
+
+  height: clamp(
+    550px,
+    calc(100dvh - 250px),
+    900px
+  );
+
+  min-width: 0;
+}
+
+/* SIDEBAR */
+
+.mai-sidebar {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+  padding: 18px 12px;
+
+  min-width: 0;
+
+  background: #fafbfc;
+
+  border-right: 1px solid var(--mai-border);
+
+  overflow-y: auto;
+}
+
+.mai-sidebar-label {
+  display: block;
+
+  padding: 7px 9px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+
+  color: #94a3b8;
+}
+
+.mai-page .mai-mode,
+.mai-sidebar > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: #64748b;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-align: left;
+  text-decoration: none;
+
+  transition:
+    background .25s,
+    color .25s,
+    transform .25s;
+}
+
+.mai-page .mai-mode:hover,
+.mai-sidebar > a:hover {
+  background: #fff3e9;
+  color: var(--mai-orange-dark);
+
+  transform: translateX(3px);
+}
+
+.mai-page .mai-mode.active {
+  background: #fff0e5;
+  color: var(--mai-orange-dark);
+
+  border-color: #ffd7ba;
+}
+
+.mai-sidebar > a svg:last-child {
+  margin-left: auto;
+}
+
+.mai-sidebar-divider {
+  height: 1px;
+
+  background: var(--mai-border);
+
+  margin: 10px 5px;
+}
+
+.mai-provider-card {
+  margin-top: auto;
+
+  padding: 14px;
+
+  border: 1px solid #ffe0ca;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #fff1e6
+  );
+}
+
+.mai-provider-icon {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 12px;
+
+  color: #ff6508;
+  background: #ffe8d7;
+
+  margin-bottom: 12px;
+}
+
+.mai-provider-card strong {
+  font-size: 12px;
+}
+
+.mai-provider-card p {
+  font-size: 11px;
+  line-height: 1.7;
+
+  color: #8390a0;
+}
+
+.mai-provider-card > span {
+  display: inline-block;
+
+  padding: 5px 8px;
+
+  border-radius: 6px;
+
+  background: #ffffff;
+  color: #e65c00;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* CHAT */
+
+.mai-chat {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #fff8f1 0%,
+    #ffffff 55%
+  );
+}
+
+.mai-messages {
+  flex: 1;
+
+  min-height: 0;
+
+  padding: 25px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: #dce2e9 transparent;
+}
+
+/* WELCOME SCREEN */
+
+.mai-welcome {
+  max-width: 740px;
+
+  margin: auto;
+  padding: 20px 0;
+
+  text-align: center;
+}
+
+.mai-orb {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 90px;
+  height: 90px;
+
+  margin: 0 auto 24px;
+
+  border-radius: 28px;
+
+  background: linear-gradient(
+    145deg,
+    #ffb67e,
+    #ff6508
+  );
+
+  color: white;
+
+  box-shadow:
+    0 12px 35px #ff650840,
+    inset 0 1px 2px #ffffff80;
+
+  animation: mai-float 4s ease-in-out infinite;
+}
+
+.mai-orb::before {
+  content: "";
+
+  position: absolute;
+  inset: -10px;
+
+  border: 1px solid #ff650840;
+  border-radius: 34px;
+
+  animation: mai-orb-pulse 3s infinite;
+}
+
+.mai-orb::after {
+  content: "";
+
+  position: absolute;
+  inset: -19px;
+
+  border: 1px dashed #ff650825;
+  border-radius: 40px;
+
+  animation: mai-rotate 25s linear infinite;
+}
+
+.mai-welcome-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  color: #e65c00;
+}
+
+.mai-welcome h2 {
+  margin: 10px 0;
+
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800;
+
+  letter-spacing: -1.3px;
+}
+
+.mai-welcome h2 em {
+  font-style: normal;
+
+  background: linear-gradient(
+    90deg,
+    #ff6508,
+    #ffab70
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+}
+
+.mai-welcome > p {
+  max-width: 470px;
+
+  margin: 0 auto 26px;
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  color: var(--mai-muted);
+}
+
+/* SUGGESTION CARDS */
+
+.mai-suggestions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 13px;
+}
+
+.mai-page .mai-suggestions button {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  min-width: 0;
+
+  padding: 18px;
+
+  border: 1px solid var(--mai-border);
+  border-radius: 15px;
+
+  background: #ffffffd9;
+
+  color: var(--mai-text);
+
+  text-align: left;
+
+  box-shadow: 0 4px 16px #18212e05;
+
+  transition:
+    transform .3s,
+    border-color .3s,
+    box-shadow .3s,
+    background .3s;
+
+  animation: mai-enter .5s ease both;
+}
+
+.mai-suggestions button:nth-child(2) {
+  animation-delay: .08s;
+}
+
+.mai-suggestions button:nth-child(3) {
+  animation-delay: .16s;
+}
+
+.mai-suggestions button:nth-child(4) {
+  animation-delay: .24s;
+}
+
+.mai-page .mai-suggestions button:hover:not(:disabled) {
+  transform: translateY(-5px);
+
+  border-color: #ffb98c;
+
+  background: #fff8f2;
+
+  box-shadow: 0 10px 30px #ff65081c;
+}
+
+.mai-suggestions button > svg {
+  color: var(--mai-orange);
+}
+
+.mai-suggestions strong {
+  font-size: 13px;
+}
+
+.mai-suggestions span {
+  font-size: 11px;
+  color: var(--mai-muted);
+}
+
+.mai-card-arrow {
+  position: absolute;
+
+  top: 16px;
+  right: 16px;
+
+  opacity: .5;
+}
+
+/* MESSAGES */
+
+.mai-message {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  margin: 0 0 22px;
+
+  animation: mai-message-enter .3s ease both;
+}
+
+.mai-message.user {
+  flex-direction: row-reverse;
+}
+
+.mai-avatar {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 11px;
+
+  background: linear-gradient(
+    145deg,
+    #ff9f5e,
+    #ff6508
+  );
+
+  color: white;
+}
+
+.mai-message.user .mai-avatar {
+  background: #e9edf2;
+  color: #64748b;
+}
+
+.mai-message-body {
+  min-width: 0;
+
+  max-width: 88%;
+}
+
+.mai-message-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 0 0 8px;
+}
+
+.mai-message.user .mai-message-header {
+  justify-content: flex-end;
+}
+
+.mai-message-header strong {
+  font-size: 12px;
+}
+
+.mai-message-header > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  font-size: 10px;
+
+  color: #15803d;
+}
+
+.mai-message-text {
+  padding: 16px 18px;
+
+  border: 1px solid #e8edf2;
+  border-radius: 4px 16px 16px 16px;
+
+  background: #ffffff;
+
+  font-size: 13px;
+  line-height: 1.85;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  box-shadow: 0 4px 15px #18212e05;
+}
+
+.mai-message.user .mai-message-text {
+  background: #fff0e5;
+
+  border-color: #ffdfc7;
+
+  border-radius: 16px 4px 16px 16px;
+}
+
+.mai-page .mai-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 8px;
+  padding: 6px 9px;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+
+  transition:
+    background .25s,
+    color .25s;
+}
+
+.mai-page .mai-copy:hover {
+  background: #fff0e5;
+  color: #e65c00;
+}
+
+/* THINKING ANIMATION */
+
+.mai-thinking {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 13px 15px;
+
+  background: #fff4eb;
+
+  border: 1px solid #ffe0ca;
+  border-radius: 12px;
+}
+
+.mai-thinking i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #ff6508;
+
+  animation: mai-bounce 1.2s infinite;
+}
+
+.mai-thinking i:nth-child(2) {
+  animation-delay: .15s;
+}
+
+.mai-thinking i:nth-child(3) {
+  animation-delay: .3s;
+}
+
+.mai-thinking span {
+  margin-left: 8px;
+
+  font-size: 11px;
+
+  color: #c76b30;
+}
+
+/* COMPOSER */
+
+.mai-composer {
+  padding: 16px 22px 12px;
+
+  background: #ffffffed;
+
+  border-top: 1px solid #edf0f3;
+
+  backdrop-filter: blur(18px);
+}
+
+.mai-input-box {
+  padding: 12px;
+
+  border: 1px solid #dfe5ec;
+  border-radius: 17px;
+
+  background: #ffffff;
+
+  box-shadow: 0 5px 20px #18212e07;
+
+  transition:
+    border-color .3s,
+    box-shadow .3s;
+}
+
+.mai-input-box:focus-within {
+  border-color: #ff9b59;
+
+  box-shadow:
+    0 0 0 4px #ff650810,
+    0 5px 20px #ff65080a;
+}
+
+.mai-page .mai-input-box textarea {
+  display: block;
+
+  width: 100%;
+  min-height: 65px;
+  max-height: 160px;
+
+  padding: 6px;
+
+  border: 0;
+  outline: 0;
+
+  resize: vertical;
+
+  background: transparent;
+
+  color: #17212e;
+
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mai-input-box textarea::placeholder {
+  color: #94a3b8;
+}
+
+.mai-input-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.mai-mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 10px;
+
+  border-radius: 8px;
+
+  background: #fff0e5;
+
+  color: #e65c00;
+
+  font-size: 10px;
+  font-weight: 650;
+
+  text-transform: capitalize;
+}
+
+.mai-char-count {
+  margin-left: auto;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+}
+
+.mai-page .mai-send {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 0;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    #ff9d5b,
+    #ff6508
+  );
+
+  color: white;
+
+  box-shadow: 0 5px 15px #ff65082b;
+
+  transition:
+    transform .25s,
+    box-shadow .25s;
+}
+
+.mai-send:hover:not(:disabled) {
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 22px #ff650840;
+}
+
+.mai-footer-note {
+  margin: 10px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 9px;
+
+  text-align: center;
+}
+
+.mai-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 10px;
+  padding: 12px;
+
+  background: #fff1f2;
+
+  border: 1px solid #fecdd3;
+  border-radius: 10px;
+
+  color: #be123c;
+
+  font-size: 12px;
+}
+
+.mai-error button {
+  border: 0;
+  background: transparent;
+
+  color: #be123c;
+
+  text-decoration: underline;
+}
+
+/* ANIMATIONS */
+
+@keyframes mai-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mai-message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mai-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes mai-orb-pulse {
+  0%, 100% {
+    opacity: .5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes mai-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mai-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes mai-online {
+  0%, 100% {
+    box-shadow: 0 0 0 0 #22c55550;
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px #22c55500;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .mai-workspace {
+    grid-template-columns:
+      155px
+      minmax(0, 1fr);
+  }
+
+  .mai-sidebar {
+    padding: 12px 8px;
+  }
+
+  .mai-messages {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 750px) {
+  .mai-workspace {
+    grid-template-columns: 1fr;
+
+    grid-template-rows:
+      auto
+      minmax(0, 1fr);
+
+    height: 75dvh;
+  }
+
+  .mai-sidebar {
+    flex-direction: row;
+
+    overflow-x: auto;
+
+    border-right: 0;
+    border-bottom: 1px solid #e7ebf0;
+  }
+
+  .mai-sidebar-label,
+  .mai-sidebar-divider,
+  .mai-sidebar > a,
+  .mai-provider-card {
+    display: none;
+  }
+
+  .mai-page .mai-mode {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .mai-header {
+    padding: 15px;
+  }
+
+  .mai-composer {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mai-suggestions {
+    grid-template-columns: 1fr;
+  }
+
+  .mai-message-body {
+    max-width: 82%;
+  }
+
+  .mai-message-text {
+    padding: 12px;
+  }
+
+  .mai-model-bar {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mai-page *,
+  .mai-page *::before,
+  .mai-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
