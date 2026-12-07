@@ -1,293 +1,190 @@
+/* MORPHIX — IMMERSIVE 3D WORKSPACE */
 
-/* ==========================================
-   MORPHIX — COMPACT PROFESSIONAL STUDIO
-========================================== */
+.mx-studio-page,
+.mx-editor-page,
+.morphix-studio-page {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
 
 .mxd-shell .mxd-main:has(.mx-studio-page) {
   padding: 12px !important;
-  min-width: 0;
 }
-
-.mx-studio-page {
-  width: 100%;
-  min-width: 0;
-  position: relative;
-}
-
-/* Workspace dimensions */
 
 .mx-studio-page .mx-workspace {
-  --mx-rail-width: 64px;
-  --mx-inspector-width: 270px;
-  --mx-header-height: 56px;
+  width: 100%;
+  min-width: 0;
+  min-height: 600px;
+  height: calc(100dvh - 105px);
 
+  border-radius: 20px !important;
+  overflow: hidden;
+
+  border: 1px solid #e6e1db;
+  box-shadow: 0 15px 40px #1717170b;
+
+  --mx-rail-width: 64px;
+  --mx-inspector-width: 260px;
+}
+
+.mx-studio-page .mx-studio-header {
+  min-height: 58px !important;
+  padding: 10px 16px !important;
+  flex-shrink: 0;
+}
+
+.mx-studio-page .mx-studio-brand {
+  display: none !important;
+}
+
+.mx-studio-page .mx-studio-layout {
   min-width: 0;
   min-height: 0;
-
-  border-radius: 16px;
-  overflow: hidden;
+  flex: 1;
 }
 
-/* Compact header */
-
-.mx-studio-page .mx-workspace .mx-studio-header {
-  position: relative;
-  top: auto;
-
-  min-height: 56px;
-
-  padding: 8px 14px;
-  gap: 10px;
-}
-
-/* Remove duplicate branding */
-
-.mx-studio-page .mx-studio-brand,
-.mx-studio-page .mxw-header-divider {
-  display: none;
-}
-
-/* Main layout */
-
-.mx-studio-page .mx-workspace .mx-studio-layout {
-  gap: 10px;
-  padding: 10px;
-  align-items: start;
-}
-
-/* Tool navigation */
-
-.mx-studio-page .mx-workspace .mx-studio-rail {
-  position: relative;
-  top: auto;
-
+.mx-studio-page .mx-studio-main {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  width: 100%;
-
-  max-height: calc(100dvh - 155px);
-
+  min-height: 0;
+  gap: 12px;
+  padding: 12px !important;
   overflow-y: auto;
-  overflow-x: hidden;
-
-  scrollbar-width: thin;
-
-  padding: 5px;
-  gap: 4px;
-}
-
-.mx-studio-page .mx-workspace .mx-rail-button {
-  min-height: 44px;
-  width: 100%;
-
-  padding: 6px 2px;
-  gap: 3px;
-}
-
-.mx-studio-page .mx-workspace .mx-rail-button small {
-  font-size: 9px;
-}
-
-/* Central workspace */
-
-.mx-studio-page .mx-workspace .mx-studio-main {
-  min-width: 0;
-  padding: 0;
-  gap: 10px;
 }
 
 .mx-studio-page .mxw-workspace-heading {
-  padding: 0;
+  flex-shrink: 0;
+}
+
+.mx-studio-page .mxw-model-viewport {
+  position: relative;
+  flex: 1 0 320px;
+  width: 100%;
+  height: auto !important;
+  min-height: 320px !important;
+
+  border-radius: 16px !important;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      #48434a,
+      #17171b
+    ) !important;
+}
+
+.mx-studio-page .mxw-viewport-content {
+  position: absolute;
+  inset: 0;
+}
+
+.mx-studio-page .mx-studio-inspector {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px !important;
+}
+
+.mx-studio-page .mx-studio-rail {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.mx-studio-page .mx-rail-button {
+  border-radius: 11px !important;
+  transition: all .25s ease;
+}
+
+.mx-studio-page .mx-rail-button:hover {
+  color: #ff6508;
+  transform: translateY(-2px);
+}
+
+.mx-studio-page .mx2-toolbar {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px !important;
+}
+
+.mx-studio-page .mx2-toolbar > button {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0 !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+}
+
+.mx-studio-page .mx2-toolbar > select {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.mx-studio-page .mxw-information-strip {
+  flex-shrink: 0;
   gap: 8px;
 }
 
-.mx-studio-page .mxw-workspace-heading h1 {
-  font-size: 20px;
-  line-height: 1.2;
-  margin: 0;
+.mx-studio-page .mxw-status-bar {
+  flex-shrink: 0;
 }
-
-.mx-studio-page .mxw-workspace-heading p {
-  font-size: 11px;
-  margin: 3px 0 0;
-}
-
-/* Expanded 3D viewport */
-
-.mx-studio-page .mx-workspace .mxw-model-viewport {
-  height: calc(100dvh - 220px);
-  min-height: 380px;
-  max-height: none;
-}
-
-.mx-studio-page .mx-workspace .mx2-canvas {
-  width: 100% !important;
-  height: 100% !important;
-
-  min-height: 0 !important;
-  min-width: 0;
-
-  margin: 0;
-  padding: 0;
-
-  border: 0;
-}
-
-/* Independent inspector */
-
-.mx-studio-page .mx-workspace .mx-studio-inspector {
-  min-width: 0;
-
-  max-height: calc(100dvh - 155px);
-
-  overflow-y: auto;
-  overflow-x: hidden;
-
-  padding: 10px;
-
-  scrollbar-width: thin;
-}
-
-.mx-studio-page .mx-premium-viewer-panel {
-  padding: 0;
-  gap: 10px;
-}
-
-/* Two-column toolbar */
-
-.mx-studio-page
-.mx-workspace
-.mx-premium-viewer-panel
-.mx2-toolbar {
-  display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
-  align-items: stretch;
-
-  gap: 7px;
-  padding: 10px;
-}
-
-.mx-studio-page .mx-workspace .mx2-toolbar > button,
-.mx-studio-page .mx-workspace .mx2-toolbar > select {
-  width: 100%;
-  min-width: 0;
-  min-height: 34px;
-
-  padding: 6px;
-
-  font-size: 11px;
-  white-space: normal;
-}
-
-.mx-studio-page .mx-workspace .mx2-toolbar > label,
-.mx-studio-page
-.mx-workspace
-.mx2-toolbar > input[type="range"] {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-
-.mx-studio-page .mx-workspace .mx2-toolbar > select {
-  grid-column: 1 / -1;
-}
-
-/* Neutral secondary buttons */
-
-.mx-studio-page
-.mx-workspace
-.mx2-toolbar > button:not(.mx2-save-version) {
-  background: var(--mx-surface-secondary, #f5f6f8);
-
-  color: var(--mx-text, #18212e);
-
-  border: 1px solid var(--mx-border, #e5e8ed);
-
-  box-shadow: none;
-}
-
-.mx-studio-page
-.mx-workspace
-.mx2-toolbar > button[aria-pressed="true"] {
-  background: #ff650822;
-  color: #ff6508;
-  border-color: #ff6508;
-}
-
-/* Error notification */
 
 .mx-studio-page-error {
   position: fixed;
-
-  bottom: 20px;
-  right: 20px;
-
+  right: 24px;
+  bottom: 24px;
   z-index: 1000;
 
-  background: #fff0e5;
-  color: #a54b12;
+  display: flex;
+  align-items: center;
+  gap: 16px;
 
-  padding: 14px;
-  border-radius: 12px;
+  max-width: min(420px, 90vw);
+  padding: 16px 20px;
 
-  max-width: 90vw;
+  background: #fff;
+  color: #b42318;
+  border: 1px solid #ffc8c3;
+  border-left: 4px solid #e5484d;
+  border-radius: 14px;
+
+  box-shadow: 0 15px 40px #17171718;
+  animation: cinemaPopover .3s ease both;
 }
 
 .mx-studio-page-error button {
-  margin-left: 12px;
-
+  margin-left: auto;
   border: 0;
   background: transparent;
-
+  color: #b42318;
+  font-size: 24px;
   cursor: pointer;
 }
 
-/* Prevent horizontal overflow */
-
-.mxd-shell,
-.mxd-shell .mxd-workspace,
-.mxd-shell .mxd-main {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.mxd-shell .mxd-topbar {
-  min-width: 0;
-  flex-wrap: wrap;
-}
-
-.mxd-shell .mxd-topbar-actions {
-  min-width: 0;
-  flex-wrap: wrap;
-}
-
-/* Responsive workspace */
-
-@media (max-width: 1200px) {
+@media (max-width: 1100px) {
   .mx-studio-page .mx-workspace {
-    --mx-inspector-width: 240px;
-    --mx-rail-width: 58px;
+    --mx-inspector-width: 220px;
+    --mx-rail-width: 56px;
   }
 }
 
-@media (max-width: 800px) {
-  .mx-studio-page
-  .mx-workspace
-  .mxw-model-viewport {
-    height: 55vh;
-    min-height: 320px;
+@media (max-width: 760px) {
+  .mx-studio-page .mx-workspace {
+    height: auto;
+    min-height: 0;
   }
 
-  .mx-studio-page
-  .mx-workspace
-  .mx-studio-inspector {
-    max-height: 420px;
+  .mx-studio-page .mxw-model-viewport {
+    flex: none;
+    height: 380px !important;
   }
 
-  .mx-studio-page
-  .mx-workspace
-  .mx-studio-header {
-    flex-wrap: wrap;
+  .mx-studio-page .mx-studio-inspector {
+    max-height: 450px;
   }
 }

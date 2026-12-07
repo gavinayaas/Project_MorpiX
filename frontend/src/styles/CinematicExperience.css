@@ -1,0 +1,1301 @@
+/* =====================================================
+   MORPHIX — CINEMATIC EXPERIENCE 2.0
+===================================================== */
+
+:root {
+  --cinema-orange: #ff6b16;
+  --cinema-orange-light: #ffad72;
+  --cinema-black: #141416;
+  --cinema-white: #ffffff;
+  --cinema-ivory: #f8f7f4;
+  --cinema-text: #222226;
+  --cinema-muted: #85838b;
+  --cinema-border: #e9e6e2;
+  --cinema-radius: 22px;
+  --cinema-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* GLOBAL WORKSPACE */
+
+.mxd-shell {
+  background: #f5f3ef !important;
+  font-family: "Outfit", sans-serif;
+}
+
+.mxd-shell .mxd-workspace {
+  min-width: 0;
+  background: transparent !important;
+}
+
+.mxd-shell .mxd-main {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 28px !important;
+  background: transparent !important;
+}
+
+.mx-cinema-page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  animation: cinemaPageEnter .65s var(--cinema-ease) both;
+}
+
+/* ANIMATED BACKGROUND */
+
+.mx-cinema-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: #f8f7f4;
+}
+
+.mx-cinema-orb {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .16;
+}
+
+.mx-cinema-orb.orb-one {
+  top: -220px;
+  right: -100px;
+  background: #ff7b22;
+  animation: cinemaDrift 18s ease-in-out infinite alternate;
+}
+
+.mx-cinema-orb.orb-two {
+  bottom: -250px;
+  left: 10%;
+  background: #ffc69b;
+  animation: cinemaDrift 24s ease-in-out infinite alternate-reverse;
+}
+
+.mx-cinema-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#17171704 1px, transparent 1px),
+    linear-gradient(90deg, #17171704 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* =====================================================
+   PREMIUM DARK SIDEBAR
+===================================================== */
+
+.mxd-shell .mxd-sidebar {
+  background:
+    radial-gradient(
+      ellipse at top left,
+      #38271f,
+      transparent 45%
+    ),
+    #151517 !important;
+
+  border-right: 1px solid #ffffff0b !important;
+  color: white !important;
+  box-shadow: 8px 0 35px #16161612;
+}
+
+.mxd-shell .mxd-sidebar-header {
+  padding: 24px 18px !important;
+  border-bottom: 1px solid #ffffff0d !important;
+}
+
+.mxd-shell .mxd-brand {
+  color: white !important;
+  font-size: 23px !important;
+  letter-spacing: -1.2px;
+}
+
+.mxd-shell .mxd-brand strong {
+  color: #ff762b !important;
+}
+
+.mxd-shell .mxd-brand-icon {
+  background: linear-gradient(135deg, #ffa15a, #ff5100) !important;
+  color: white !important;
+  border-radius: 13px !important;
+  box-shadow: 0 6px 25px #ff650845;
+  transition: transform .5s var(--cinema-ease);
+}
+
+.mxd-shell .mxd-brand:hover .mxd-brand-icon {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.mxd-shell .mxd-navigation {
+  padding: 18px 12px !important;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff20 transparent;
+}
+
+.mxd-shell .mxd-nav-group {
+  margin-bottom: 24px !important;
+}
+
+.mxd-shell .mxd-nav-group > small {
+  color: #77747c !important;
+  font-size: 9px !important;
+  letter-spacing: 1.8px;
+  padding-left: 12px;
+}
+
+.mxd-shell .mxd-nav-link {
+  position: relative;
+  min-height: 43px !important;
+  margin: 4px 0 !important;
+  padding: 11px 12px !important;
+
+  color: #aaa8af !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+
+  font-size: 12px !important;
+  font-weight: 500;
+  transition: all .25s var(--cinema-ease) !important;
+}
+
+.mxd-shell .mxd-nav-link svg {
+  color: #85838b !important;
+  transition: transform .3s var(--cinema-ease);
+}
+
+.mxd-shell .mxd-nav-link:hover {
+  background: #ffffff09 !important;
+  color: white !important;
+  transform: translateX(3px);
+}
+
+.mxd-shell .mxd-nav-link:hover svg {
+  transform: scale(1.12);
+  color: #ff9858 !important;
+}
+
+.mxd-shell .mxd-nav-link.active {
+  background: linear-gradient(
+    100deg,
+    #ff650825,
+    #ff650807
+  ) !important;
+
+  border-color: #ff65082b !important;
+  color: #ff995d !important;
+}
+
+.mxd-shell .mxd-nav-link.active svg {
+  color: #ff8b46 !important;
+}
+
+.mxd-shell .mxd-nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 8px;
+  background: #ff762b;
+  box-shadow: 0 0 14px #ff762b;
+}
+
+.mxd-shell .mxd-sidebar .mxd-icon-button {
+  background: #ffffff09 !important;
+  color: #b8b5bf !important;
+  border-color: #ffffff10 !important;
+}
+
+.mxd-shell .mxd-sidebar-promo {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top right, #ff650835, transparent 65%),
+    #232326 !important;
+
+  border: 1px solid #ffffff12 !important;
+  border-radius: 16px !important;
+  color: white !important;
+}
+
+.mxd-shell .mxd-sidebar-promo h4 {
+  color: white !important;
+}
+
+.mxd-shell .mxd-sidebar-promo p {
+  color: #aaa5af !important;
+}
+
+.mxd-shell .mxd-sidebar-promo a {
+  color: #ff985b !important;
+}
+
+.mxd-shell .mxd-sidebar-bottom {
+  color: #85838b !important;
+  border-color: #ffffff10 !important;
+}
+
+/* =====================================================
+   FLOATING GLASS TOPBAR
+===================================================== */
+
+.mxd-shell .mxd-topbar {
+  position: sticky !important;
+  top: 0;
+  z-index: 40;
+
+  min-height: 76px !important;
+  padding: 12px 28px !important;
+
+  background: #ffffffd9 !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  border-bottom: 1px solid #e9e6e2 !important;
+  box-shadow: 0 4px 20px #18181804;
+}
+
+.mxd-shell .mxd-topbar-title small {
+  color: #99939a !important;
+  letter-spacing: 2px;
+  font-size: 9px !important;
+}
+
+.mxd-shell .mxd-topbar-title strong {
+  font-size: 19px !important;
+  color: #242428 !important;
+  letter-spacing: -.7px;
+}
+
+.mxd-shell .mxd-search {
+  background: #f4f3f1 !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  transition: all .3s ease;
+}
+
+.mxd-shell .mxd-search:focus-within {
+  background: white !important;
+  border-color: #ff6508 !important;
+  box-shadow: 0 0 0 4px #ff650810;
+}
+
+.mxd-shell .mxd-topbar .mxd-icon-button {
+  border-radius: 12px !important;
+  background: #f6f5f3 !important;
+  border-color: #ece9e5 !important;
+  transition: all .25s ease;
+}
+
+.mxd-shell .mxd-topbar .mxd-icon-button:hover {
+  color: #ff6508 !important;
+  transform: translateY(-2px);
+}
+
+.mxd-shell .mxd-avatar {
+  background: linear-gradient(135deg, #ffb87d, #ff6508) !important;
+  color: white !important;
+  box-shadow: 0 4px 15px #ff650830;
+}
+
+.mxd-shell .mxd-dropdown,
+.mxd-shell .mxd-search-results {
+  background: #fffffffa !important;
+  border: 1px solid #ebe7e3 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 50px #17171715 !important;
+  backdrop-filter: blur(20px);
+  animation: cinemaPopover .25s var(--cinema-ease) both;
+}
+
+/* =====================================================
+   DASHBOARD — CINEMATIC HERO
+===================================================== */
+
+.mxd-shell .mxd-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.mxd-shell .mxd-page-heading {
+  margin-bottom: 0 !important;
+}
+
+.mxd-shell .mxd-page-heading h1 {
+  font-size: clamp(30px, 3.5vw, 48px) !important;
+  letter-spacing: -2px;
+  font-weight: 600;
+}
+
+.mxd-shell .mxd-cinematic-hero {
+  min-height: 390px !important;
+  border-radius: 26px !important;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 75% 35%,
+      #633b24,
+      transparent 50%
+    ),
+    linear-gradient(125deg, #151517, #29221e) !important;
+
+  border: 1px solid #ffffff12 !important;
+  box-shadow: 0 22px 55px #38251b25 !important;
+}
+
+.mxd-shell .mxd-hero-copy {
+  position: relative;
+  z-index: 2;
+  animation: cinemaPageEnter .9s var(--cinema-ease) both;
+}
+
+.mxd-shell .mxd-hero-copy h1,
+.mxd-shell .mxd-hero-copy h2 {
+  color: #fff !important;
+  letter-spacing: -2.5px;
+}
+
+.mxd-shell .mxd-hero-copy p {
+  color: #c6bcb5 !important;
+}
+
+.mxd-shell .mxd-live-scene {
+  filter: saturate(1.1);
+}
+
+.mxd-shell .mxd-cinematic-primary {
+  background: linear-gradient(110deg, #ff963e, #ff5900) !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  color: white !important;
+  box-shadow: 0 10px 28px #ff650845;
+}
+
+.mxd-shell .mxd-cinematic-secondary {
+  background: #ffffff0d !important;
+  color: white !important;
+  border: 1px solid #ffffff25 !important;
+  backdrop-filter: blur(12px);
+}
+
+/* =====================================================
+   SHARED PREMIUM CARDS
+===================================================== */
+
+.mxd-shell :is(
+  .mxd-stat-card,
+  .mxd-quick-card,
+  .mxd-panel,
+  .mxd-interaction-card,
+  .mc-card,
+  .mx-panel,
+  .nano-panel,
+  .nano-stat,
+  .mai-provider-card
+) {
+  min-width: 0;
+
+  background: #ffffffed !important;
+  border: 1px solid #eae7e2 !important;
+  border-radius: 20px !important;
+
+  box-shadow:
+    0 4px 10px #16161603,
+    0 14px 35px #16161605 !important;
+
+  transition:
+    transform .35s var(--cinema-ease),
+    box-shadow .35s var(--cinema-ease),
+    border-color .35s ease !important;
+}
+
+.mxd-shell :is(
+  .mxd-stat-card,
+  .mxd-quick-card,
+  .mxd-interaction-card,
+  .nano-stat
+):hover {
+  transform: translateY(-5px);
+  border-color: #ff650850 !important;
+  box-shadow: 0 18px 40px #ff650812 !important;
+}
+
+.mxd-shell :is(
+  .mxd-stat-icon,
+  .mxd-quick-icon,
+  .nano-stat-icon
+) {
+  border-radius: 14px !important;
+  background: linear-gradient(
+    135deg,
+    #fff4e9,
+    #ffe6d3
+  ) !important;
+  color: #f66a17 !important;
+}
+
+.mxd-shell .mxd-quick-grid,
+.mxd-shell .mxd-explore-grid,
+.mxd-shell .mxd-interaction-grid,
+.mxd-shell .mxd-analytics-grid {
+  gap: 20px !important;
+}
+
+/* DASHBOARD MODEL CARDS */
+
+.mxd-shell .mxd-explore-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px !important;
+  background: white !important;
+  border: 1px solid #eae7e2 !important;
+  transition: all .4s var(--cinema-ease) !important;
+}
+
+.mxd-shell .mxd-explore-image {
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    #ffffff,
+    #e8e3dd
+  ) !important;
+}
+
+.mxd-shell .mxd-explore-image img {
+  transition: transform .7s var(--cinema-ease);
+}
+
+.mxd-shell .mxd-explore-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px #17171712;
+  border-color: #ff650850 !important;
+}
+
+.mxd-shell .mxd-explore-card:hover img {
+  transform: scale(1.1);
+}
+
+/* =====================================================
+   SHARED MODULE HEADERS
+===================================================== */
+
+.mxd-shell :is(
+  .mc-page,
+  .ml-page,
+  .mai-page,
+  .nano-page,
+  .mx-module
+) {
+  width: 100%;
+  min-width: 0;
+  padding: 0 !important;
+  color: var(--cinema-text);
+}
+
+.mxd-shell :is(
+  .mc-page,
+  .mx-module,
+  .ml-page,
+  .nano-page,
+  .mai-page
+) h1 {
+  font-size: clamp(28px, 3.2vw, 43px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -1.7px !important;
+  line-height: 1.15;
+}
+
+.mxd-shell .mx-module > header,
+.mxd-shell .mc-page > header,
+.mxd-shell .ml-head {
+  position: relative;
+  overflow: hidden;
+
+  padding: 30px !important;
+  margin-bottom: 24px !important;
+
+  border-radius: 22px;
+  border: 1px solid #ffffff0d;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      #ff65083b,
+      transparent 55%
+    ),
+    linear-gradient(120deg, #171719, #302720);
+
+  color: white !important;
+  box-shadow: 0 12px 35px #18181815;
+}
+
+.mxd-shell .mx-module > header h1,
+.mxd-shell .mc-page > header h1,
+.mxd-shell .ml-head h1 {
+  color: white !important;
+}
+
+.mxd-shell .mx-module > header p,
+.mxd-shell .mc-page > header p,
+.mxd-shell .ml-head p {
+  color: #bdb5af !important;
+}
+
+.mxd-shell .mx-module > header small,
+.mxd-shell .mc-page > header small,
+.mxd-shell .ml-head small {
+  color: #ff9a5c !important;
+  font-size: 10px !important;
+  letter-spacing: 2px;
+}
+
+/* =====================================================
+   AI CREATION STUDIO
+===================================================== */
+
+.mxd-shell .mc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px;
+  margin-bottom: 22px;
+
+  border-radius: 16px;
+  background: #eae7e2;
+}
+
+.mxd-shell .mc-tabs button {
+  min-height: 44px;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: transparent;
+  color: #6d6863;
+  transition: all .3s ease;
+}
+
+.mxd-shell .mc-tabs button[aria-pressed="true"] {
+  background: white !important;
+  color: #ed610b !important;
+  box-shadow: 0 4px 14px #1717170c;
+}
+
+.mxd-shell .mc-grid {
+  gap: 24px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mxd-shell .mc-card {
+  padding: 26px !important;
+}
+
+.mxd-shell .mc-drop {
+  min-height: 260px;
+  border: 2px dashed #e2d9d1 !important;
+  border-radius: 18px !important;
+  background: #fbfaf8 !important;
+  transition: all .3s ease;
+}
+
+.mxd-shell .mc-drop:hover {
+  background: #fff4eb !important;
+  border-color: #ff762b !important;
+}
+
+.mxd-shell .mc-result {
+  min-height: 320px;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #39332e,
+      #18181b
+    ) !important;
+  color: #ddd4cb !important;
+}
+
+/* =====================================================
+   MODEL LIBRARY
+===================================================== */
+
+.mxd-shell .ml-grid {
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 22px !important;
+}
+
+.mxd-shell .ml-card {
+  aspect-ratio: 1.15 !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #ffffff,
+      #e8e5df
+    ) !important;
+
+  box-shadow: 0 8px 24px #17171708 !important;
+}
+
+.mxd-shell .ml-picture img {
+  padding: 18px;
+  transition: transform .65s var(--cinema-ease);
+}
+
+.mxd-shell .ml-overlay {
+  opacity: 1 !important;
+  transform: none !important;
+  padding: 42px 16px 16px !important;
+
+  background: linear-gradient(
+    transparent,
+    #171719e8
+  ) !important;
+}
+
+.mxd-shell .ml-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px #17171716 !important;
+}
+
+.mxd-shell .ml-card:hover img {
+  transform: scale(1.1);
+}
+
+.mxd-shell .ml-format {
+  background: #ffffffd9 !important;
+  backdrop-filter: blur(12px);
+  border-radius: 8px !important;
+}
+
+.mxd-shell .ml-search {
+  background: #ffffff12 !important;
+  border-color: #ffffff20 !important;
+  color: #ffb181 !important;
+}
+
+.mxd-shell .ml-search input {
+  color: white !important;
+}
+
+.mxd-shell .ml-search input::placeholder {
+  color: #aaa19b;
+}
+
+/* =====================================================
+   AI ASSISTANT
+===================================================== */
+
+.mxd-shell .mai-header {
+  padding: 24px !important;
+  border-radius: 20px !important;
+
+  background:
+    radial-gradient(
+      ellipse at right,
+      #ff65082a,
+      transparent 60%
+    ),
+    #1c1c20 !important;
+
+  color: white !important;
+}
+
+.mxd-shell .mai-header h1 {
+  color: white !important;
+}
+
+.mxd-shell .mai-header p {
+  color: #b8b2ac !important;
+}
+
+.mxd-shell .mai-chat {
+  background: #ffffffd9 !important;
+  border: 1px solid #e8e4df !important;
+  border-radius: 22px !important;
+  overflow: hidden;
+}
+
+.mxd-shell .mai-sidebar {
+  background: #ffffff !important;
+  border: 1px solid #e8e4df !important;
+  border-radius: 20px !important;
+}
+
+.mxd-shell .mai-orb {
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ffc08c,
+    #ff6508 50%,
+    #b72e00
+  ) !important;
+
+  box-shadow: 0 0 55px #ff650835;
+  animation: cinemaFloat 5s ease-in-out infinite;
+}
+
+.mxd-shell .mai-input-box {
+  background: #f8f7f5 !important;
+  border: 1px solid #e8e4df !important;
+  border-radius: 18px !important;
+}
+
+.mxd-shell .mai-input-box:focus-within {
+  border-color: #ff6508 !important;
+  box-shadow: 0 0 0 4px #ff65080b;
+}
+
+.mxd-shell .mai-message {
+  animation: cinemaPageEnter .3s var(--cinema-ease) both;
+}
+
+.mxd-shell .mai-suggestions button {
+  border-radius: 14px !important;
+  border: 1px solid #e9e5df !important;
+  background: white !important;
+  transition: all .25s ease;
+}
+
+.mxd-shell .mai-suggestions button:hover {
+  transform: translateY(-3px);
+  border-color: #ff6508 !important;
+  background: #fff7f0 !important;
+}
+
+/* =====================================================
+   NANO TECHNOLOGY
+===================================================== */
+
+.mxd-shell .nano-header {
+  padding: 30px !important;
+  border-radius: 24px !important;
+
+  background:
+    radial-gradient(
+      ellipse at right,
+      #ff650830,
+      transparent 55%
+    ),
+    #19191d !important;
+
+  color: white !important;
+}
+
+.mxd-shell .nano-header h1 {
+  color: white !important;
+}
+
+.mxd-shell .nano-header p {
+  color: #c4bcb7 !important;
+}
+
+.mxd-shell .nano-canvas {
+  min-height: 420px;
+  border-radius: 18px !important;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #33343c,
+      #121216
+    ) !important;
+
+  overflow: hidden;
+}
+
+.mxd-shell .nano-element-card {
+  border-radius: 13px !important;
+  transition: all .3s var(--cinema-ease);
+}
+
+.mxd-shell .nano-element-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px #ff650818;
+}
+
+/* =====================================================
+   ALL OTHER WORKSPACE MODULES
+
+   Gesture Academy
+   Voice Academy
+   Smart Lighting
+   Deep Inspector
+   Crew Rooms
+   Collaboration
+   Scene History
+   My Models
+   Settings
+===================================================== */
+
+.mxd-shell .mx-module {
+  display: grid;
+  gap: 24px !important;
+}
+
+.mxd-shell .mx-module .mx-panel {
+  padding: 24px !important;
+}
+
+.mxd-shell .mx-module .mx-panel h2 {
+  font-size: 20px !important;
+  letter-spacing: -.6px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.mxd-shell .mx-module .mx-grid {
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 20px !important;
+}
+
+.mxd-shell .mx-module .mx-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px !important;
+  align-items: center;
+}
+
+.mxd-shell .mx-module .mx-view {
+  height: clamp(380px, 55vh, 650px) !important;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #38343a,
+      #17171b
+    ) !important;
+
+  border-radius: 18px !important;
+  overflow: hidden;
+}
+
+.mxd-shell .mx-module .mx-notice {
+  padding: 14px 18px !important;
+  border: 1px solid #ff650820;
+  background: #fff5eb !important;
+  border-radius: 12px !important;
+}
+
+.mxd-shell .mx-module label {
+  gap: 9px !important;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mxd-shell .mx-module img {
+  border-radius: 14px;
+}
+
+/* =====================================================
+   PREMIUM BUTTONS
+===================================================== */
+
+.mxd-shell :is(
+  .mc-primary,
+  .nano-primary,
+  .mai-send,
+  .mxd-primary,
+  .mx-module button,
+  .mx-module .mx-link
+) {
+  position: relative;
+  overflow: hidden;
+  min-height: 42px;
+
+  background: linear-gradient(
+    110deg,
+    #ff943e,
+    #ff5b00
+  ) !important;
+
+  color: white !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+
+  font-weight: 600;
+  box-shadow: 0 5px 16px #ff650823;
+
+  transition:
+    transform .25s var(--cinema-ease),
+    box-shadow .25s ease !important;
+}
+
+.mxd-shell :is(
+  .mc-primary,
+  .nano-primary,
+  .mai-send,
+  .mxd-primary,
+  .mx-module button,
+  .mx-module .mx-link
+)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    #ffffff40 50%,
+    transparent 75%
+  );
+
+  transform: translateX(-150%);
+  transition: transform .65s ease;
+  pointer-events: none;
+}
+
+.mxd-shell :is(
+  .mc-primary,
+  .nano-primary,
+  .mai-send,
+  .mxd-primary,
+  .mx-module button,
+  .mx-module .mx-link
+):hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px #ff650838;
+}
+
+.mxd-shell :is(
+  .mc-primary,
+  .nano-primary,
+  .mai-send,
+  .mxd-primary,
+  .mx-module button,
+  .mx-module .mx-link
+):hover::after {
+  transform: translateX(150%);
+}
+
+.mxd-shell button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   INPUTS AND FORM CONTROLS
+===================================================== */
+
+.mxd-shell .mx-module :is(
+  input:not([type="checkbox"]):not([type="range"]),
+  select,
+  textarea
+),
+.mxd-shell .mc-card :is(
+  input:not([type="file"]),
+  select,
+  textarea
+) {
+  padding: 12px 14px !important;
+  border: 1px solid #e5e0da !important;
+  border-radius: 11px !important;
+  background: #fbfaf8 !important;
+  color: #252529 !important;
+  font: inherit;
+  transition: all .25s ease;
+}
+
+.mxd-shell .mx-module :is(
+  input,
+  select,
+  textarea
+):focus,
+.mxd-shell .mc-card :is(
+  input,
+  select,
+  textarea
+):focus {
+  outline: none;
+  border-color: #ff6508 !important;
+  box-shadow: 0 0 0 4px #ff650810;
+}
+
+.mxd-shell input[type="range"],
+.mxd-shell input[type="checkbox"] {
+  accent-color: #ff6508;
+}
+
+/* =====================================================
+   LOGIN AND REGISTER
+===================================================== */
+
+.mxa-root .mxa-visual {
+  background:
+    radial-gradient(
+      ellipse at 30% 30%,
+      #69331d,
+      transparent 55%
+    ),
+    linear-gradient(135deg, #141416, #29201b) !important;
+}
+
+.mxa-root .mxa-visual-content {
+  animation: cinemaPageEnter .8s var(--cinema-ease) both;
+}
+
+.mxa-root .mxa-visual-content h1 {
+  color: white !important;
+}
+
+.mxa-root .mxa-visual-content > p {
+  color: #c5bcb5 !important;
+}
+
+.mxa-root .mxa-form {
+  animation: cinemaPageEnter .65s var(--cinema-ease) both;
+}
+
+.mxa-root .mxa-input {
+  border-radius: 13px !important;
+  transition: all .25s ease;
+}
+
+.mxa-root .mxa-input:focus-within {
+  border-color: #ff6508 !important;
+  box-shadow: 0 0 0 4px #ff650810;
+}
+
+.mxa-root .mxa-submit {
+  background: linear-gradient(
+    110deg,
+    #ff943e,
+    #ff5b00
+  ) !important;
+
+  border-radius: 13px !important;
+  box-shadow: 0 8px 24px #ff65082b;
+  transition: all .3s var(--cinema-ease);
+}
+
+.mxa-root .mxa-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px #ff650840;
+}
+
+/* =====================================================
+   LOADING SCREEN
+===================================================== */
+
+.mx-cinema-loading {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.mx-cinema-loading h3 {
+  font-size: 21px;
+  font-weight: 600;
+  color: #26262a;
+}
+
+.mx-cinema-loading p {
+  color: #8d8781;
+  font-size: 13px;
+}
+
+.mx-cinema-loader {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 16px;
+}
+
+.mx-cinema-loader span {
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-top-color: #ff6508;
+  border-radius: 50%;
+  animation: cinemaSpin 1.5s linear infinite;
+}
+
+.mx-cinema-loader span:nth-child(2) {
+  inset: 10px;
+  border-top-color: #ffb278;
+  animation-direction: reverse;
+}
+
+.mx-cinema-loader span:nth-child(3) {
+  inset: 20px;
+  border-top-color: #ff6508;
+  animation-duration: .8s;
+}
+
+/* =====================================================
+   SCROLLBARS
+===================================================== */
+
+.mxd-shell * {
+  scrollbar-width: thin;
+  scrollbar-color: #bcb5ae65 transparent;
+}
+
+.mxd-shell *::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.mxd-shell *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mxd-shell *::-webkit-scrollbar-thumb {
+  background: #bcb5ae65;
+  border-radius: 10px;
+}
+
+.mxd-shell *::-webkit-scrollbar-thumb:hover {
+  background: #ff650890;
+}
+
+/* =====================================================
+   ANIMATION ENGINE
+===================================================== */
+
+@keyframes cinemaPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cinemaPopover {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cinemaDrift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(-100px, 100px) scale(1.2);
+  }
+}
+
+@keyframes cinemaFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes cinemaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   RESPONSIVE LAYOUT
+===================================================== */
+
+@media (max-width: 1200px) {
+  .mxd-shell .mxd-main {
+    padding: 20px !important;
+  }
+
+  .mxd-shell .mxd-topbar {
+    padding: 12px 20px !important;
+  }
+
+  .mxd-shell .mxd-cinematic-hero {
+    min-height: 340px !important;
+  }
+}
+
+@media (max-width: 1000px) {
+  .mxd-shell .mc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mxd-shell .mx-module > header,
+  .mxd-shell .mc-page > header,
+  .mxd-shell .ml-head {
+    padding: 22px !important;
+  }
+
+  .mxd-shell .mxd-search {
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 760px) {
+  .mxd-shell .mxd-main {
+    padding: 12px !important;
+  }
+
+  .mxd-shell .mxd-topbar {
+    padding: 10px 14px !important;
+  }
+
+  .mxd-shell .mxd-topbar-title small {
+    display: none;
+  }
+
+  .mxd-shell .mxd-topbar-title strong {
+    font-size: 14px !important;
+  }
+
+  .mxd-shell .mxd-cinematic-hero {
+    min-height: 300px !important;
+    border-radius: 18px !important;
+  }
+
+  .mxd-shell .mx-module .mx-panel,
+  .mxd-shell .mc-card {
+    padding: 16px !important;
+  }
+
+  .mxd-shell .mx-module .mx-view {
+    height: 360px !important;
+  }
+
+  .mxd-shell .ml-grid {
+    grid-template-columns:
+      repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+    gap: 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-cinema-page,
+  .mx-cinema-orb,
+  .mx-cinema-loader span,
+  .mxd-shell .mai-orb {
+    animation: none !important;
+  }
+
+  .mxd-shell *,
+  .mxa-root * {
+    transition: none !important;
+  }
+}

@@ -1,494 +1,495 @@
-import { useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import CinematicBackground from "../components/CinematicBackground";
-import { Play, Pause } from "lucide-react";
-import { motion } from "framer-motion";
-import {
-  Box,
-  Sparkles,
-  ArrowUpRight,
-  ArrowRight,
-  Upload,
-  Users,
-  Layers,
-  Clock3,
-  Activity,
-  Atom,
-  Scan,
-  Hand,
-  Mic,
-  ChevronRight,
-  CalendarDays,
-  Plus,
-  Globe2,
-} from "lucide-react";
+import { Canvas, useFrame } from "@react-three/fiber";
 
 import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
+  useGLTF,
+  Center,
+  OrbitControls,
+  ContactShadows,
+  Float,
+  Environment,
+  Lightformer,
+} from "@react-three/drei";
+
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Sparkles,
+  Box,
+  Atom,
+  Hand,
+  Mic,
+  Bot,
+  Layers,
+  Pause,
+  Play,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 import "../styles/Dashboard.css";
 
-const quickActions = [
+const exhibits = [
   {
-    title: "Generate 3D",
-    description: "Transform images into models",
-    icon: Sparkles,
+    name: "The Observatory",
+    type: "Precision engineering",
+    url: "/models/household/Telescope.glb",
+  },
+  {
+    name: "The Golden Hour",
+    type: "Industrial design",
+    url: "/models/household/Grandfathers Clock.glb",
+  },
+  {
+    name: "The Atlas",
+    type: "World exploration",
+    url: "/models/household/Globe.glb",
+  },
+];
+
+const experiences = [
+  {
+    number: "01",
+    title: "Creation Studio",
+    description: "Transform your imagination into three dimensions.",
+    image: "/images/morphix-robot.webp",
     path: "/app/creation",
-    color: "orange",
+    icon: Sparkles,
   },
   {
-    title: "Import Model",
-    description: "Explore your existing assets",
-    icon: Upload,
-    path: "/app/creation?tab=import",
-    color: "purple",
-  },
-  {
-    title: "Open 3D Studio",
-    description: "Interact with your creations",
-    icon: Box,
+    number: "02",
+    title: "3D Workspace",
+    description: "Shape, refine and perfect every detail.",
+    image: "/images/studio.webp",
     path: "/app/studio",
-    color: "blue",
+    icon: Box,
   },
   {
-    title: "Create Crew Room",
-    description: "Design together in real time",
-    icon: Users,
-    path: "/app/rooms",
-    color: "green",
-  },
-];
-
-const explore = [
-  {
-    title: "Nano Technology",
-    category: "SCIENTIFIC EXPLORATION",
+    number: "03",
+    title: "Nano Laboratory",
+    description: "Discover extraordinary worlds at microscopic scale.",
     image: "/images/nano.webp",
-    icon: Atom,
     path: "/app/nano",
+    icon: Atom,
   },
   {
-    title: "Professional 3D Studio",
-    category: "CREATIVE WORKSPACE",
-    image: "/images/studio.png",
-    icon: Box,
-    path: "/app/studio",
-  },
-  {
+    number: "04",
     title: "Gesture Intelligence",
-    category: "NATURAL INTERACTION",
+    description: "Interact with digital objects through natural movement.",
     image: "/images/gesture.webp",
-    icon: Hand,
     path: "/app/gesture",
+    icon: Hand,
   },
 ];
 
-const statistics = [
-  { label: "Total Models", value: "0", icon: Box },
-  { label: "Generated Models", value: "0", icon: Sparkles },
-  { label: "Saved Scenes", value: "0", icon: Layers },
-  { label: "Crew Rooms", value: "0", icon: Users },
-];
+function Exhibit({ url, playing }) {
+  const { scene } = useGLTF(url);
+  const group = useRef();
 
-const chartData = [
-  { day: "Mon", models: 0 },
-  { day: "Tue", models: 0 },
-  { day: "Wed", models: 0 },
-  { day: "Thu", models: 0 },
-  { day: "Fri", models: 0 },
-  { day: "Sat", models: 0 },
-  { day: "Sun", models: 0 },
-];
+  useFrame((_, delta) => {
+    if (playing && group.current) {
+      group.current.rotation.y += delta * 0.25;
+    }
+  });
 
-const animation = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45 },
-  },
-};
-
-function Reveal({ children, className = "", delay = 0 }) {
   return (
-    <motion.div
-      className={className}
-      variants={animation}
-      initial="hidden"
-      animate="visible"
-      transition={{ delay }}
+    <Float
+      speed={playing ? 1.4 : 0}
+      rotationIntensity={0}
+      floatIntensity={playing ? 0.25 : 0}
     >
-      {children}
-    </motion.div>
+      <group ref={group}>
+        <Center scale={1}>
+          <primitive object={scene} />
+        </Center>
+      </group>
+    </Float>
+  );
+}
+
+function GoldenOrbit({ playing }) {
+  const orbit = useRef();
+
+  useFrame((state) => {
+    if (playing && orbit.current) {
+      orbit.current.rotation.z =
+        Math.sin(state.clock.elapsedTime * 0.3) * 0.2;
+    }
+  });
+
+  return (
+    <group ref={orbit} rotation={[0.65, 0.3, -0.3]}>
+      <mesh>
+        <torusGeometry args={[2.1, 0.012, 16, 180]} />
+        <meshStandardMaterial
+          color="#ffd29a"
+          emissive="#ffac42"
+          emissiveIntensity={4}
+          toneMapped={false}
+        />
+      </mesh>
+
+      <mesh>
+        <torusGeometry args={[2.14, 0.035, 16, 180]} />
+        <meshBasicMaterial
+          color="#ffbd65"
+          transparent
+          opacity={0.08}
+          depthWrite={false}
+        />
+      </mesh>
+    </group>
+  );
+}
+
+function ExhibitionScene({ model, playing }) {
+  return (
+    <Canvas
+      shadows
+      dpr={[1, 1.5]}
+      camera={{
+        position: [4, 2.2, 6],
+        fov: 42,
+      }}
+      gl={{ alpha: true, antialias: true }}
+      fallback={<div className="gold-scene-fallback" />}
+    >
+      <ambientLight intensity={0.6} />
+
+      <spotLight
+        position={[4, 7, 4]}
+        color="#ffe0b0"
+        intensity={80}
+        angle={0.55}
+        penumbra={1}
+        castShadow
+      />
+
+      <pointLight
+        position={[-4, 2, -2]}
+        color="#ff9a36"
+        intensity={25}
+      />
+
+      <directionalLight
+        position={[0, 3, -5]}
+        color="#ffe5bc"
+        intensity={2}
+      />
+
+      <Environment resolution={256}>
+        <Lightformer
+          intensity={3}
+          position={[0, 5, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+          scale={[10, 10, 1]}
+        />
+
+        <Lightformer
+          intensity={2}
+          color="#e9b678"
+          position={[5, 2, 2]}
+          scale={[4, 6, 1]}
+        />
+      </Environment>
+
+      <Suspense fallback={null}>
+        <group position={[0, 0.2, 0]}>
+          <Exhibit
+            key={model.url}
+            url={model.url}
+            playing={playing}
+          />
+
+          <GoldenOrbit playing={playing} />
+        </group>
+      </Suspense>
+
+      <mesh position={[0, -1.55, 0]} receiveShadow>
+        <cylinderGeometry args={[1.8, 2, 0.35, 96]} />
+
+        <meshStandardMaterial
+          color="#34241b"
+          metalness={0.75}
+          roughness={0.24}
+        />
+      </mesh>
+
+      <ContactShadows
+        position={[0, -1.35, 0]}
+        opacity={0.7}
+        scale={8}
+        blur={2.5}
+        far={5}
+      />
+
+      <OrbitControls
+        enablePan={false}
+        enableZoom={false}
+        enableDamping
+        minPolarAngle={0.7}
+        maxPolarAngle={1.7}
+      />
+    </Canvas>
   );
 }
 
 export default function Dashboard() {
-  const [period, setPeriod] = useState("7");
-  const [backgroundAnimated, setBackgroundAnimated] = useState(true);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(true);
 
-  const [backgroundQuality, setBackgroundQuality] = useState("balanced");
-  const displayedChart =
-    period === "7"
-      ? chartData
-      : Array.from({ length: 30 }, (_, i) => ({
-          day: `${i + 1}`,
-          models: 0,
-        }));
+  const model = exhibits[index];
 
-  const today = new Date().toLocaleDateString("en-IN", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  });
+  function changeExhibit(direction) {
+    setIndex((current) =>
+      (current + direction + exhibits.length) % exhibits.length
+    );
+  }
 
   return (
-    <div className="mxd-dashboard">
-      {/* PAGE TITLE */}
+    <div className="gold-dashboard">
 
-      <Reveal className="mxd-page-heading">
-        <div>
-          <div className="mxd-eyebrow">
-            <span /> CREATIVE COMMAND CENTER
+      {/* CINEMATIC HERO */}
+
+      <section className="gold-hero">
+        <div className="gold-architecture">
+          <div className="gold-arch gold-arch-one" />
+          <div className="gold-arch gold-arch-two" />
+          <div className="gold-column gold-column-one" />
+          <div className="gold-column gold-column-two" />
+          <div className="gold-floor" />
+        </div>
+
+        <div className="gold-hero-copy">
+          <div className="gold-eyebrow">
+            <span />
+            THE ART OF POSSIBILITY
           </div>
 
           <h1>
-            Overview<span>.</span>
+            Turn imagination
+            <br />
+            into <em>reality.</em>
           </h1>
 
-          <p>Everything you need to create beyond dimensions.</p>
-        </div>
-
-        <div className="mxd-date">
-          <CalendarDays size={17} />
-          {today}
-        </div>
-      </Reveal>
-
-      {/* HERO SECTION */}
-
-      <Reveal className="mxd-hero mxd-cinematic-hero">
-        <div className="mxd-live-scene">
-          <CinematicBackground
-            theme="dark"
-            quality={backgroundQuality}
-            animated={backgroundAnimated}
-            interactive={true}
-            opacity={1}
-          />
-        </div>
-
-        <div className="mxd-cinematic-gradient" />
-        <div className="mxd-cinematic-grid" />
-
-        <div className="mxd-hero-copy">
-          <div className="mxd-live-badge">
-            <span className="mxd-live-pulse" />
-            INTERACTIVE 3D WORKSPACE
-          </div>
-
-          <div className="mxd-hero-kicker">IMAGINATION WITHOUT LIMITS</div>
-
-          <h2>
-            Imagine.
-            <br />
-            Create.
-            <br />
-            <span>Go beyond.</span>
-          </h2>
-
           <p>
-            Transform your imagination into immersive three-dimensional
-            experiences with MorphiX.
+            A new dimension of creativity.
+            Transform ideas into extraordinary 3D experiences
+            with the power of intelligent design.
           </p>
 
-          <div className="mxd-cinematic-actions">
-            <Link to="/app/creation" className="mxd-cinematic-primary">
-              <Sparkles size={19} />
-              Generate 3D
-              <ArrowUpRight size={17} />
+          <div className="gold-hero-actions">
+            <Link
+              to="/app/creation"
+              className="gold-button-primary"
+            >
+              Start creating
+              <ArrowRight size={18} />
             </Link>
 
-            <Link to="/app/studio" className="mxd-cinematic-secondary">
-              <Box size={18} />
-              Open Studio
+            <Link
+              to="/app/studio"
+              className="gold-button-secondary"
+            >
+              <Play size={16} />
+              Explore studio
             </Link>
           </div>
 
-          <div className="mxd-hero-capabilities">
-            <span>
-              <Hand size={14} /> Gesture
-            </span>
-
-            <span>
-              <Mic size={14} /> Voice
-            </span>
-
-            <span>
-              <Users size={14} /> Collaborate
-            </span>
+          <div className="gold-hero-note">
+            <span>01 — 03</span>
+            <i />
+            DESIGNED FOR THE CURIOUS
           </div>
         </div>
 
-        <div className="mxd-scene-label">
-          <span />
-          MORPHIX REALTIME ENGINE
-          <small>Interactive procedural 3D</small>
-        </div>
+        <div className="gold-exhibition">
+          <div className="gold-exhibition-light" />
 
-        <div className="mxd-scene-controls">
-          <button
-            title={backgroundAnimated ? "Pause animation" : "Resume animation"}
-            aria-label={
-              backgroundAnimated ? "Pause animation" : "Resume animation"
-            }
-            onClick={() => setBackgroundAnimated((previous) => !previous)}
-          >
-            {backgroundAnimated ? <Pause size={17} /> : <Play size={17} />}
-          </button>
+          <div className="gold-canvas">
+            <ExhibitionScene
+              model={model}
+              playing={playing}
+            />
+          </div>
 
-          <select
-            aria-label="3D background quality"
-            value={backgroundQuality}
-            onChange={(event) => setBackgroundQuality(event.target.value)}
-          >
-            <option value="low">Performance</option>
-            <option value="balanced">Balanced</option>
-            <option value="high">High Quality</option>
-          </select>
-        </div>
-
-        <span className="mxd-corner top-left" />
-        <span className="mxd-corner top-right" />
-        <span className="mxd-corner bottom-left" />
-        <span className="mxd-corner bottom-right" />
-      </Reveal>
-
-      {/* STATISTICS */}
-
-      <div className="mxd-stats">
-        {statistics.map(({ label, value, icon: Icon }, i) => (
-          <Reveal key={label} className="mxd-stat-card" delay={i * 0.08}>
-            <div className="mxd-stat-top">
-              <div className="mxd-stat-icon">
-                <Icon size={21} />
-              </div>
-
-              <ArrowUpRight size={17} />
+          <div className="gold-exhibit-caption">
+            <div>
+              <span>FEATURED EXHIBIT / 0{index + 1}</span>
+              <h3>{model.name}</h3>
+              <p>{model.type}</p>
             </div>
 
-            <strong>{value}</strong>
-            <span>{label}</span>
-            <small>Data integration pending</small>
-          </Reveal>
-        ))}
-      </div>
+            <div className="gold-exhibit-controls">
+              <button
+                onClick={() => changeExhibit(-1)}
+                aria-label="Previous exhibit"
+              >
+                <ChevronLeft size={19} />
+              </button>
 
-      {/* QUICK ACTIONS */}
+              <button
+                onClick={() => setPlaying(!playing)}
+                aria-label={playing ? "Pause" : "Play"}
+              >
+                {playing ? (
+                  <Pause size={17} />
+                ) : (
+                  <Play size={17} />
+                )}
+              </button>
 
-      <section className="mxd-section">
-        <div className="mxd-section-heading">
-          <div>
-            <h2>Quick actions</h2>
-            <p>Jump directly into your creative workflow.</p>
+              <button
+                onClick={() => changeExhibit(1)}
+                aria-label="Next exhibit"
+              >
+                <ChevronRight size={19} />
+              </button>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div className="mxd-quick-grid">
-          {quickActions.map(
-            ({ title, description, icon: Icon, path, color }) => (
-              <Link key={title} to={path} className="mxd-quick-card">
-                <div className={`mxd-quick-icon ${color}`}>
-                  <Icon size={24} />
+      {/* CREATIVE CAPABILITIES */}
+
+      <section className="gold-capabilities">
+        <div>
+          <Sparkles size={25} />
+          <span>
+            <strong>AI-powered creation</strong>
+            <small>From inspiration to innovation</small>
+          </span>
+        </div>
+
+        <div>
+          <Box size={25} />
+          <span>
+            <strong>Interactive dimensions</strong>
+            <small>Explore beyond the ordinary</small>
+          </span>
+        </div>
+
+        <div>
+          <Hand size={25} />
+          <span>
+            <strong>Natural interaction</strong>
+            <small>Technology that understands you</small>
+          </span>
+        </div>
+      </section>
+
+      {/* EDITORIAL GALLERY */}
+
+      <section className="gold-gallery">
+        <div className="gold-section-heading">
+          <div>
+            <span className="gold-eyebrow">
+              THE CREATIVE COLLECTION
+            </span>
+
+            <h2>
+              A world of <em>possibilities.</em>
+            </h2>
+          </div>
+
+          <Link to="/app/library">
+            Explore collection
+            <ArrowUpRight size={18} />
+          </Link>
+        </div>
+
+        <div className="gold-gallery-grid">
+          {experiences.map(
+            ({ number, title, description, image, path, icon: Icon }) => (
+              <Link
+                to={path}
+                key={title}
+                className={`gold-gallery-item gold-item-${number}`}
+              >
+                <img
+                  src={image}
+                  alt={title}
+                  loading="lazy"
+                />
+
+                <div className="gold-gallery-shade" />
+
+                <div className="gold-gallery-top">
+                  <span>EXPERIENCE / {number}</span>
+                  <Icon size={22} strokeWidth={1.5} />
                 </div>
 
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <div className="gold-gallery-copy">
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
 
-                <ArrowUpRight size={18} className="mxd-quick-arrow" />
+                <div className="gold-gallery-arrow">
+                  <ArrowUpRight size={23} />
+                </div>
               </Link>
-            ),
+            )
           )}
         </div>
       </section>
 
-      {/* ANALYTICS AND ACTIVITY */}
+      {/* PERSONAL WORKSPACE */}
 
-      <div className="mxd-analytics-grid">
-        <Reveal className="mxd-panel">
-          <div className="mxd-panel-heading">
+      <section className="gold-personal">
+        <div className="gold-personal-intro">
+          <span className="gold-eyebrow">
+            YOUR CREATIVE JOURNEY
+          </span>
+
+          <h2>
+            Make it <em>yours.</em>
+          </h2>
+
+          <p>
+            Every extraordinary creation begins with a single idea.
+          </p>
+        </div>
+
+        <div className="gold-personal-links">
+          <Link to="/app/assistant">
+            <Bot size={24} />
+
             <div>
-              <h2>Creation activity</h2>
-              <p>Track your model generation activity.</p>
+              <strong>AI Assistant</strong>
+              <small>Your intelligent creative companion</small>
             </div>
 
-            <select value={period} onChange={(e) => setPeriod(e.target.value)}>
-              <option value="7">Last 7 days</option>
-              <option value="30">Last 30 days</option>
-            </select>
-          </div>
+            <ArrowUpRight size={19} />
+          </Link>
 
-          <div className="mxd-chart-total">
-            <strong>0</strong>
-            <span>Models generated</span>
-          </div>
+          <Link to="/app/voice">
+            <Mic size={24} />
 
-          <div className="mxd-chart">
-            <ResponsiveContainer width="100%" height={230}>
-              <AreaChart data={displayedChart}>
-                <defs>
-                  <linearGradient id="mxdChartFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#ff6508" stopOpacity={0.3} />
-                    <stop offset="100%" stopColor="#ff6508" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-
-                <CartesianGrid
-                  stroke="#e9e6e3"
-                  strokeDasharray="4 4"
-                  vertical={false}
-                />
-
-                <XAxis
-                  dataKey="day"
-                  tickLine={false}
-                  axisLine={false}
-                  tick={{ fontSize: 11, fill: "#8b949b" }}
-                />
-
-                <YAxis
-                  allowDecimals={false}
-                  domain={[0, 4]}
-                  tickLine={false}
-                  axisLine={false}
-                  tick={{ fontSize: 11, fill: "#8b949b" }}
-                />
-
-                <Tooltip />
-
-                <Area
-                  type="monotone"
-                  dataKey="models"
-                  stroke="#ff6508"
-                  strokeWidth={3}
-                  fill="url(#mxdChartFill)"
-                  animationDuration={1200}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div className="mxd-data-note">
-            <Activity size={15} />
-            Empty-state preview — analytics not connected.
-          </div>
-        </Reveal>
-
-        <Reveal className="mxd-panel">
-          <div className="mxd-panel-heading">
             <div>
-              <h2>Recent activity</h2>
-              <p>Your latest workspace updates.</p>
+              <strong>Voice Academy</strong>
+              <small>Speak your imagination into existence</small>
             </div>
 
-            <Clock3 size={20} />
-          </div>
+            <ArrowUpRight size={19} />
+          </Link>
 
-          <div className="mxd-empty">
-            <div className="mxd-empty-icon">
-              <Activity size={34} />
+          <Link to="/app/models">
+            <Layers size={24} />
+
+            <div>
+              <strong>My Models</strong>
+              <small>Your personal collection of creations</small>
             </div>
 
-            <h3>No activity yet</h3>
-
-            <p>
-              Your creations and saved scenes will appear here after
-              integration.
-            </p>
-
-            <Link to="/app/history">
-              View scene history <ArrowRight size={16} />
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-
-      {/* EXPLORE MODULES */}
-
-      <section className="mxd-section">
-        <div className="mxd-section-heading">
-          <div>
-            <h2>Explore your universe</h2>
-            <p>Discover new dimensions of creation.</p>
-          </div>
-
-          <Link to="/app/library" className="mxd-text-link">
-            Explore library <ArrowRight size={17} />
+            <ArrowUpRight size={19} />
           </Link>
         </div>
-
-        <div className="mxd-explore-grid">
-          {explore.map(({ title, category, image, icon: Icon, path }) => (
-            <Link key={title} to={path} className="mxd-explore-card">
-              <div className="mxd-explore-image">
-                <img src={image} alt={title} />
-
-                <div className="mxd-explore-icon">
-                  <Icon size={20} />
-                </div>
-              </div>
-
-              <div className="mxd-explore-content">
-                <small>{category}</small>
-                <h3>{title}</h3>
-                <span>
-                  Explore module <ArrowUpRight size={16} />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
       </section>
 
-      {/* INTERACTION MODULES */}
-
-      <section className="mxd-section">
-        <div className="mxd-section-heading">
-          <div>
-            <h2>Beyond traditional controls</h2>
-            <p>Experience a new way to interact with 3D.</p>
-          </div>
-        </div>
-
-        <div className="mxd-interaction-grid">
-          {[
-            ["Gesture Academy", Hand, "/app/gesture"],
-            ["Voice Academy", Mic, "/app/voice"],
-            ["Deep 3D Inspector", Scan, "/app/inspector"],
-            ["Crew Rooms", Globe2, "/app/rooms"],
-          ].map(([title, Icon, path]) => (
-            <Link key={title} to={path} className="mxd-interaction-card">
-              <div className="mxd-stat-icon">
-                <Icon size={22} />
-              </div>
-
-              <strong>{title}</strong>
-              <ChevronRight size={18} />
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <footer className="mxd-footer">
-        <span>© {new Date().getFullYear()} MorphiX</span>
-        <span>CREATE. EXPLORE. INTERACT.</span>
+      <footer className="gold-dashboard-footer">
+        <span>MORPHIX — BEYOND DIMENSIONS</span>
+        <span>Where imagination takes shape.</span>
       </footer>
     </div>
   );
