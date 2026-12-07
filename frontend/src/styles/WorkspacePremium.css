@@ -1,1075 +1,501 @@
+/* MORPHIX — CINEMATIC GOLD EDITION */
 
-/* ============================================
-   MORPHIX — PREMIUM INTERNAL WORKSPACE
-   Scoped styling: landing page remains unchanged
-============================================ */
+.cg-shell {
+  --cg-bg: #110d0a;
+  --cg-panel: #211811;
+  --cg-gold: #d6a66a;
+  --cg-champagne: #f7d9a0;
+  --cg-ivory: #f8f2e9;
+  --cg-muted: #a99b8e;
+  --cg-border: rgba(214, 166, 106, .17);
+  --cg-ease: cubic-bezier(.22, 1, .36, 1);
 
-.mxd-shell {
-  --mx-primary: #ff6508;
-  --mx-primary-dark: #e65300;
-  --mx-primary-light: #fff0e5;
-  --mx-background: #f6f7f9;
-  --mx-surface: #ffffff;
-  --mx-text: #18212e;
-  --mx-muted: #77818e;
-  --mx-border: #e9ebef;
-  --mx-radius: 18px;
-  --mx-shadow: 0 8px 32px rgba(23, 33, 46, 0.045);
-
-  display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
   min-height: 100dvh;
   width: 100%;
-
-  background: var(--mx-background);
-  color: var(--mx-text);
-
-  font-family: "Outfit", "Inter", sans-serif;
-  font-size: 14px;
-  line-height: 1.6;
-
-  transition: grid-template-columns 0.35s
-    cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--cg-bg);
+  color: var(--cg-ivory);
+  font-family: "Inter", Arial, sans-serif;
 }
 
-.mxd-shell *,
-.mxd-shell *::before,
-.mxd-shell *::after {
+.cg-shell * {
   box-sizing: border-box;
 }
 
-.mxd-shell.mxd-collapsed {
-  grid-template-columns: 76px minmax(0, 1fr);
-}
-
-.mxd-shell button,
-.mxd-shell input,
-.mxd-shell select,
-.mxd-shell textarea {
+.cg-shell button {
   font-family: inherit;
-}
-
-.mxd-shell button {
   cursor: pointer;
 }
 
-.mxd-shell button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.cg-shell a {
+  text-decoration: none;
 }
 
-.mxd-shell :focus-visible {
-  outline: 2px solid #ff6508;
-  outline-offset: 3px;
+.cg-gold {
+  color: var(--cg-gold);
 }
 
-/* ============================================
-   SIDEBAR
-============================================ */
+/* CINEMATIC ENVIRONMENT */
 
-.mxd-shell .mxd-sidebar {
-  position: sticky;
-  top: 0;
-
-  display: flex;
-  flex-direction: column;
-
-  width: 100%;
-  min-width: 0;
-  height: 100dvh;
-
-  padding: 22px 14px 14px;
-
-  background: #ffffff;
-  border-right: 1px solid var(--mx-border);
-
+.cg-atmosphere {
+  position: fixed;
+  inset: 0;
   overflow: hidden;
-  z-index: 40;
-
-  box-shadow: 5px 0 25px rgba(20, 30, 40, 0.025);
-}
-
-.mxd-shell .mxd-sidebar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-
-  flex-shrink: 0;
-  margin-bottom: 30px;
-}
-
-.mxd-shell .mxd-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  font-size: 24px;
-  font-weight: 750;
-  letter-spacing: -1.3px;
-  white-space: nowrap;
-
-  color: var(--mx-text);
-}
-
-.mxd-shell .mxd-brand strong {
-  color: var(--mx-primary);
-}
-
-.mxd-shell .mxd-brand-icon {
-  display: grid;
-  place-items: center;
-
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-
-  border-radius: 13px;
-
-  background: linear-gradient(
-    145deg,
-    #ff984f,
-    #ff6508
-  );
-
-  color: #ffffff;
-
-  box-shadow: 0 6px 18px #ff65082b;
-
-  transition: transform 0.35s ease;
-}
-
-.mxd-shell .mxd-brand:hover .mxd-brand-icon {
-  transform: rotate(-8deg) scale(1.05);
-}
-
-.mxd-shell .mxd-navigation {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-
-  flex: 1;
-  min-height: 0;
-
-  overflow-y: auto;
-  overflow-x: hidden;
-
-  scrollbar-width: thin;
-  scrollbar-color: #e8e9ec transparent;
-}
-
-.mxd-shell .mxd-nav-group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.mxd-shell .mxd-nav-group > small {
-  display: block;
-
-  margin: 0 0 7px 12px;
-
-  color: #9299a4;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-}
-
-.mxd-shell .mxd-nav-link {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  min-height: 44px;
-  padding: 11px 13px;
-
-  border: 1px solid transparent;
-  border-radius: 11px;
-
-  color: #626c79;
-
-  font-size: 12px;
-  font-weight: 550;
-  white-space: nowrap;
-
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.mxd-shell .mxd-nav-link svg {
-  flex-shrink: 0;
-  stroke-width: 1.7;
-}
-
-.mxd-shell .mxd-nav-link:hover {
-  background: #fff5ed;
-  color: #e65300;
-  transform: translateX(2px);
-}
-
-.mxd-shell .mxd-nav-link.active {
-  background: linear-gradient(
-    100deg,
-    #ffeadb,
-    #fff5ed
-  );
-
-  color: #e65300;
-  border-color: #ffddc5;
-  font-weight: 650;
-}
-
-.mxd-shell .mxd-nav-link.active::before {
-  content: "";
-  position: absolute;
-
-  left: 0;
-  top: 9px;
-  bottom: 9px;
-
-  width: 3px;
-  border-radius: 0 4px 4px 0;
-  background: #ff6508;
-}
-
-.mxd-shell .mxd-nav-link.active svg {
-  color: #ff6508;
-}
-
-/* Collapsed sidebar */
-
-.mxd-shell.mxd-collapsed .mxd-sidebar {
-  padding: 16px 10px;
-}
-
-.mxd-shell.mxd-collapsed .mxd-sidebar-header {
-  flex-direction: column;
-  gap: 12px;
-}
-
-.mxd-shell.mxd-collapsed .mxd-nav-link {
-  justify-content: center;
-  padding: 12px 8px;
-}
-
-.mxd-shell.mxd-collapsed .mxd-navigation {
-  gap: 16px;
-}
-
-/* Sidebar promotional card */
-
-.mxd-shell .mxd-sidebar-promo {
-  position: relative;
-  flex-shrink: 0;
-
-  padding: 16px;
-  margin-top: 16px;
-
-  border: 1px solid #ffdfc8;
-  border-radius: 16px;
-
-  background: linear-gradient(
-    145deg,
-    #fff6ef,
-    #ffead9
-  );
-
-  overflow: hidden;
-}
-
-.mxd-shell .mxd-sidebar-promo > svg {
-  color: #ff6508;
-}
-
-.mxd-shell .mxd-sidebar-promo h4 {
-  position: relative;
-  margin-top: 9px;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.mxd-shell .mxd-sidebar-promo p {
-  position: relative;
-  margin: 5px 0 12px;
-  color: #8b7565;
-  font-size: 11px;
-}
-
-.mxd-shell .mxd-sidebar-promo a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-
-  color: #df5700;
-  font-size: 11px;
-  font-weight: 650;
-}
-
-.mxd-shell .mxd-sidebar-bottom {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  flex-shrink: 0;
-  padding: 16px 8px 4px;
-
-  color: #9299a4;
-  font-size: 10px;
-}
-
-.mxd-shell .mxd-online-dot {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #22b779;
-}
-
-/* ============================================
-   MAIN WORKSPACE
-============================================ */
-
-.mxd-shell .mxd-workspace {
-  display: flex;
-  flex-direction: column;
-
-  width: 100%;
-  min-width: 0;
-  min-height: 100dvh;
-}
-
-.mxd-shell .mxd-main {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-
-  padding: clamp(16px, 2.5vw, 34px);
+  pointer-events: none;
+  z-index: -1;
 
   background:
     radial-gradient(
-      ellipse at 100% 0%,
-      #fff0e380,
-      transparent 35%
+      ellipse at 85% 0%,
+      #382317 0%,
+      transparent 48%
     ),
-    #f6f7f9;
+    linear-gradient(
+      135deg,
+      #100c09,
+      #1b130e 60%,
+      #110d0a
+    );
 }
 
-/* ============================================
-   TOP NAVIGATION BAR
-============================================ */
+.cg-light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  animation: cg-drift 18s ease-in-out infinite alternate;
+}
 
-.mxd-shell .mxd-topbar {
+.cg-light-one {
+  width: 550px;
+  height: 550px;
+  top: -350px;
+  right: 5%;
+  background: #e3a75c;
+  opacity: .17;
+}
+
+.cg-light-two {
+  width: 450px;
+  height: 450px;
+  bottom: -300px;
+  left: 10%;
+  background: #ad6530;
+  opacity: .12;
+  animation-delay: -8s;
+}
+
+.cg-grain {
+  position: absolute;
+  inset: 0;
+  opacity: .035;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+/* INTEGRATED NAVIGATION */
+
+.cg-header {
   position: sticky;
   top: 0;
+  z-index: 100;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 32px;
 
-  width: 100%;
-  min-height: 76px;
+  min-height: 88px;
+  padding: 18px 4%;
 
-  padding: 15px 30px;
-
-  border-bottom: 1px solid #e9ebef;
-
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(20px);
-
-  z-index: 35;
+  background: rgba(17, 13, 10, .94);
+  border-bottom: 1px solid var(--cg-border);
+  backdrop-filter: blur(16px);
 }
 
-.mxd-shell .mxd-topbar-title {
+.cg-brand {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
-
-  min-width: 0;
-}
-
-.mxd-shell .mxd-topbar-title small {
-  color: #9ba2ad;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-}
-
-.mxd-shell .mxd-topbar-title strong {
-  color: #18212e;
-  font-size: 17px;
-  font-weight: 650;
-}
-
-.mxd-shell .mxd-topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-width: 0;
-}
-
-.mxd-shell .mxd-search-wrap,
-.mxd-shell .mxd-popover-wrap {
-  position: relative;
-}
-
-.mxd-shell .mxd-search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  width: clamp(160px, 22vw, 310px);
-  min-height: 43px;
-  padding: 0 13px;
-
-  border: 1px solid #e7e9ee;
-  border-radius: 12px;
-
-  background: #f7f8fa;
-  color: #9299a4;
-
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.mxd-shell .mxd-search:focus-within {
-  border-color: #ffb181;
-  box-shadow: 0 0 0 4px #ff65080d;
-}
-
-.mxd-shell .mxd-search input {
-  width: 100%;
-  min-width: 0;
-
-  border: 0;
-  outline: none;
-  background: transparent;
-
-  color: #18212e;
-  font-size: 12px;
-}
-
-.mxd-shell .mxd-search button {
-  display: grid;
-  place-items: center;
-
-  padding: 3px;
-  border: 0;
-  background: transparent;
-  color: #9299a4;
-}
-
-.mxd-shell .mxd-icon-button {
-  display: grid;
-  place-items: center;
-
-  width: 39px;
-  height: 39px;
-  flex-shrink: 0;
-
-  border: 1px solid #e9ebef;
-  border-radius: 11px;
-
-  background: #ffffff;
-  color: #626c79;
-
-  transition: all 0.25s ease;
-}
-
-.mxd-shell .mxd-icon-button:hover {
-  background: #fff1e7;
-  border-color: #ffd3b6;
-  color: #ff6508;
-  transform: translateY(-2px);
-}
-
-.mxd-shell .mxd-profile {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  padding: 5px 9px;
-
-  border: 1px solid #e9ebef;
-  border-radius: 13px;
-
-  background: #ffffff;
-  color: #18212e;
-}
-
-.mxd-shell .mxd-avatar {
-  display: grid;
-  place-items: center;
-
-  width: 35px;
-  height: 35px;
-
-  border-radius: 10px;
-  background: #fff0e4;
-  color: #ff6508;
-  font-weight: 750;
-}
-
-.mxd-shell .mxd-profile-text {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-}
-
-.mxd-shell .mxd-profile-text strong {
-  font-size: 12px;
-}
-
-.mxd-shell .mxd-profile-text small {
-  font-size: 10px;
-  color: #9299a4;
-}
-
-/* Dropdown menus */
-
-.mxd-shell .mxd-dropdown {
-  position: absolute;
-  top: calc(100% + 12px);
-  right: 0;
-
-  min-width: 210px;
-  max-width: calc(100vw - 32px);
-  max-height: 360px;
-
-  padding: 10px;
-
-  background: #ffffff;
-  border: 1px solid #e9ebef;
-  border-radius: 15px;
-
-  box-shadow: 0 18px 50px #18212e15;
-
-  overflow: auto;
-  z-index: 100;
-
-  animation: mxDropdownEnter 0.25s ease both;
-}
-
-.mxd-shell .mxd-dropdown button,
-.mxd-shell .mxd-dropdown a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  width: 100%;
-  padding: 11px;
-
-  border: 0;
-  border-radius: 9px;
-
-  background: transparent;
-  color: #626c79;
-
-  font-size: 12px;
-  text-align: left;
-}
-
-.mxd-shell .mxd-dropdown button:hover,
-.mxd-shell .mxd-dropdown a:hover {
-  background: #fff2e8;
-  color: #e65300;
-}
-
-.mxd-shell .mxd-dropdown p {
-  padding: 10px;
-  color: #9299a4;
-  font-size: 12px;
-}
-
-/* ============================================
-   INTERNAL MODULE PAGE DESIGN
-============================================ */
-
-.mxd-shell .mx-module {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-
-  width: 100%;
-  min-width: 0;
-
-  padding: 0;
-  margin: 0 auto;
-
-  color: #18212e;
-
-  animation: mxPageEnter 0.45s
-    cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.mxd-shell .mx-module > header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-
-  padding: 8px 0 20px;
-
-  border: 0;
-  border-bottom: 1px solid #e8ebef;
-
-  background: transparent;
-}
-
-.mxd-shell .mx-module > header small {
-  color: #ff6508;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 2px;
-}
-
-.mxd-shell .mx-module > header h1 {
-  margin: 0;
-
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(27px, 3vw, 39px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -1.5px;
-
-  color: #18212e;
-}
-
-.mxd-shell .mx-module > header p {
-  margin: 0;
-
-  color: #77818e;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-/* ============================================
-   PREMIUM CONTENT CARDS
-============================================ */
-
-.mxd-shell .mx-module .mx-panel {
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 16px;
-
-  width: 100%;
-  min-width: 0;
-
-  padding: clamp(18px, 2vw, 28px);
-
-  border: 1px solid #e8ebef;
-  border-radius: 20px;
-
-  background: #ffffff;
-  box-shadow: var(--mx-shadow);
-
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.mxd-shell .mx-module .mx-panel:hover {
-  border-color: #ffd8bd;
-  box-shadow: 0 12px 40px #18212e09;
-}
-
-.mxd-shell .mx-module .mx-panel h2 {
-  margin: 0;
-  color: #18212e;
-  font-size: 19px;
-  font-weight: 650;
-}
-
-.mxd-shell .mx-module .mx-panel h3 {
-  margin: 0;
-  color: #18212e;
-  font-size: 15px;
-  font-weight: 650;
-}
-
-.mxd-shell .mx-module .mx-panel p {
-  margin: 0;
-  color: #77818e;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.mxd-shell .mx-module .mx-grid {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(270px, 100%), 1fr));
-
-  align-items: stretch;
-  gap: 22px;
-
-  width: 100%;
-  min-width: 0;
-}
-
-/* ============================================
-   BUTTONS AND TOOLBARS
-   Excludes specialized StudioWorkspace controls
-============================================ */
-
-.mxd-shell .mx-module .mx-tools {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 
-  padding: 13px;
-
-  background: #ffffff;
-  border: 1px solid #e8ebef;
-  border-radius: 15px;
+  flex-shrink: 0;
+  color: var(--cg-ivory);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -1px;
 }
 
-.mxd-shell .mx-module .mx-panel > button,
-.mxd-shell .mx-module .mx-tools > button,
-.mxd-shell .mx-module .mx-panel > .mx-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+.cg-brand-symbol {
+  display: grid;
+  place-items: center;
 
-  align-self: flex-start;
-  min-height: 43px;
-  padding: 11px 20px;
+  width: 45px;
+  height: 45px;
 
-  border: 1px solid transparent;
-  border-radius: 11px;
+  color: var(--cg-champagne);
+  border: 1px solid #d6a66a55;
+  border-radius: 12px;
 
   background: linear-gradient(
-    135deg,
-    #ff8535,
-    #ff6508
+    145deg,
+    #493020,
+    #211811
   );
 
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-
-  box-shadow: 0 5px 15px #ff65081a;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
+  box-shadow: inset 0 1px 0 #f7d9a022;
 }
 
-.mxd-shell .mx-module .mx-panel > button:hover:not(:disabled),
-.mxd-shell .mx-module .mx-tools > button:hover:not(:disabled),
-.mxd-shell .mx-module .mx-panel > .mx-link:hover {
-  transform: translateY(-2px);
-  background: #e95a00;
-  box-shadow: 0 9px 22px #ff65082b;
-}
-
-.mxd-shell .mx-module .mx-panel > button:active,
-.mxd-shell .mx-module .mx-tools > button:active {
-  transform: scale(0.97);
-}
-
-/* ============================================
-   INPUTS AND FORM CONTROLS
-============================================ */
-
-.mxd-shell .mx-module .mx-panel > input,
-.mxd-shell .mx-module .mx-panel > select,
-.mxd-shell .mx-module .mx-panel > textarea,
-.mxd-shell .mx-module .mx-panel > label input,
-.mxd-shell .mx-module .mx-panel > label select,
-.mxd-shell .mx-module .mx-tools > input {
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-
-  padding: 11px 14px;
-
-  border: 1px solid #e2e5ea;
-  border-radius: 11px;
-
-  background: #fafbfc;
-  color: #18212e;
-
-  font-size: 13px;
-
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
-}
-
-.mxd-shell .mx-module .mx-panel > input:focus,
-.mxd-shell .mx-module .mx-panel > textarea:focus,
-.mxd-shell .mx-module .mx-panel > select:focus {
-  outline: none;
-  border-color: #ff9c60;
-  background: #ffffff;
-  box-shadow: 0 0 0 4px #ff65080d;
-}
-
-.mxd-shell .mx-module .mx-panel > textarea {
-  min-height: 130px;
-  resize: vertical;
-}
-
-.mxd-shell .mx-module .mx-panel > label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  color: #46515e;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.mxd-shell .mx-module input[type="range"] {
-  accent-color: #ff6508;
-}
-
-.mxd-shell .mx-module input[type="checkbox"] {
-  accent-color: #ff6508;
-}
-
-/* ============================================
-   FILE UPLOAD
-============================================ */
-
-.mxd-shell .mx-module .mx-panel > input[type="file"],
-.mxd-shell .mx-module .mx-tools > input[type="file"] {
-  padding: 16px;
-
-  border: 1px dashed #ffc49c;
-  border-radius: 14px;
-
-  background: #fffaf6;
-  color: #77818e;
-
-  cursor: pointer;
-}
-
-.mxd-shell .mx-module input[type="file"]::file-selector-button {
-  margin-right: 14px;
-  padding: 11px 16px;
-
-  border: 0;
-  border-radius: 9px;
-
-  background: #ff6508;
-  color: #ffffff;
-
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-
-  cursor: pointer;
-  transition: background 0.25s ease;
-}
-
-.mxd-shell .mx-module input[type="file"]::file-selector-button:hover {
-  background: #e65300;
-}
-
-.mxd-shell .mx-module .mx-panel > img {
+.cg-brand small {
   display: block;
+  margin-top: 3px;
 
-  width: 100%;
-  max-width: 680px;
-  max-height: 380px;
+  color: var(--cg-muted);
+  font-size: 7px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
 
-  margin: 0 auto;
+.cg-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 34px);
+}
+
+.cg-nav-group {
+  position: relative;
+}
+
+.cg-nav-item {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 14px 2px;
+  border: 0;
+  background: none;
+
+  color: var(--cg-muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  transition: color .3s ease;
+}
+
+.cg-nav-item:hover,
+.cg-nav-item.cg-active {
+  color: var(--cg-champagne);
+}
+
+.cg-nav-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cg-gold),
+    transparent
+  );
+
+  transform: scaleX(0);
+  transition: transform .35s var(--cg-ease);
+}
+
+.cg-nav-item:hover::after,
+.cg-nav-item.cg-active::after {
+  transform: scaleX(1);
+}
+
+/* HEADER ACTIONS */
+
+.cg-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cg-icon-button {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  background: transparent;
+  color: var(--cg-muted);
+  border: 1px solid transparent;
+  border-radius: 50%;
+
+  transition: all .3s ease;
+}
+
+.cg-icon-button:hover {
+  color: var(--cg-champagne);
+  background: #d6a66a0d;
+  border-color: var(--cg-border);
+}
+
+.cg-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: transparent;
+  border: 0;
+  color: var(--cg-ivory);
+  font-size: 12px;
+}
+
+.cg-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    #f7d9a0,
+    #b17b43
+  );
+
+  color: #21150c;
+  font-weight: 600;
+}
+
+.cg-mobile-toggle {
+  display: none;
+}
+
+/* MODULE MENUS */
+
+.cg-dropdown {
+  position: absolute;
+  top: calc(100% + 15px);
+  left: -20px;
+
+  min-width: 245px;
   padding: 12px;
 
-  border: 1px solid #e8ebef;
-  border-radius: 16px;
+  background: #211811;
+  border: 1px solid var(--cg-border);
+  border-radius: 14px;
 
-  background: #f8f9fb;
-
-  object-fit: contain;
-
-  animation: mxImageEnter 0.4s ease both;
+  box-shadow: 0 24px 70px #0007;
+  animation: cg-menu-reveal .25s var(--cg-ease);
 }
 
-/* ============================================
-   STATUS AND ERROR NOTICES
-============================================ */
-
-.mxd-shell .mx-module .mx-notice {
-  padding: 14px 17px;
-
-  border: 1px solid #ffddc5;
-  border-left: 3px solid #ff6508;
-  border-radius: 10px;
-
-  background: #fff5ec;
-  color: #9a4c1a;
-
-  font-size: 13px;
-  line-height: 1.7;
-
-  overflow-wrap: anywhere;
-
-  animation: mxPageEnter 0.3s ease both;
+.cg-dropdown.cg-right {
+  right: 0;
+  left: auto;
 }
 
-/* ============================================
-   3D STUDIO VIEWPORT
-============================================ */
+.cg-dropdown-label {
+  display: block;
+  padding: 10px 12px;
 
-.mxd-shell .mx-module .mx-view {
-  width: 100%;
-  min-width: 0;
-  min-height: 560px;
-  height: auto;
-
-  padding: 0;
-
-  border: 1px solid #e8ebef;
-  border-radius: 20px;
-
-  background: #ffffff;
-
-  overflow: visible;
-  box-shadow: var(--mx-shadow);
+  color: var(--cg-gold);
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
-.mxd-shell .morphix-studio-root {
-  width: 100%;
-  min-width: 0;
-  min-height: 650px;
-}
-
-.mxd-shell .mx2-viewer {
-  width: 100%;
-  min-width: 0;
-  border-radius: 18px;
-}
-
-.mxd-shell .mx2-workspace {
-  min-width: 0;
-  gap: 14px;
-}
-
-.mxd-shell .mx2-viewer .mx2-canvas {
-  width: 100%;
-  min-width: 0;
-  min-height: 540px;
-  height: 65vh;
-}
-
-.mxd-shell .mx-studio-shell .mx2-canvas {
-  width: 100%;
-  height: 100%;
-  min-height: 540px;
-}
-
-.mxd-shell .mx2-toolbar {
+.cg-menu-link {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 9px;
-  padding: 14px;
-}
+  gap: 12px;
 
-.mxd-shell .mx2-toolbar button,
-.mxd-shell .mx2-toolbar select {
-  min-height: 36px;
-  padding: 8px 12px;
+  padding: 13px 12px;
+  border-radius: 8px;
+
+  color: #d8cabe;
   font-size: 12px;
+  transition: all .25s ease;
 }
 
-.mxd-shell .mx-studio-inspector {
-  min-width: 0;
-  max-height: 78vh;
-
-  overflow-y: auto;
-  overflow-x: hidden;
-
-  scrollbar-width: thin;
-  scrollbar-color: #ffba8e transparent;
+.cg-menu-link > svg:first-child {
+  color: var(--cg-gold);
 }
 
-/* ============================================
-   DASHBOARD CARDS
-============================================ */
+.cg-menu-link > span {
+  flex: 1;
+}
 
-.mxd-shell .mxd-dashboard {
+.cg-menu-link:hover,
+.cg-menu-link.cg-selected {
+  background: #d6a66a12;
+  color: var(--cg-champagne);
+}
+
+.cg-menu-link:hover {
+  transform: translateX(3px);
+}
+
+.cg-empty {
+  padding: 15px;
+  color: var(--cg-muted);
+  font-size: 13px;
+}
+
+/* WORKSPACE CONTENT */
+
+.cg-breadcrumb {
   display: flex;
-  flex-direction: column;
-  gap: 28px;
+  align-items: center;
+  gap: 12px;
 
-  width: 100%;
-  min-width: 0;
+  padding: 22px 4%;
 
-  animation: mxPageEnter 0.45s ease both;
+  color: var(--cg-muted);
+  font-size: 11px;
 }
 
-.mxd-shell .mxd-stat-card,
-.mxd-shell .mxd-quick-card,
-.mxd-shell .mxd-explore-card,
-.mxd-shell .mxd-interaction-card {
-  min-width: 0;
-
-  border: 1px solid #e8ebef;
-  border-radius: 18px;
-
-  background: #ffffff;
-
-  box-shadow: 0 6px 24px #18212e06;
-
-  transition:
-    transform 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+.cg-breadcrumb strong {
+  color: var(--cg-ivory);
+  font-weight: 500;
 }
 
-.mxd-shell .mxd-stat-card:hover,
-.mxd-shell .mxd-quick-card:hover,
-.mxd-shell .mxd-explore-card:hover,
-.mxd-shell .mxd-interaction-card:hover {
-  transform: translateY(-5px);
-  border-color: #ffcba9;
-  box-shadow: 0 15px 35px #ff65080c;
+.cg-workspace-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 10px;
 }
 
-/* ============================================
-   SCROLLBARS
-============================================ */
-
-.mxd-shell ::-webkit-scrollbar {
+.cg-workspace-status i {
   width: 6px;
   height: 6px;
+
+  background: var(--cg-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 10px #d6a66a88;
 }
 
-.mxd-shell ::-webkit-scrollbar-track {
+.cg-main {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100dvh - 150px);
+
+  padding: 0 4% 40px;
+  animation: cg-page-reveal .6s var(--cg-ease);
+}
+
+/* SEARCH */
+
+.cg-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #0005;
+}
+
+.cg-search-modal {
+  position: fixed;
+  z-index: 200;
+
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(600px, 92vw);
+  overflow: hidden;
+
+  background: #211811;
+  border: 1px solid #d6a66a40;
+  border-radius: 18px;
+
+  box-shadow: 0 30px 100px #0009;
+}
+
+.cg-search-input {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 22px;
+  color: var(--cg-gold);
+  border-bottom: 1px solid var(--cg-border);
+}
+
+.cg-search-input input {
+  flex: 1;
+  min-width: 0;
+
+  color: var(--cg-ivory);
   background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 15px;
 }
 
-.mxd-shell ::-webkit-scrollbar-thumb {
-  background: #d9dde3;
-  border-radius: 20px;
+.cg-search-input input::placeholder {
+  color: var(--cg-muted);
 }
 
-.mxd-shell ::-webkit-scrollbar-thumb:hover {
-  background: #ffb181;
+.cg-search-input button {
+  background: transparent;
+  border: 0;
+  color: var(--cg-muted);
 }
 
-/* ============================================
-   SMOOTH ANIMATIONS
-============================================ */
+.cg-search-results {
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 12px;
+}
 
-@keyframes mxPageEnter {
+.cg-search-results button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  width: 100%;
+  padding: 15px;
+
+  background: transparent;
+  color: var(--cg-ivory);
+  border: 0;
+  border-radius: 8px;
+
+  text-align: left;
+  font-size: 13px;
+}
+
+.cg-search-results button:hover {
+  background: #d6a66a12;
+}
+
+.cg-search-results button svg {
+  color: var(--cg-gold);
+}
+
+.cg-search-results button svg:last-child {
+  margin-left: auto;
+}
+
+/* ANIMATIONS */
+
+@keyframes cg-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(-80px, 70px, 0) scale(1.2);
+  }
+}
+
+@keyframes cg-page-reveal {
   from {
     opacity: 0;
     transform: translateY(12px);
@@ -1081,179 +507,109 @@
   }
 }
 
-@keyframes mxDropdownEnter {
+@keyframes cg-menu-reveal {
   from {
     opacity: 0;
-    transform: translateY(-6px) scale(0.98);
+    transform: translateY(-8px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-@keyframes mxImageEnter {
-  from {
-    opacity: 0;
-    transform: scale(0.98);
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .cg-header {
+    gap: 18px;
+    padding: 16px 3%;
   }
 
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* ============================================
-   RESPONSIVE DESIGN
-============================================ */
-
-@media (max-width: 1200px) {
-  .mxd-shell {
-    grid-template-columns: 220px minmax(0, 1fr);
+  .cg-nav {
+    gap: 15px;
   }
 
-  .mxd-shell .mxd-main {
-    padding: 22px;
-  }
-
-  .mxd-shell .mxd-topbar {
-    padding: 14px 22px;
-  }
-
-  .mxd-shell .mxd-nav-link {
-    font-size: 11px;
-    gap: 9px;
+  .cg-profile-name {
+    display: none;
   }
 }
 
-@media (max-width: 950px) {
-  .mxd-shell,
-  .mxd-shell.mxd-collapsed {
-    grid-template-columns: 70px minmax(0, 1fr);
+@media (max-width: 800px) {
+  .cg-header {
+    min-height: 72px;
   }
 
-  .mxd-shell .mxd-sidebar {
-    padding: 14px 9px;
+  .cg-mobile-toggle {
+    display: grid;
   }
 
-  .mxd-shell .mxd-sidebar-header {
+  .cg-nav {
+    display: none;
+  }
+
+  .cg-nav.cg-nav-open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
     flex-direction: column;
-    gap: 10px;
+    align-items: stretch;
+    gap: 4px;
+
+    padding: 20px;
+    background: #211811;
+    border-bottom: 1px solid var(--cg-border);
   }
 
-  .mxd-shell .mxd-brand > span,
-  .mxd-shell .mxd-nav-link > span,
-  .mxd-shell .mxd-nav-group > small,
-  .mxd-shell .mxd-sidebar-promo,
-  .mxd-shell .mxd-sidebar-bottom > span {
+  .cg-nav-item {
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px;
+  }
+
+  .cg-nav .cg-dropdown {
+    position: static;
+    margin-top: 6px;
+    box-shadow: none;
+  }
+
+  .cg-main {
+    padding: 0 3% 24px;
+  }
+
+  .cg-workspace-status {
     display: none;
-  }
-
-  .mxd-shell .mxd-nav-link {
-    justify-content: center;
-    padding: 12px 8px;
-  }
-
-  .mxd-shell .mxd-topbar-title small,
-  .mxd-shell .mxd-profile-text {
-    display: none;
-  }
-
-  .mxd-shell .mxd-main {
-    padding: 18px;
-  }
-
-  .mxd-shell .mx2-workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .mxd-shell .mx-studio-inspector {
-    max-height: 520px;
   }
 }
 
-@media (max-width: 600px) {
-  .mxd-shell,
-  .mxd-shell.mxd-collapsed {
-    grid-template-columns: 58px minmax(0, 1fr);
+@media (max-width: 450px) {
+  .cg-brand {
+    font-size: 21px;
   }
 
-  .mxd-shell .mxd-sidebar {
-    padding: 12px 6px;
-  }
-
-  .mxd-shell .mxd-brand-icon {
+  .cg-brand-symbol {
     width: 36px;
     height: 36px;
   }
 
-  .mxd-shell .mxd-main {
-    padding: 12px;
+  .cg-brand small {
+    display: none;
   }
 
-  .mxd-shell .mxd-topbar {
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 12px;
-  }
-
-  .mxd-shell .mxd-topbar-title strong {
-    font-size: 13px;
-  }
-
-  .mxd-shell .mxd-topbar-actions {
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .mxd-shell .mxd-search {
-    width: 145px;
-  }
-
-  .mxd-shell .mxd-profile {
-    padding: 4px;
-  }
-
-  .mxd-shell .mx-module {
-    gap: 16px;
-  }
-
-  .mxd-shell .mx-module .mx-panel {
-    padding: 16px;
-    border-radius: 14px;
-  }
-
-  .mxd-shell .mx-module .mx-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 15px;
-  }
-
-  .mxd-shell .mx-module .mx-view {
-    min-height: 400px;
-  }
-
-  .mxd-shell .mx2-viewer .mx2-canvas,
-  .mxd-shell .mx-studio-shell .mx2-canvas {
-    min-height: 380px;
-    height: 50vh;
+  .cg-header-actions {
+    gap: 3px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mxd-shell .mx-module,
-  .mxd-shell .mxd-dashboard,
-  .mxd-shell .mxd-dropdown,
-  .mxd-shell .mx-notice,
-  .mxd-shell .mx-panel > img {
-    animation: none;
-  }
-
-  .mxd-shell,
-  .mxd-shell .mxd-nav-link,
-  .mxd-shell .mx-panel,
-  .mxd-shell .mxd-icon-button {
-    transition: none;
+  .cg-shell *,
+  .cg-shell *::before,
+  .cg-shell *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
