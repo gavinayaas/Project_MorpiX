@@ -1571,3 +1571,1363 @@
     transition: none !important;
   }
 }
+/* =================================================
+   MORPHIX — CINEMATIC GUITAR AUTHENTICATION
+================================================= */
+
+.mxa-page.mx-guitar-auth {
+  --mouse-x: 0px;
+  --mouse-y: 0px;
+
+  position: relative;
+  isolation: isolate;
+
+  display: grid !important;
+  grid-template-columns: 64% 36%;
+
+  width: 100%;
+  min-height: 100dvh;
+
+  background: #080706 !important;
+
+  overflow: hidden;
+}
+
+/* ================= BACKGROUND ================= */
+
+.mx-guitar-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  background: #080706;
+}
+
+.mx-guitar-image {
+  position: absolute;
+
+  top: -3%;
+  left: -3%;
+
+  width: 78%;
+  height: 106%;
+
+  background-image: url("/images/guitar.jpeg");
+
+  background-size: cover;
+  background-position: 70% center;
+  background-repeat: no-repeat;
+
+  filter: brightness(0.87) contrast(1.08) saturate(0.85);
+
+  transform: translate3d(
+    var(--mouse-x),
+    var(--mouse-y),
+    0
+  );
+
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  animation: mxGuitarCinematic 22s ease-in-out infinite alternate;
+
+  will-change: transform, scale;
+}
+
+@keyframes mxGuitarCinematic {
+  0% {
+    scale: 1;
+  }
+
+  100% {
+    scale: 1.09;
+  }
+}
+
+/* ================= SEAMLESS BLENDING ================= */
+
+.mx-guitar-gradient {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(8, 7, 6, 0.65) 0%,
+    rgba(8, 7, 6, 0.18) 25%,
+    transparent 43%,
+    rgba(8, 7, 6, 0.08) 52%,
+    rgba(8, 7, 6, 0.65) 64%,
+    #080706 80%,
+    #080706 100%
+  );
+}
+
+.mx-guitar-vignette {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.8),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.55),
+      transparent 24%
+    );
+
+  pointer-events: none;
+}
+
+/* ================= GOLDEN AMBIENT LIGHT ================= */
+
+.mx-guitar-ambient {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 45% 35%,
+      rgba(219, 164, 78, 0.13),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 70% 85%,
+      rgba(170, 111, 40, 0.09),
+      transparent 40%
+    );
+
+  animation: mxGuitarAmbient 8s ease-in-out infinite alternate;
+}
+
+@keyframes mxGuitarAmbient {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ================= CINEMATIC LIGHT SWEEP ================= */
+
+.mx-guitar-sweep {
+  position: absolute;
+
+  top: -30%;
+  left: -60%;
+
+  width: 25%;
+  height: 160%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 217, 151, 0.035),
+    rgba(255, 217, 151, 0.09),
+    transparent
+  );
+
+  transform: rotate(24deg);
+
+  filter: blur(25px);
+  mix-blend-mode: screen;
+
+  animation: mxGuitarSweep 14s ease-in-out infinite;
+}
+
+@keyframes mxGuitarSweep {
+  0%,
+  20% {
+    left: -60%;
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  70%,
+  100% {
+    left: 85%;
+    opacity: 0;
+  }
+}
+
+/* ================= GOLD DUST ================= */
+
+.mx-guitar-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.mx-guitar-particles span {
+  position: absolute;
+
+  left: var(--x);
+  top: var(--y);
+
+  width: var(--size);
+  height: var(--size);
+
+  border-radius: 50%;
+
+  background: #d6ae69;
+
+  box-shadow: 0 0 9px rgba(231, 186, 108, 0.65);
+
+  opacity: 0;
+
+  animation: mxGuitarDust var(--duration)
+    ease-in-out var(--delay) infinite;
+}
+
+@keyframes mxGuitarDust {
+  0% {
+    opacity: 0;
+    transform: translate(0, 25px);
+  }
+
+  30% {
+    opacity: 0.45;
+  }
+
+  70% {
+    opacity: 0.25;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(25px, -85px);
+  }
+}
+
+/* ================= LEFT SECTION ================= */
+
+.mx-guitar-visual {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100dvh;
+
+  padding: 42px 6%;
+
+  background: transparent;
+}
+
+.mx-guitar-visual .mx-dimensional-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ================= CINEMATIC TYPOGRAPHY ================= */
+
+.mx-guitar-caption {
+  position: absolute;
+
+  left: 6%;
+  bottom: 15%;
+
+  max-width: 450px;
+
+  animation: mxGuitarReveal 1.3s ease both;
+}
+
+.mx-guitar-caption-tag {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 22px;
+
+  color: #c9a46b;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.mx-guitar-status {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #e4bd78;
+
+  box-shadow: 0 0 15px #c9a46b;
+
+  animation: mxGuitarPulse 2s infinite;
+}
+
+@keyframes mxGuitarPulse {
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 4px #c9a46b;
+  }
+}
+
+.mx-guitar-caption h2 {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(36px, 4vw, 66px);
+  font-weight: 400;
+
+  line-height: 1.08;
+  letter-spacing: -2px;
+
+  color: #f2e7d5;
+
+  text-shadow: 0 5px 35px rgba(0, 0, 0, 0.6);
+}
+
+.mx-guitar-caption h2 em {
+  color: #d2ac70;
+  font-weight: 400;
+}
+
+.mx-guitar-caption p {
+  margin-top: 20px;
+
+  color: rgba(238, 222, 198, 0.65);
+
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.mx-guitar-caption-line {
+  width: 65px;
+  height: 1px;
+
+  margin-top: 25px;
+
+  background: linear-gradient(
+    90deg,
+    #d4ae70,
+    transparent
+  );
+}
+
+.mx-guitar-index {
+  position: absolute;
+
+  bottom: 35px;
+  left: 6%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  color: #b69a71;
+
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.mx-guitar-index i {
+  display: block;
+
+  width: 40px;
+  height: 1px;
+
+  background: rgba(201, 164, 107, 0.5);
+}
+
+@keyframes mxGuitarReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= AUTHENTICATION PANEL ================= */
+
+.mxa-panel.mx-guitar-panel {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-height: 100dvh;
+
+  padding: 55px 10% 75px;
+
+  background: transparent !important;
+
+  border: none !important;
+  box-shadow: none !important;
+
+  backdrop-filter: none !important;
+}
+
+.mx-guitar-panel .mxa-form-container {
+  position: relative;
+
+  width: 100%;
+  max-width: 460px;
+
+  margin: auto;
+
+  animation: mxGuitarReveal 0.8s ease both;
+}
+
+.mx-guitar-panel .mx-dimensional-footer {
+  position: absolute;
+
+  bottom: 28px;
+  left: 10%;
+  right: 10%;
+
+  display: flex;
+  justify-content: space-between;
+
+  color: rgba(215, 190, 151, 0.45);
+
+  font-size: 10px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+  .mxa-page.mx-guitar-auth {
+    grid-template-columns: 55% 45%;
+  }
+
+  .mx-guitar-caption h2 {
+    font-size: 42px;
+  }
+
+  .mxa-panel.mx-guitar-panel {
+    padding-inline: 8%;
+  }
+}
+
+@media (max-width: 760px) {
+  .mxa-page.mx-guitar-auth {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  .mx-guitar-background {
+    height: 520px;
+  }
+
+  .mx-guitar-image {
+    width: 106%;
+    height: 100%;
+
+    background-position: 70% center;
+  }
+
+  .mx-guitar-gradient {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 7, 6, 0.1),
+      rgba(8, 7, 6, 0.25) 45%,
+      #080706 100%
+    );
+  }
+
+  .mx-guitar-visual {
+    min-height: 360px;
+    padding: 25px;
+  }
+
+  .mx-guitar-caption {
+    left: 25px;
+    bottom: 30px;
+  }
+
+  .mx-guitar-caption h2 {
+    font-size: 36px;
+  }
+
+  .mx-guitar-caption-tag {
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .mx-guitar-caption p,
+  .mx-guitar-caption-line,
+  .mx-guitar-index {
+    display: none;
+  }
+
+  .mxa-panel.mx-guitar-panel {
+    min-height: auto;
+    padding: 30px 7% 85px;
+  }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-guitar-auth *,
+  .mx-guitar-auth *::before,
+  .mx-guitar-auth *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .mx-guitar-image {
+    transform: none !important;
+  }
+}
+/* ==================================================
+   MORPHIX — REFINED CINEMATIC AUTH LAYOUT
+================================================== */
+
+.mxa-page.mx-guitar-auth {
+  display: grid !important;
+  grid-template-columns: 60% 40%;
+
+  min-height: 100dvh;
+  height: auto !important;
+
+  background: #100d09 !important;
+
+  overflow-x: hidden;
+}
+
+/* FULL PAGE CONTINUOUS BACKGROUND */
+
+.mx-guitar-background {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: #100d09;
+}
+
+/* SMALLER GUITAR IMAGE */
+
+.mx-guitar-image {
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-image: url("/images/guitar.jpeg");
+
+  background-size: 100% auto;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+
+  filter: brightness(0.8)
+          contrast(1.05)
+          saturate(0.9);
+
+  transform: translate3d(
+    var(--mouse-x),
+    var(--mouse-y),
+    0
+  );
+
+  animation: mxGuitarRefinedMotion
+    25s ease-in-out infinite alternate;
+}
+
+@keyframes mxGuitarRefinedMotion {
+  from {
+    scale: 1;
+  }
+
+  to {
+    scale: 1.035;
+  }
+}
+
+/* CONTINUOUS BLENDING — NO BLACK PANEL */
+
+.mx-guitar-gradient {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 12, 9, 0.12) 0%,
+    rgba(15, 12, 9, 0.08) 30%,
+    rgba(15, 12, 9, 0.30) 48%,
+    rgba(15, 12, 9, 0.68) 65%,
+    rgba(15, 12, 9, 0.82) 85%,
+    rgba(15, 12, 9, 0.85) 100%
+  );
+}
+
+.mx-guitar-vignette {
+  background: linear-gradient(
+    0deg,
+    rgba(15, 12, 9, 0.96) 0%,
+    rgba(15, 12, 9, 0.65) 15%,
+    transparent 40%,
+    transparent 80%,
+    rgba(15, 12, 9, 0.55) 100%
+  );
+}
+
+/* LEFT SECTION */
+
+.mx-guitar-visual {
+  position: relative;
+
+  min-height: 100dvh;
+
+  padding: 0 !important;
+
+  background: transparent !important;
+}
+
+/* PROPER HEADER ALIGNMENT */
+
+.mx-guitar-visual .mx-dimensional-header {
+  position: absolute !important;
+
+  top: 38px;
+  left: 48px;
+  right: 48px;
+
+  width: auto !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mx-guitar-visual .mx-dimensional-brand {
+  margin: 0 !important;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* MINIMAL EDITORIAL TEXT */
+
+.mx-guitar-caption {
+  position: absolute;
+
+  left: 48px;
+  bottom: 95px;
+
+  width: calc(100% - 96px);
+  max-width: 520px;
+
+  padding: 0;
+}
+
+.mx-guitar-caption-tag {
+  margin-bottom: 14px;
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 4px;
+
+  color: #d1ae75;
+}
+
+.mx-guitar-caption h2 {
+  font-family: Georgia, serif;
+
+  font-size: clamp(30px, 3vw, 46px);
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: -1.4px;
+
+  margin: 0;
+
+  color: #f4eadb;
+}
+
+.mx-guitar-caption h2 em {
+  color: #d4b17a;
+  font-weight: 400;
+}
+
+.mx-guitar-caption p {
+  margin: 12px 0 0;
+
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  line-height: 1.8;
+
+  color: #b9a991;
+}
+
+.mx-guitar-caption-line {
+  width: 48px;
+  margin-top: 20px;
+}
+
+.mx-guitar-index {
+  left: 48px;
+  bottom: 30px;
+
+  font-size: 8px;
+  letter-spacing: 2.5px;
+
+  opacity: 0.65;
+}
+
+/* ================================================
+   RIGHT AUTHENTICATION AREA
+================================================ */
+
+.mxa-panel.mx-guitar-panel {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100dvh;
+
+  padding: 70px 12% 85px !important;
+
+  background: transparent !important;
+  background-image: none !important;
+
+  border: none !important;
+  box-shadow: none !important;
+
+  backdrop-filter: none !important;
+}
+
+/* REMOVE OLD PANEL OVERLAYS */
+
+.mx-guitar-panel::before,
+.mx-guitar-panel::after {
+  display: none !important;
+}
+
+/* FORM ALIGNMENT */
+
+.mx-guitar-panel .mxa-form-container {
+  width: 100%;
+  max-width: 410px;
+
+  margin: auto !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mx-guitar-panel .mxa-title {
+  font-size: clamp(32px, 2.8vw, 46px) !important;
+
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+
+  margin-bottom: 14px !important;
+}
+
+.mx-guitar-panel .mxa-subtitle {
+  font-size: 13px;
+
+  line-height: 1.8;
+
+  margin-bottom: 28px !important;
+
+  color: #b9ac98;
+}
+
+/* EQUAL FIELD SPACING */
+
+.mx-guitar-panel .mxa-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px !important;
+}
+
+.mx-guitar-panel .mxa-field {
+  width: 100%;
+
+  margin: 0 !important;
+}
+
+.mx-guitar-panel .mxa-field label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  color: #e3d5bf;
+}
+
+/* TRANSPARENT PREMIUM INPUTS */
+
+.mx-guitar-panel .mxa-input {
+  min-height: 48px;
+
+  background: rgba(30, 25, 18, 0.45) !important;
+
+  border: 1px solid
+    rgba(209, 174, 117, 0.23) !important;
+
+  border-radius: 7px !important;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mx-guitar-panel .mxa-input:focus-within {
+  background: rgba(40, 32, 22, 0.6) !important;
+
+  border-color: rgba(218, 181, 120, 0.8) !important;
+
+  box-shadow:
+    0 0 0 3px rgba(218, 181, 120, 0.06),
+    0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* PREMIUM GOLD BUTTON */
+
+.mx-guitar-panel .mxa-submit {
+  width: 100%;
+
+  min-height: 51px;
+
+  margin-top: 8px !important;
+
+  border-radius: 7px !important;
+
+  background: linear-gradient(
+    110deg,
+    #b98e50,
+    #e8c98f,
+    #c19a60
+  ) !important;
+
+  color: #100d09 !important;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.mx-guitar-panel .mxa-submit:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 30px
+    rgba(210, 170, 100, 0.22);
+}
+
+/* SIGN IN / REGISTER LINK */
+
+.mx-guitar-panel .mxa-bottom-note {
+  margin-top: 22px !important;
+
+  text-align: center;
+
+  font-size: 12px;
+
+  color: #b9aa95 !important;
+}
+
+.mx-guitar-panel a:not(.mxa-submit) {
+  color: #d8b77f !important;
+
+  text-decoration: none;
+}
+
+.mx-guitar-panel a:hover {
+  color: #f5dfb7 !important;
+}
+
+/* FOOTER ALIGNMENT */
+
+.mx-guitar-panel .mx-dimensional-footer {
+  position: absolute;
+
+  bottom: 30px;
+  left: 12%;
+  right: 12%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-size: 10px;
+
+  color: rgba(220, 198, 164, 0.5);
+}
+
+/* SUBTLE PARTICLES */
+
+.mx-guitar-particles {
+  opacity: 0.4;
+}
+
+.mx-guitar-ambient {
+  opacity: 0.5;
+}
+
+/* ================================================
+   RESPONSIVE
+================================================ */
+
+@media (max-width: 1100px) {
+  .mxa-page.mx-guitar-auth {
+    grid-template-columns: 54% 46%;
+  }
+
+  .mx-guitar-image {
+    background-size: cover;
+    background-position: 40% center;
+  }
+
+  .mxa-panel.mx-guitar-panel {
+    padding-inline: 9% !important;
+  }
+
+  .mx-guitar-caption h2 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 760px) {
+  .mxa-page.mx-guitar-auth {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  .mx-guitar-background {
+    height: 100% !important;
+  }
+
+  .mx-guitar-image {
+    height: 480px !important;
+
+    background-size: cover;
+    background-position: center;
+  }
+
+  .mx-guitar-gradient {
+    background: linear-gradient(
+      180deg,
+      rgba(15, 12, 9, 0.12),
+      rgba(15, 12, 9, 0.45) 280px,
+      #100d09 510px
+    );
+  }
+
+  .mx-guitar-visual {
+    min-height: 330px;
+  }
+
+  .mx-guitar-visual .mx-dimensional-header {
+    top: 24px;
+    left: 24px;
+    right: 24px;
+  }
+
+  .mx-guitar-caption {
+    left: 24px;
+    bottom: 24px;
+
+    width: calc(100% - 48px);
+  }
+
+  .mx-guitar-caption h2 {
+    font-size: 30px;
+  }
+
+  .mx-guitar-caption p {
+    display: block;
+    font-size: 11px;
+  }
+
+  .mx-guitar-index {
+    display: none;
+  }
+
+  .mxa-panel.mx-guitar-panel {
+    min-height: auto;
+
+    padding: 30px 7% 85px !important;
+  }
+
+  .mx-guitar-panel .mxa-form-container {
+    max-width: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-guitar-image {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+/* GUITAR SIZE AND BACKGROUND CORRECTION */
+
+.mx-guitar-background {
+  background: #15110d !important;
+}
+
+/* Continuous background texture across the page */
+
+.mx-guitar-background::before {
+  content: "";
+  position: absolute;
+  inset: -30px;
+
+  background: url("/images/guitar.jpeg") center / cover no-repeat;
+
+  filter: blur(35px) brightness(0.32);
+  opacity: 0.85;
+}
+
+/* Smaller guitar photograph */
+
+.mx-guitar-auth .mx-guitar-image {
+  position: absolute !important;
+
+  top: 9% !important;
+  left: 3% !important;
+
+  width: 57% !important;
+  height: 70% !important;
+
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+
+  filter: brightness(0.95) contrast(1.05);
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 48%,
+    rgba(0, 0, 0, 0.9) 65%,
+    transparent 85%
+  );
+
+  animation: mxGuitarSoftFloat 9s ease-in-out infinite !important;
+}
+
+@keyframes mxGuitarSoftFloat {
+  0%, 100% {
+    scale: 1;
+    translate: 0 0;
+  }
+
+  50% {
+    scale: 1.025;
+    translate: 0 -8px;
+  }
+}
+
+/* Smooth background blending */
+
+.mx-guitar-gradient {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(20, 16, 12, 0.15) 60%,
+    rgba(20, 16, 12, 0.35) 100%
+  ) !important;
+}
+
+.mx-guitar-vignette {
+  background: linear-gradient(
+    0deg,
+    rgba(15, 12, 9, 0.65),
+    transparent 30%,
+    transparent 85%,
+    rgba(15, 12, 9, 0.25)
+  ) !important;
+}
+
+/* Caption below guitar — no overlap */
+
+.mx-guitar-caption {
+  left: 48px !important;
+  bottom: 65px !important;
+}
+
+.mx-guitar-caption h2 {
+  font-size: clamp(28px, 2.5vw, 38px) !important;
+  letter-spacing: -1px;
+}
+
+.mx-guitar-caption p {
+  font-size: 12px !important;
+}
+
+.mx-guitar-index {
+  display: none !important;
+}
+
+/* Seamless registration area */
+
+.mxa-panel.mx-guitar-panel {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+.mx-guitar-panel .mxa-input {
+  background: rgba(255, 230, 190, 0.045) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Form spacing */
+
+.mx-guitar-panel .mxa-form {
+  gap: 14px !important;
+}
+
+.mx-guitar-panel .mxa-bottom-note {
+  margin-top: 20px !important;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .mx-guitar-auth .mx-guitar-image {
+    top: 45px !important;
+    left: 5% !important;
+
+    width: 90% !important;
+    height: 260px !important;
+  }
+
+  .mx-guitar-caption {
+    left: 24px !important;
+    bottom: 15px !important;
+  }
+
+  .mx-guitar-caption h2 {
+    font-size: 28px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-guitar-auth .mx-guitar-image {
+    animation: none !important;
+  }
+}
+/* Seamless guitar image */
+
+.mx-guitar-auth .mx-guitar-image {
+  top: 0 !important;
+  left: 0 !important;
+
+  width: 65% !important;
+  height: 85% !important;
+
+  background-size: cover !important;
+  background-position: center !important;
+
+  mask-image: 
+    linear-gradient(
+      to right,
+      #000 0%,
+      #000 65%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 65%,
+      transparent 100%
+    );
+
+  mask-composite: intersect;
+
+  filter: brightness(0.85) contrast(1.08);
+
+  animation: none !important;
+  scale: 1 !important;
+}
+
+/* Continuous background */
+
+.mx-guitar-background::before {
+  filter: blur(18px) brightness(0.28);
+  opacity: 1;
+}
+
+.mx-guitar-gradient {
+  background: linear-gradient(
+    90deg,
+    transparent 35%,
+    rgba(18, 14, 10, 0.25) 65%,
+    rgba(18, 14, 10, 0.45) 100%
+  ) !important;
+}
+
+/* Elegant typography */
+
+.mx-guitar-caption {
+  bottom: 55px !important;
+}
+
+.mx-guitar-caption h2 {
+  font-size: 34px !important;
+}
+
+.mx-guitar-caption-line {
+  display: none;
+}
+
+/* Remove distracting logo box,
+   retain keyboard accessibility */
+
+.mx-guitar-visual .mx-dimensional-brand {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.mx-dimensional-brand:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.mx-dimensional-brand:focus-visible {
+  outline: 2px solid #d4b17a;
+  outline-offset: 5px;
+}
+/* Disable previous glitter effect */
+
+.mx-guitar-string-zone {
+  display: none !important;
+}
+
+/* Interactive guitar string overlay */
+
+.mx-guitar-playable {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 65%;
+  height: 85%;
+
+  z-index: 8;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  transform: translate3d(
+    var(--mouse-x),
+    var(--mouse-y),
+    0
+  );
+
+  transition: transform 0.8s
+    cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Invisible string interaction */
+
+.mx-string-hit {
+  fill: none;
+
+  stroke: transparent;
+  stroke-width: 18px;
+
+  pointer-events: stroke;
+
+  cursor: pointer;
+}
+
+/* Realistic golden vibration */
+
+.mx-string-vibration {
+  fill: none;
+
+  stroke: #ffe4ad;
+  stroke-width: 1.8px;
+
+  stroke-linecap: round;
+
+  filter:
+    drop-shadow(0 0 2px #ffdb91)
+    drop-shadow(0 0 5px #d9a74e);
+
+  pointer-events: none;
+}
+
+/* Keep authentication form accessible */
+
+.mx-guitar-panel {
+  z-index: 10;
+}
+
+.mx-guitar-visual {
+  pointer-events: none;
+}
+
+.mx-guitar-visual a {
+  pointer-events: auto;
+}
+
+@media (max-width: 1100px) {
+  .mx-guitar-playable {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-guitar-playable {
+    display: none;
+  }
+}
+.mx-guitar-auth .mxa-switch {
+  color: #c8bba7 !important;
+}
+
+.mx-guitar-auth .mxa-switch a {
+  color: #d4af70 !important;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.mx-guitar-auth .mxa-switch a:hover {
+  color: #ffe4b5 !important;
+  text-shadow: 0 0 10px rgba(212, 175, 112, 0.5);
+}

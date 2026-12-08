@@ -1,496 +1,559 @@
-import { Suspense, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { motion } from "framer-motion";
 
 import {
-  useGLTF,
-  Center,
-  OrbitControls,
-  ContactShadows,
-  Float,
-  Environment,
-  Lightformer,
-} from "@react-three/drei";
-
-import {
+  Box,
+  Sparkles,
   ArrowUpRight,
   ArrowRight,
-  Sparkles,
-  Box,
+  Upload,
+  Users,
+  Layers,
   Atom,
   Hand,
   Mic,
   Bot,
-  Layers,
-  Pause,
-  Play,
-  ChevronLeft,
-  ChevronRight,
+  CalendarDays,
+  Plus,
+  FolderOpen,
+  Clock3,
+  Command,
+  Orbit,
+  Grid3X3,
+  Cpu,
 } from "lucide-react";
 
+import DashboardScene from "../components/DashboardScene";
 import "../styles/Dashboard.css";
 
-const exhibits = [
-  {
-    name: "The Observatory",
-    type: "Precision engineering",
-    url: "/models/household/Telescope.glb",
-  },
-  {
-    name: "The Golden Hour",
-    type: "Industrial design",
-    url: "/models/household/Grandfathers Clock.glb",
-  },
-  {
-    name: "The Atlas",
-    type: "World exploration",
-    url: "/models/household/Globe.glb",
-  },
-];
+// ============================================
+// CREATION TOOLS
+// ============================================
 
-const experiences = [
+const creationTools = [
   {
-    number: "01",
-    title: "Creation Studio",
-    description: "Transform your imagination into three dimensions.",
-    image: "/images/morphix-robot.webp",
-    path: "/app/creation",
+    title: "Generate 3D",
+    description:
+      "Transform your ideas into detailed 3D models.",
     icon: Sparkles,
+    path: "/app/creation",
+    number: "01",
   },
   {
+    title: "Import Model",
+    description:
+      "Bring existing 3D assets into your workspace.",
+    icon: Upload,
+    path: "/app/creation?tab=import",
     number: "02",
-    title: "3D Workspace",
-    description: "Shape, refine and perfect every detail.",
-    image: "/images/studio.webp",
-    path: "/app/studio",
+  },
+  {
+    title: "3D Studio",
+    description:
+      "Refine, customize and interact with your models.",
     icon: Box,
-  },
-  {
+    path: "/app/studio",
     number: "03",
-    title: "Nano Laboratory",
-    description: "Discover extraordinary worlds at microscopic scale.",
-    image: "/images/nano.webp",
-    path: "/app/nano",
-    icon: Atom,
   },
   {
+    title: "My Models",
+    description:
+      "Access and manage your personal 3D collection.",
+    icon: Layers,
+    path: "/app/models",
     number: "04",
-    title: "Gesture Intelligence",
-    description: "Interact with digital objects through natural movement.",
-    image: "/images/gesture.webp",
-    path: "/app/gesture",
-    icon: Hand,
   },
 ];
 
-function Exhibit({ url, playing }) {
-  const { scene } = useGLTF(url);
-  const group = useRef();
+// ============================================
+// ADVANCED MODULES
+// ============================================
 
-  useFrame((_, delta) => {
-    if (playing && group.current) {
-      group.current.rotation.y += delta * 0.25;
-    }
-  });
+const advancedTools = [
+  {
+    title: "Nano Laboratory",
+    description: "Scientific visualization",
+    icon: Atom,
+    path: "/app/nano",
+  },
+  {
+    title: "Gesture Intelligence",
+    description: "Natural model interaction",
+    icon: Hand,
+    path: "/app/gesture",
+  },
+  {
+    title: "Voice Academy",
+    description: "Voice-powered creativity",
+    icon: Mic,
+    path: "/app/voice",
+  },
+  {
+    title: "AI Assistant",
+    description: "Intelligent creative assistance",
+    icon: Bot,
+    path: "/app/assistant",
+  },
+  {
+    title: "Professional Studio",
+    description: "Advanced 3D environment",
+    icon: Orbit,
+    path: "/app/studio",
+  },
+  {
+    title: "Model Library",
+    description: "Explore the 3D collection",
+    icon: Box,
+    path: "/app/library",
+  },
+];
 
+// ============================================
+// REVEAL ANIMATION
+// ============================================
+
+function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}) {
   return (
-    <Float
-      speed={playing ? 1.4 : 0}
-      rotationIntensity={0}
-      floatIntensity={playing ? 0.25 : 0}
-    >
-      <group ref={group}>
-        <Center scale={1}>
-          <primitive object={scene} />
-        </Center>
-      </group>
-    </Float>
-  );
-}
-
-function GoldenOrbit({ playing }) {
-  const orbit = useRef();
-
-  useFrame((state) => {
-    if (playing && orbit.current) {
-      orbit.current.rotation.z =
-        Math.sin(state.clock.elapsedTime * 0.3) * 0.2;
-    }
-  });
-
-  return (
-    <group ref={orbit} rotation={[0.65, 0.3, -0.3]}>
-      <mesh>
-        <torusGeometry args={[2.1, 0.012, 16, 180]} />
-        <meshStandardMaterial
-          color="#ffd29a"
-          emissive="#ffac42"
-          emissiveIntensity={4}
-          toneMapped={false}
-        />
-      </mesh>
-
-      <mesh>
-        <torusGeometry args={[2.14, 0.035, 16, 180]} />
-        <meshBasicMaterial
-          color="#ffbd65"
-          transparent
-          opacity={0.08}
-          depthWrite={false}
-        />
-      </mesh>
-    </group>
-  );
-}
-
-function ExhibitionScene({ model, playing }) {
-  return (
-    <Canvas
-      shadows
-      dpr={[1, 1.5]}
-      camera={{
-        position: [4, 2.2, 6],
-        fov: 42,
+    <motion.div
+      className={className}
+      initial={{
+        opacity: 0,
+        y: 16,
       }}
-      gl={{ alpha: true, antialias: true }}
-      fallback={<div className="gold-scene-fallback" />}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
+      transition={{
+        duration: 0.5,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
-      <ambientLight intensity={0.6} />
-
-      <spotLight
-        position={[4, 7, 4]}
-        color="#ffe0b0"
-        intensity={80}
-        angle={0.55}
-        penumbra={1}
-        castShadow
-      />
-
-      <pointLight
-        position={[-4, 2, -2]}
-        color="#ff9a36"
-        intensity={25}
-      />
-
-      <directionalLight
-        position={[0, 3, -5]}
-        color="#ffe5bc"
-        intensity={2}
-      />
-
-      <Environment resolution={256}>
-        <Lightformer
-          intensity={3}
-          position={[0, 5, 0]}
-          rotation={[Math.PI / 2, 0, 0]}
-          scale={[10, 10, 1]}
-        />
-
-        <Lightformer
-          intensity={2}
-          color="#e9b678"
-          position={[5, 2, 2]}
-          scale={[4, 6, 1]}
-        />
-      </Environment>
-
-      <Suspense fallback={null}>
-        <group position={[0, 0.2, 0]}>
-          <Exhibit
-            key={model.url}
-            url={model.url}
-            playing={playing}
-          />
-
-          <GoldenOrbit playing={playing} />
-        </group>
-      </Suspense>
-
-      <mesh position={[0, -1.55, 0]} receiveShadow>
-        <cylinderGeometry args={[1.8, 2, 0.35, 96]} />
-
-        <meshStandardMaterial
-          color="#34241b"
-          metalness={0.75}
-          roughness={0.24}
-        />
-      </mesh>
-
-      <ContactShadows
-        position={[0, -1.35, 0]}
-        opacity={0.7}
-        scale={8}
-        blur={2.5}
-        far={5}
-      />
-
-      <OrbitControls
-        enablePan={false}
-        enableZoom={false}
-        enableDamping
-        minPolarAngle={0.7}
-        maxPolarAngle={1.7}
-      />
-    </Canvas>
+      {children}
+    </motion.div>
   );
 }
+
+// ============================================
+// MAIN DASHBOARD
+// ============================================
 
 export default function Dashboard() {
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
-
-  const model = exhibits[index];
-
-  function changeExhibit(direction) {
-    setIndex((current) =>
-      (current + direction + exhibits.length) % exhibits.length
-    );
-  }
+  const today = new Date().toLocaleDateString(
+    "en-IN",
+    {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    }
+  );
 
   return (
-    <div className="gold-dashboard">
+    <div className="mxdb-dashboard">
 
-      {/* CINEMATIC HERO */}
+      {/* ====================================
+          PREMIUM BACKGROUND
+      ==================================== */}
 
-      <section className="gold-hero">
-        <div className="gold-architecture">
-          <div className="gold-arch gold-arch-one" />
-          <div className="gold-arch gold-arch-two" />
-          <div className="gold-column gold-column-one" />
-          <div className="gold-column gold-column-two" />
-          <div className="gold-floor" />
-        </div>
+      <div
+        className="mxdb-background"
+        aria-hidden="true"
+      >
+        <div className="mxdb-grid" />
 
-        <div className="gold-hero-copy">
-          <div className="gold-eyebrow">
-            <span />
-            THE ART OF POSSIBILITY
+        <div className="mxdb-glow mxdb-glow-one" />
+
+        <div className="mxdb-glow mxdb-glow-two" />
+      </div>
+
+      {/* ====================================
+          DASHBOARD HEADER
+      ==================================== */}
+
+      <Reveal className="mxdb-heading">
+        <div>
+          <div className="mxdb-breadcrumb">
+            <Command size={13} />
+
+            WORKSPACE
+
+            <span>/</span>
+
+            OVERVIEW
           </div>
 
           <h1>
-            Turn imagination
-            <br />
-            into <em>reality.</em>
+            Creative workspace<span>.</span>
           </h1>
 
           <p>
-            A new dimension of creativity.
-            Transform ideas into extraordinary 3D experiences
-            with the power of intelligent design.
+            Manage your creations and bring your
+            next idea to life.
           </p>
-
-          <div className="gold-hero-actions">
-            <Link
-              to="/app/creation"
-              className="gold-button-primary"
-            >
-              Start creating
-              <ArrowRight size={18} />
-            </Link>
-
-            <Link
-              to="/app/studio"
-              className="gold-button-secondary"
-            >
-              <Play size={16} />
-              Explore studio
-            </Link>
-          </div>
-
-          <div className="gold-hero-note">
-            <span>01 — 03</span>
-            <i />
-            DESIGNED FOR THE CURIOUS
-          </div>
         </div>
 
-        <div className="gold-exhibition">
-          <div className="gold-exhibition-light" />
+        <div className="mxdb-heading-actions">
+          <div className="mxdb-date">
+            <CalendarDays size={16} />
 
-          <div className="gold-canvas">
-            <ExhibitionScene
-              model={model}
-              playing={playing}
-            />
+            {today}
           </div>
 
-          <div className="gold-exhibit-caption">
-            <div>
-              <span>FEATURED EXHIBIT / 0{index + 1}</span>
-              <h3>{model.name}</h3>
-              <p>{model.type}</p>
-            </div>
+          <Link
+            to="/app/creation"
+            className="mxdb-primary"
+          >
+            <Plus size={18} />
 
-            <div className="gold-exhibit-controls">
-              <button
-                onClick={() => changeExhibit(-1)}
-                aria-label="Previous exhibit"
-              >
-                <ChevronLeft size={19} />
-              </button>
-
-              <button
-                onClick={() => setPlaying(!playing)}
-                aria-label={playing ? "Pause" : "Play"}
-              >
-                {playing ? (
-                  <Pause size={17} />
-                ) : (
-                  <Play size={17} />
-                )}
-              </button>
-
-              <button
-                onClick={() => changeExhibit(1)}
-                aria-label="Next exhibit"
-              >
-                <ChevronRight size={19} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CREATIVE CAPABILITIES */}
-
-      <section className="gold-capabilities">
-        <div>
-          <Sparkles size={25} />
-          <span>
-            <strong>AI-powered creation</strong>
-            <small>From inspiration to innovation</small>
-          </span>
-        </div>
-
-        <div>
-          <Box size={25} />
-          <span>
-            <strong>Interactive dimensions</strong>
-            <small>Explore beyond the ordinary</small>
-          </span>
-        </div>
-
-        <div>
-          <Hand size={25} />
-          <span>
-            <strong>Natural interaction</strong>
-            <small>Technology that understands you</small>
-          </span>
-        </div>
-      </section>
-
-      {/* EDITORIAL GALLERY */}
-
-      <section className="gold-gallery">
-        <div className="gold-section-heading">
-          <div>
-            <span className="gold-eyebrow">
-              THE CREATIVE COLLECTION
-            </span>
-
-            <h2>
-              A world of <em>possibilities.</em>
-            </h2>
-          </div>
-
-          <Link to="/app/library">
-            Explore collection
-            <ArrowUpRight size={18} />
+            New creation
           </Link>
         </div>
+      </Reveal>
 
-        <div className="gold-gallery-grid">
-          {experiences.map(
-            ({ number, title, description, image, path, icon: Icon }) => (
+      {/* ====================================
+          MAIN WORKSPACE
+      ==================================== */}
+
+      <div className="mxdb-workspace-grid">
+
+        {/* CREATION TOOLS */}
+
+        <Reveal
+          className="mxdb-creation-panel"
+          delay={0.08}
+        >
+          <div className="mxdb-section-heading">
+            <div>
+              <div className="mxdb-kicker">
+                <Sparkles size={13} />
+
+                CREATION ENGINE
+              </div>
+
+              <h2>Start creating</h2>
+
+              <p>
+                Choose how you want to work today.
+              </p>
+            </div>
+
+            <div className="mxdb-heading-icon">
+              <Grid3X3 size={20} />
+            </div>
+          </div>
+
+          <div className="mxdb-tools-grid">
+            {creationTools.map(
+              ({
+                title,
+                description,
+                icon: Icon,
+                path,
+                number,
+              }) => (
+                <Link
+                  key={title}
+                  to={path}
+                  className="mxdb-tool-card"
+                >
+                  <div className="mxdb-tool-top">
+                    <div className="mxdb-tool-icon">
+                      <Icon
+                        size={25}
+                        strokeWidth={1.5}
+                      />
+                    </div>
+
+                    <span className="mxdb-tool-number">
+                      {number}
+                    </span>
+                  </div>
+
+                  <div className="mxdb-tool-content">
+                    <h3>{title}</h3>
+
+                    <p>{description}</p>
+                  </div>
+
+                  <div className="mxdb-tool-footer">
+                    <span>Open workspace</span>
+
+                    <ArrowUpRight size={17} />
+                  </div>
+                </Link>
+              )
+            )}
+          </div>
+        </Reveal>
+
+        {/* ====================================
+            ORIGINAL TELESCOPE EXHIBITION STAGE
+        ==================================== */}
+
+        <Reveal
+          className="mxdb-preview-panel"
+          delay={0.15}
+        >
+          <div className="mxdb-preview-header">
+            <div>
+              <div className="mxdb-kicker">
+                <Orbit size={13} />
+
+                MORPHIX EXHIBITION
+              </div>
+
+              <h2>The creative collection</h2>
+            </div>
+
+            <div className="mxdb-live">
+              <span />
+
+              LIVE 3D
+            </div>
+          </div>
+
+          {/* Original telescope, clock and globe */}
+
+          <div className="mxdb-viewport">
+            <div className="mxdb-scene">
+              <DashboardScene />
+            </div>
+          </div>
+
+          <div className="mxdb-preview-footer">
+            <div>
+              <strong>
+                Interactive exhibition
+              </strong>
+
+              <small>
+                Drag to rotate · Explore the collection
+              </small>
+            </div>
+
+            <Link to="/app/studio">
+              Open studio
+
+              <ArrowUpRight size={15} />
+            </Link>
+          </div>
+        </Reveal>
+      </div>
+
+      {/* ====================================
+          PROJECTS AND QUICK ACCESS
+      ==================================== */}
+
+      <div className="mxdb-secondary-grid">
+
+        {/* PROJECT WORKSPACE */}
+
+        <Reveal
+          className="mxdb-project-panel"
+          delay={0.22}
+        >
+          <div className="mxdb-section-heading">
+            <div>
+              <div className="mxdb-kicker">
+                <FolderOpen size={13} />
+
+                YOUR WORK
+              </div>
+
+              <h2>Projects</h2>
+
+              <p>
+                Continue building your 3D creations.
+              </p>
+            </div>
+
+            <Link
+              to="/app/creation"
+              className="mxdb-small-button"
+            >
+              <Plus size={17} />
+
+              Create
+            </Link>
+          </div>
+
+          <div className="mxdb-empty-project">
+            <div className="mxdb-folder-visual">
+              <div className="mxdb-folder-orbit" />
+
+              <FolderOpen
+                size={37}
+                strokeWidth={1.2}
+              />
+            </div>
+
+            <h3>
+              Ready for your next idea?
+            </h3>
+
+            <p>
+              Create something new or continue
+              working on your existing models.
+            </p>
+
+            <Link to="/app/models">
+              View my models
+
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        </Reveal>
+
+        {/* QUICK ACCESS */}
+
+        <Reveal
+          className="mxdb-activity-panel"
+          delay={0.28}
+        >
+          <div className="mxdb-section-heading">
+            <div>
+              <div className="mxdb-kicker">
+                <Clock3 size={13} />
+
+                WORKSPACE SHORTCUTS
+              </div>
+
+              <h2>Quick access</h2>
+            </div>
+          </div>
+
+          <div className="mxdb-access-list">
+
+            <Link to="/app/creation">
+              <div className="mxdb-access-icon">
+                <Sparkles size={19} />
+              </div>
+
+              <div>
+                <strong>Model creation</strong>
+
+                <small>
+                  Generate a new 3D asset
+                </small>
+              </div>
+
+              <ArrowUpRight size={16} />
+            </Link>
+
+            <Link to="/app/studio">
+              <div className="mxdb-access-icon">
+                <Layers size={19} />
+              </div>
+
+              <div>
+                <strong>Scene workspace</strong>
+
+                <small>
+                  Work with your 3D environment
+                </small>
+              </div>
+
+              <ArrowUpRight size={16} />
+            </Link>
+
+            <Link to="/app/assistant">
+              <div className="mxdb-access-icon">
+                <Bot size={19} />
+              </div>
+
+              <div>
+                <strong>AI Assistant</strong>
+
+                <small>
+                  Get intelligent creative assistance
+                </small>
+              </div>
+
+              <ArrowUpRight size={16} />
+            </Link>
+
+          </div>
+        </Reveal>
+      </div>
+
+      {/* ====================================
+          ADVANCED MODULES
+          NO OLD PHOTOS
+      ==================================== */}
+
+      <Reveal
+        className="mxdb-advanced"
+        delay={0.34}
+      >
+        <div className="mxdb-section-heading">
+          <div>
+            <div className="mxdb-kicker">
+              <Cpu size={13} />
+
+              ADVANCED CAPABILITIES
+            </div>
+
+            <h2>Explore your tools</h2>
+
+            <p>
+              Everything you need to create
+              beyond dimensions.
+            </p>
+          </div>
+        </div>
+
+        <div className="mxdb-advanced-grid">
+          {advancedTools.map(
+            ({
+              title,
+              description,
+              icon: Icon,
+              path,
+            }) => (
               <Link
-                to={path}
                 key={title}
-                className={`gold-gallery-item gold-item-${number}`}
+                to={path}
+                className="mxdb-advanced-card"
               >
-                <img
-                  src={image}
-                  alt={title}
-                  loading="lazy"
-                />
-
-                <div className="gold-gallery-shade" />
-
-                <div className="gold-gallery-top">
-                  <span>EXPERIENCE / {number}</span>
-                  <Icon size={22} strokeWidth={1.5} />
+                <div className="mxdb-advanced-icon">
+                  <Icon
+                    size={25}
+                    strokeWidth={1.4}
+                  />
                 </div>
 
-                <div className="gold-gallery-copy">
+                <div>
                   <h3>{title}</h3>
+
                   <p>{description}</p>
                 </div>
 
-                <div className="gold-gallery-arrow">
-                  <ArrowUpRight size={23} />
-                </div>
+                <ArrowUpRight size={17} />
               </Link>
             )
           )}
         </div>
-      </section>
+      </Reveal>
 
-      {/* PERSONAL WORKSPACE */}
+      {/* ====================================
+          DASHBOARD FOOTER
+      ==================================== */}
 
-      <section className="gold-personal">
-        <div className="gold-personal-intro">
-          <span className="gold-eyebrow">
-            YOUR CREATIVE JOURNEY
-          </span>
+      <footer className="mxdb-footer">
+        <span>
+          MORPHI
+          <span className="mxdb-gold">X</span>
+          {" / CREATIVE WORKSPACE"}
+        </span>
 
-          <h2>
-            Make it <em>yours.</em>
-          </h2>
-
-          <p>
-            Every extraordinary creation begins with a single idea.
-          </p>
-        </div>
-
-        <div className="gold-personal-links">
-          <Link to="/app/assistant">
-            <Bot size={24} />
-
-            <div>
-              <strong>AI Assistant</strong>
-              <small>Your intelligent creative companion</small>
-            </div>
-
-            <ArrowUpRight size={19} />
-          </Link>
-
-          <Link to="/app/voice">
-            <Mic size={24} />
-
-            <div>
-              <strong>Voice Academy</strong>
-              <small>Speak your imagination into existence</small>
-            </div>
-
-            <ArrowUpRight size={19} />
-          </Link>
-
-          <Link to="/app/models">
-            <Layers size={24} />
-
-            <div>
-              <strong>My Models</strong>
-              <small>Your personal collection of creations</small>
-            </div>
-
-            <ArrowUpRight size={19} />
-          </Link>
-        </div>
-      </section>
-
-      <footer className="gold-dashboard-footer">
-        <span>MORPHIX — BEYOND DIMENSIONS</span>
-        <span>Where imagination takes shape.</span>
+        <span>Beyond Dimensions.</span>
       </footer>
+
     </div>
   );
 }
