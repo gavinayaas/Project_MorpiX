@@ -1,8 +1,8 @@
-
 import * as THREE from "three";
 
-import { GLTFLoader } from
-  "three/examples/jsm/loaders/GLTFLoader.js";
+import {
+  GLTFLoader,
+} from "three/examples/jsm/loaders/GLTFLoader.js";
 
 const cache = new Map();
 
@@ -34,12 +34,14 @@ async function render(url) {
   try {
     const scene = new THREE.Scene();
 
-    scene.background = new THREE.Color("#f1f3f6");
+    // Transparent thumbnail background
+    scene.background = null;
 
     scene.add(model);
 
-    const bounds = new THREE.Box3()
-      .setFromObject(model);
+    model.updateMatrixWorld(true);
+
+    const bounds = new THREE.Box3().setFromObject(model);
 
     const size = bounds.getSize(
       new THREE.Vector3()
@@ -54,62 +56,80 @@ async function render(url) {
       0.001
     );
 
+    // Automatically center every model
     model.position.sub(center);
 
     const camera = new THREE.PerspectiveCamera(
       35,
       1.3,
-      0.001,
+      Math.max(radius / 1000, 0.000001),
       radius * 30 + 1
     );
 
+    // Automatically fit differently sized models
     camera.position
       .set(1, 0.65, 1)
       .normalize()
       .multiplyScalar(
         radius /
-          Math.sin(
-            THREE.MathUtils.degToRad(17.5)
-          ) *
-          1.15
+        Math.sin(
+          THREE.MathUtils.degToRad(17.5)
+        ) *
+        1.05
       );
 
     camera.lookAt(0, 0, 0);
 
+    // Soft professional lighting
     scene.add(
       new THREE.HemisphereLight(
-        0xffffff,
-        0x999999,
-        2.2
+        0xfff5e6,
+        0x77716a,
+        2.4
       )
     );
 
+    // Main studio light
     const key = new THREE.DirectionalLight(
       0xffffff,
-      3
+      3.5
     );
 
     key.position.set(3, 5, 4);
 
     scene.add(key);
 
+    // Warm champagne fill light
     const fill = new THREE.DirectionalLight(
-      0xffe0ca,
-      1.5
+      0xffe8c4,
+      1.8
     );
 
     fill.position.set(-3, 2, -4);
 
     scene.add(fill);
 
+    // Rim light
+    const rim = new THREE.DirectionalLight(
+      0xfff1dc,
+      1.5
+    );
+
+    rim.position.set(0, 4, -5);
+
+    scene.add(rim);
+
     renderer = new THREE.WebGLRenderer({
+      alpha: true,
       antialias: true,
       preserveDrawingBuffer: true,
     });
 
-    renderer.setSize(390, 300, false);
-
     renderer.setPixelRatio(1);
+
+    renderer.setSize(520, 400, false);
+
+    renderer.setClearColor(0x000000, 0);
 
     renderer.outputColorSpace =
       THREE.SRGBColorSpace;
@@ -117,11 +137,13 @@ async function render(url) {
     renderer.toneMapping =
       THREE.ACESFilmicToneMapping;
 
+    renderer.toneMappingExposure = 1.15;
+
     renderer.render(scene, camera);
 
+    // PNG preserves transparent background
     return renderer.domElement.toDataURL(
-      "image/webp",
-      0.86
+      "image/png"
     );
 
   } finally {
@@ -153,8 +175,8 @@ async function render(url) {
       }
     });
 
-    resources.forEach((resource) =>
-      resource.dispose()
+    resources.forEach(
+      (resource) => resource.dispose()
     );
 
     renderer?.dispose();

@@ -1,37 +1,25 @@
-
-import {
-  useSearchParams,
-  useNavigate,
-} from "react-router-dom";
-
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 import ModelViewer from "../viewer/ModelViewer";
-
 import "../styles/StudioPage.css";
 
 export default function Studio() {
   const [params] = useSearchParams();
-
   const navigate = useNavigate();
 
   const [error, setError] = useState("");
 
+  const defaultModel =
+    "/models/household/Grandfathers Clock.glb";
+
   return (
     <section className="mx-studio-page">
-
       <ModelViewer
-        modelUrl={
-          params.get("model") ||
-          "/models/household/Telescope.glb"
-        }
-        onGenerate={() =>
-          navigate("/app/creation")
-        }
-        onError={(error) =>
-          setError(
-            String(error?.message || error)
-          )
+        modelUrl={params.get("model") || defaultModel}
+        onGenerate={() => navigate("/app/creation")}
+        onError={(e) =>
+          setError(String(e?.message || e))
         }
       />
 
@@ -50,7 +38,6 @@ export default function Studio() {
           </button>
         </div>
       )}
-
     </section>
   );
 }

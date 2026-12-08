@@ -307,7 +307,7 @@ function Scene({
             material.emissive.copy(emissive);
 
             if (object === selected) {
-              material.emissive.set(0x442200);
+              material.emissive.set(0x594526);
             }
           }
 
@@ -1253,7 +1253,7 @@ export default function ModelViewer({
           }
           camera={{
             position: [4, 3, 5],
-            fov: 45,
+            fov: 25,
             near: 0.01,
             far: 1000,
           }}
@@ -1265,6 +1265,7 @@ export default function ModelViewer({
             preserveDrawingBuffer: true,
           }}
         >
+              <color attach="background" args={["#191510"]} />
           {settings.orthographic ? (
             <OrthographicCamera makeDefault position={[4, 3, 5]} zoom={100} />
           ) : (

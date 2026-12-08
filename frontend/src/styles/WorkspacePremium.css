@@ -14,7 +14,20 @@
   isolation: isolate;
   min-height: 100dvh;
   width: 100%;
-  background: var(--cg-bg);
+  background:
+  radial-gradient(
+    ellipse at 85% 0%,
+    #382317 0%,
+    transparent 48%
+  ),
+  linear-gradient(
+    135deg,
+    #100c09,
+    #1b130e 60%,
+    #110d0a
+  );
+
+background-attachment: fixed;
   color: var(--cg-ivory);
   font-family: "Inter", Arial, sans-serif;
 }
@@ -45,18 +58,7 @@
   pointer-events: none;
   z-index: -1;
 
-  background:
-    radial-gradient(
-      ellipse at 85% 0%,
-      #382317 0%,
-      transparent 48%
-    ),
-    linear-gradient(
-      135deg,
-      #100c09,
-      #1b130e 60%,
-      #110d0a
-    );
+  background: transparent;
 }
 
 .cg-light {
@@ -108,9 +110,10 @@
   min-height: 88px;
   padding: 18px 4%;
 
-  background: rgba(17, 13, 10, .94);
-  border-bottom: 1px solid var(--cg-border);
-  backdrop-filter: blur(16px);
+  background: transparent;
+border-bottom: none;
+backdrop-filter: none;
+box-shadow: none;
 }
 
 .cg-brand {
@@ -385,9 +388,13 @@
   width: 100%;
   min-width: 0;
   min-height: calc(100dvh - 150px);
-
+  background: transparent !important;
+background-image: none !important;
+border: none !important;
+box-shadow: none !important;
+backdrop-filter: none !important;
   padding: 0 4% 40px;
-  animation: cg-page-reveal .6s var(--cg-ease);
+ 
 }
 
 /* SEARCH */
@@ -612,4 +619,200 @@
     animation: none !important;
     transition: none !important;
   }
+}
+/* ==========================================
+   MORPHIX — UNIFIED WORKSPACE BACKGROUND
+========================================== */
+
+.mxd-shell {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 5%,
+      rgba(151, 103, 51, 0.32),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 0% 85%,
+      rgba(125, 86, 43, 0.16),
+      transparent 50%
+    ),
+    #14110e !important;
+
+  background-attachment: fixed !important;
+}
+
+/* Remove separate main container */
+
+.mxd-shell .mxd-main {
+  background: transparent !important;
+  background-image: none !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Seamless top navigation */
+
+.mxd-shell > header,
+.mxd-shell .mxd-header,
+.mxd-shell .mxd-topbar,
+.mxd-shell .mxd-navbar {
+  background: transparent !important;
+  background-image: none !important;
+
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+
+  backdrop-filter: blur(24px);
+}
+
+/* Remove breadcrumb bar separation */
+
+.mxd-shell .mxd-breadcrumb,
+.mxd-shell .mxd-breadcrumbs,
+.mxd-shell .mxd-breadcrumb-bar,
+.mxd-shell .mxd-pagebar {
+  background: transparent !important;
+
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove separate outer page panels */
+
+.mxd-main > :is(
+  .mxdb-page,
+  .mxdb-dashboard,
+  .mxdb-root,
+  .ml-page,
+  .mc-page
+) {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* MORPHIX — REMOVE HEADER SEPARATION */
+
+body:has(.mxdb-workspace-grid) header:has(nav),
+body:has(.mxdb-workspace-grid) header:has(nav) > div {
+  background: transparent !important;
+  background-image: none !important;
+
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+
+  backdrop-filter: none !important;
+}
+
+body:has(.mxdb-workspace-grid) header:has(nav)::before,
+body:has(.mxdb-workspace-grid) header:has(nav)::after {
+  content: none !important;
+}
+
+/* Remove navigation background */
+
+body:has(.mxdb-workspace-grid) header nav {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove breadcrumb separation */
+
+.mxd-breadcrumb,
+.mxd-breadcrumbs,
+.mxd-breadcrumb-bar,
+.mxd-pagebar {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Remove outer workspace panel */
+
+.mxd-main:has(.mxdb-workspace-grid),
+.mxd-main > :has(.mxdb-workspace-grid) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+/* MORPHIX — SEAMLESS WORKSPACE */
+
+.cg-shell .cg-breadcrumb,
+.cg-shell .cg-workspace-status {
+  background: transparent !important;
+  background-image: none !important;
+
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Remove decorative separator layers */
+
+.cg-breadcrumb::before,
+.cg-breadcrumb::after,
+.cg-workspace-status::before,
+.cg-workspace-status::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Remove background separation below breadcrumb */
+
+.cg-shell > .cg-breadcrumb + * {
+  background: transparent !important;
+  background-image: none !important;
+
+  border-top: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.cg-shell > .cg-breadcrumb + *::before,
+.cg-shell > .cg-breadcrumb + *::after {
+  content: none !important;
+  display: none !important;
+}
+.cg-shell > main.cg-main {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.cg-main::before,
+.cg-main::after {
+  content: none !important;
+  display: none !important;
+}
+/* SINGLE CONTINUOUS WORKSPACE BACKGROUND */
+
+.cg-shell > .cg-header,
+.cg-shell > .cg-breadcrumb,
+.cg-shell > .cg-main {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.cg-shell > .cg-main {
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+.cg-shell > .cg-header {
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: none !important;
+  box-shadow: none !important;
 }
