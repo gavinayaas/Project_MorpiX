@@ -257,7 +257,7 @@
   align-items: center;
   gap: 9px;
   padding: 9px 13px;
-  background: #1d1c18e8;
+  background: rgba(214, 166, 106, 0.035);
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--gold-light);
@@ -294,7 +294,7 @@
   overflow: hidden;
   background:
     radial-gradient(circle, #d5bd8b08, transparent 70%),
-    #11110f;
+    rgba(214, 166, 106, 0.035);
   border-radius: 13px;
   border: 1px solid var(--border);
 }
@@ -503,7 +503,7 @@
 
 .mxga-lesson.selected {
   border-color: var(--gold);
-  background: linear-gradient(145deg, #302a20, #1c1b17);
+  background: linear-gradient(145deg, rgba(214, 166, 106, 0.035), rgba(214, 166, 106, 0.035));
 }
 
 .mxga-lesson-icon {
@@ -651,4 +651,21 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+
+/* MORPHIX TRANSPARENT VIEWPORT */
+
+.mxga-viewport {
+    background: rgba(214, 166, 106, 0.025) !important;
+    border-color: rgba(214, 166, 106, 0.17) !important;
+    box-shadow: none !important;
+}
+
+.mxga-viewport canvas {
+    background: transparent !important;
+}
+
+.mxga-viewport > div {
+    background-color: transparent !important;
 }

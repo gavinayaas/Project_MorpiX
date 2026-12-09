@@ -280,7 +280,7 @@
   padding: 10px 14px;
   border: 1px solid var(--va-border);
   border-radius: 8px;
-  background: #211f1bea;
+  background: rgba(214, 166, 106, 0.035);
   color: var(--va-light);
   font-size: 11px;
   pointer-events: none;
@@ -314,7 +314,7 @@
   border-radius: 13px;
   background:
     radial-gradient(circle at 50% 40%,#d5bd8b10,transparent 60%),
-    #11110f;
+    rgba(214, 166, 106, 0.035);
 }
 
 .mxva-ring {
@@ -374,7 +374,7 @@
 }
 
 .mxva-visualizer.active .mxva-mic {
-  background: #29261f;
+  background: rgba(214, 166, 106, 0.035);
   color: var(--va-light);
   box-shadow: 0 0 45px #d5bd8b35;
 }
@@ -568,7 +568,7 @@
 .mxva-command-grid button:hover {
   transform: translateY(-3px);
   border-color: #d5bd8b70;
-  background: #2b281f;
+  background: rgba(214, 166, 106, 0.035);
   box-shadow: 0 10px 25px #00000025;
 }
 
@@ -765,4 +765,21 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+
+/* MORPHIX TRANSPARENT VIEWPORT */
+
+.mxva-viewport {
+    background: rgba(214, 166, 106, 0.025) !important;
+    border-color: rgba(214, 166, 106, 0.17) !important;
+    box-shadow: none !important;
+}
+
+.mxva-viewport canvas {
+    background: transparent !important;
+}
+
+.mxva-viewport > div {
+    background-color: transparent !important;
 }

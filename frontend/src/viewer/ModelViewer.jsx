@@ -1265,14 +1265,21 @@ export default function ModelViewer({
             preserveDrawingBuffer: true,
           }}
         >
-              <color attach="background" args={["#191510"]} />
+            <color
+  attach="background"
+  args={[
+    workspacePreferences.theme === "light"
+      ? "#f5f0e8"
+      : "#191510"
+  ]}
+/>
           {settings.orthographic ? (
             <OrthographicCamera makeDefault position={[4, 3, 5]} zoom={100} />
           ) : (
             <PerspectiveCamera makeDefault position={[4, 3, 5]} fov={45} />
           )}
 
-          <Suspense fallback={<Html center>Loading 3D model...</Html>}>
+          <Suspense fallback={null}>
             {modelUrl ? (
               <Scene
                 url={modelUrl}
@@ -1357,7 +1364,7 @@ export default function ModelViewer({
                 }
               />
             ) : (
-              <Html center>Select or import a 3D model</Html>
+              null
             )}
           </Suspense>
         </Canvas>
@@ -1579,7 +1586,7 @@ export default function ModelViewer({
             ["normals", "Normals"],
           ].map(([key, label]) => (
             <button
-              key={key}
+              key={formatGeometryLabel(key)}
               aria-pressed={settings[key]}
               onClick={() => change(key, !settings[key])}
             >
@@ -1610,9 +1617,7 @@ export default function ModelViewer({
               <div key={key}>
                 <small>{key}: </small>
                 <strong>
-                  {typeof value === "object"
-                    ? JSON.stringify(value)
-                    : String(value)}
+                  {formatGeometryValue(value)}
                 </strong>
               </div>
             ))}
@@ -1774,4 +1779,29 @@ export default function ModelViewer({
       )}
     </div>
   );
+}
+function formatGeometryLabel(key) {
+  return String(key)
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/^./, char => char.toUpperCase());
+}
+
+function formatGeometryValue(value) {
+  if (Array.isArray(value)) {
+    return value
+      .map(v => typeof v === "number" ? v.toFixed(3) : String(v))
+      .join(" × ");
+  }
+
+  if (typeof value === "number") {
+    return value.toLocaleString("en-US", {
+      maximumFractionDigits: 3
+    });
+  }
+
+  if (value !== null && typeof value === "object") {
+    return JSON.stringify(value);
+  }
+
+  return String(value ?? "—");
 }

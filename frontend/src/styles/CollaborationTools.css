@@ -377,7 +377,7 @@
   margin-bottom: 22px;
   border: 1px solid var(--cl-border);
   border-radius: 17px;
-  background: linear-gradient(120deg,#29251c,#191916);
+  background: linear-gradient(120deg,rgba(214, 166, 106, 0.035),rgba(214, 166, 106, 0.035));
 }
 
 .mxcl-room h2 {

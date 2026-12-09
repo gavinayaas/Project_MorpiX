@@ -467,7 +467,7 @@ function EmptyViewport({ preferences, onUpload, onGenerate }) {
   return (
     <div className="mxw-empty-viewport">
       <CinematicBackground
-        theme="dark"
+        theme={preferences.theme}
         quality={
           preferences.performance ? "low" : preferences.backgroundQuality
         }
