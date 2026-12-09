@@ -18,7 +18,7 @@ import { moduleRegistry } from "./components/modules/moduleRegistry";
 
 import "./styles/Combined.css";
 import "./styles/WorkspacePremium.css";
-
+import "./styles/Member2Premium.css";
 
 function Shell() {
   const location = useLocation();

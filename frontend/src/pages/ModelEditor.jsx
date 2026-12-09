@@ -1,3 +1,4 @@
+import { useActiveModel } from "../services/activeModel";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
@@ -12,12 +13,14 @@ export default function ModelEditor() {
 
   const defaultModel =
     "/models/household/Grandfathers Clock.glb";
+  const activeModel = useActiveModel(defaultModel);
+
 
   return (
     <section className="mx-studio-page">
       <ModelViewer
         initialModule="editing"
-        modelUrl={params.get("model") || defaultModel}
+        modelUrl={activeModel}
         onGenerate={() => navigate("/app/creation")}
         onError={(e) =>
           setError(String(e?.message || e))

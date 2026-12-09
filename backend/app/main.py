@@ -51,3 +51,13 @@ async def root():
         "message": f"Welcome to {settings.app_name}",
         "status": "running",
     }
+
+
+# Crew Rooms WebSocket API
+from app.api.routes.crew import router as crew_router
+
+app.include_router(
+    crew_router,
+    prefix="/api",
+    tags=["Crew Rooms"],
+)

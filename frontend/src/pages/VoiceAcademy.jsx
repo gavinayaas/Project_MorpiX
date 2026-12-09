@@ -1,1110 +1,946 @@
-
-import { useState, useRef, useCallback } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
 import {
-  Mic,
-  MicOff,
-  AudioLines,
-  Activity,
-  Box,
-  RotateCcw,
-  RotateCw,
-  ZoomIn,
-  ZoomOut,
-  Layers,
-  Grid3X3,
-  CheckCircle2,
-  Globe,
-  History,
-  Send,
-  Play,
-  Pause,
-  ArrowUpRight,
-  ShieldCheck,
-  Volume2,
-  VolumeX,
-  Terminal,
-  Sparkles,
-  AlertCircle,
-  Trash2,
+  useState,
+  useRef,
+  useEffect,
+  useMemo,
+  Suspense,
+  Component
+} from "react";
+
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Center, Resize, Grid, useGLTF } from "@react-three/drei";
+
+import {
+  Mic, MicOff, AudioLines, Box, RotateCcw,
+  Terminal, History, Send, Trash2, Download,
+  Activity, Command, CheckCircle2
 } from "lucide-react";
 
-import useVoiceRecognition from "../voice/voiceRecognition";
-import {
-  DEFAULT_VOICE_SETTINGS,
-} from "../voice/voiceCommands";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { useActiveModel } from "../services/activeModel";
 
 import "../styles/VoiceAcademy.css";
 
-const INITIAL_MODEL = {
-  rotation: 0,
+const initial = {
+  rx: 0,
+  ry: 0,
   scale: 1,
   wireframe: false,
-  xray: false,
-  spinning: false,
+  rotating: false,
+  color: null,
+  showModel: true,
+  shapes: []
 };
 
-const LESSONS = [
-  {
-    title: "Rotate Left",
-    command: "rotate left",
-    description: "Rotate the practice model to the left.",
-    icon: RotateCcw,
-  },
-  {
-    title: "Rotate Right",
-    command: "rotate right",
-    description: "Change the model orientation.",
-    icon: RotateCw,
-  },
-  {
-    title: "Zoom In",
-    command: "zoom in",
-    description: "Increase the size of the model.",
-    icon: ZoomIn,
-  },
-  {
-    title: "Zoom Out",
-    command: "zoom out",
-    description: "Reduce the model size.",
-    icon: ZoomOut,
-  },
-  {
-    title: "Wireframe",
-    command: "show wireframe",
-    description: "Reveal the underlying geometry.",
-    icon: Grid3X3,
-  },
-  {
-    title: "Solid View",
-    command: "show texture",
-    description: "Restore the solid material.",
-    icon: Layers,
-  },
-  {
-    title: "Auto Rotation",
-    command: "start rotation",
-    description: "Start continuous model rotation.",
-    icon: Play,
-  },
-  {
-    title: "Stop Rotation",
-    command: "stop rotation",
-    description: "Pause automatic movement.",
-    icon: Pause,
-  },
-  {
-    title: "Reset View",
-    command: "reset view",
-    description: "Return to the initial model state.",
-    icon: Box,
-  },
+const commands = [
+  "Rotate left", "Rotate right",
+  "Rotate up", "Rotate down",
+  "Zoom in", "Zoom out",
+  "Reset view", "Show wireframe",
+  "Hide wireframe", "Start rotation",
+  "Stop rotation", "Create cube",
+  "Create sphere", "Create cone",
+  "Create cylinder", "Create torus",
+  "Make it blue", "Make it gold",
+  "Increase size", "Decrease size",
+  "Hide model", "Show model",
+  "Delete shape", "Clear shapes",
+  "Undo", "Redo", "Export model"
 ];
 
-const WAVE = [
-  12, 20, 30, 18, 42, 55, 32, 70,
-  48, 82, 60, 95, 75, 100, 65,
-  85, 48, 70, 38, 52, 25, 40,
-  18, 26, 12,
-];
+class ModelBoundary extends Component {
+  state = { failed: false };
 
-function PracticeModel({ state }) {
-  const model = useRef(null);
-  const spin = useRef(0);
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
 
-  useFrame((_, delta) => {
-    if (!model.current) return;
-
-    if (state.spinning) {
-      spin.current += delta * 0.65;
+  render() {
+    if (this.state.failed) {
+      return (
+        <mesh>
+          <boxGeometry args={[1, 1, 1]} />
+          <meshStandardMaterial color="#d5bd8b" />
+        </mesh>
+      );
     }
 
-    const target = state.rotation + spin.current;
-    const smooth = 1 - Math.exp(-delta * 7);
+    return this.props.children;
+  }
+}
 
-    model.current.rotation.y +=
-      (target - model.current.rotation.y) * smooth;
+function ImportedModel({ url, settings }) {
+  const { scene } = useGLTF(url);
 
-    model.current.rotation.x = 0.2;
+  const object = useMemo(() => {
+    const clone = scene.clone(true);
 
-    const scale = model.current.scale.x;
+    clone.traverse(node => {
+      if (!node.isMesh) return;
 
-    model.current.scale.setScalar(
-      scale + (state.scale - scale) * smooth
+      const cloneMaterial = material => {
+        const copy = material.clone();
+
+        if (copy.color) {
+          copy.userData.originalColor = copy.color.clone();
+        }
+
+        return copy;
+      };
+
+      node.material = Array.isArray(node.material)
+        ? node.material.map(cloneMaterial)
+        : cloneMaterial(node.material);
+    });
+
+    return clone;
+  }, [scene]);
+
+  useEffect(() => {
+    object.traverse(node => {
+      if (!node.isMesh) return;
+
+      const materials = Array.isArray(node.material)
+        ? node.material
+        : [node.material];
+
+      materials.forEach(material => {
+        material.wireframe = settings.wireframe;
+
+        if (material.color) {
+          if (settings.color) {
+            material.color.set(settings.color);
+          } else if (material.userData.originalColor) {
+            material.color.copy(
+              material.userData.originalColor
+            );
+          }
+        }
+
+        material.needsUpdate = true;
+      });
+    });
+  }, [object, settings.wireframe, settings.color]);
+
+  useEffect(() => {
+    return () => {
+      object.traverse(node => {
+        if (!node.isMesh) return;
+
+        const materials = Array.isArray(node.material)
+          ? node.material
+          : [node.material];
+
+        materials.forEach(material => material.dispose());
+      });
+    };
+  }, [object]);
+
+  return (
+    <Resize scale={2.5}>
+      <Center>
+        <primitive object={object} />
+      </Center>
+    </Resize>
+  );
+}
+
+function CreatedShape({ item, settings }) {
+  return (
+    <mesh position={item.position}>
+      {item.type === "cube" &&
+        <boxGeometry args={[1, 1, 1]} />}
+
+      {item.type === "sphere" &&
+        <sphereGeometry args={[0.65, 48, 48]} />}
+
+      {item.type === "cone" &&
+        <coneGeometry args={[0.6, 1.4, 48]} />}
+
+      {item.type === "cylinder" &&
+        <cylinderGeometry args={[0.5, 0.5, 1.4, 48]} />}
+
+      {item.type === "torus" &&
+        <torusGeometry args={[0.55, 0.18, 24, 64]} />}
+
+      <meshStandardMaterial
+        color={settings.color || item.color}
+        wireframe={settings.wireframe}
+        metalness={0.25}
+        roughness={0.35}
+      />
+    </mesh>
+  );
+}
+
+function VoiceScene({ url, settings, sceneRef }) {
+  const rotation = useRef(0);
+
+  useFrame((_, delta) => {
+    const group = sceneRef.current;
+    if (!group) return;
+
+    if (settings.rotating) {
+      rotation.current += delta * 0.65;
+    } else {
+      rotation.current = 0;
+    }
+
+    const alpha = 1 - Math.exp(-delta * 10);
+
+    group.rotation.x +=
+      (settings.rx - group.rotation.x) * alpha;
+
+    group.rotation.y +=
+      (settings.ry + rotation.current -
+        group.rotation.y) * alpha;
+
+    group.scale.setScalar(
+      group.scale.x +
+      (settings.scale - group.scale.x) * alpha
     );
   });
 
   return (
-    <group ref={model}>
-      <mesh>
-        <icosahedronGeometry args={[1.15, 1]} />
-
-        <meshStandardMaterial
-          color="#c89b60"
-          metalness={0.72}
-          roughness={0.24}
-          wireframe={state.wireframe}
-          transparent={state.xray}
-          opacity={state.xray ? 0.25 : 1}
-          depthWrite={!state.xray}
-          flatShading
-        />
-      </mesh>
-
-      {!state.wireframe && (
-        <mesh scale={1.003}>
-          <icosahedronGeometry args={[1.15, 1]} />
-
-          <meshBasicMaterial
-            color="#f7d9a0"
-            wireframe
-            transparent
-            opacity={0.22}
-          />
-        </mesh>
+    <group ref={sceneRef}>
+      {settings.showModel && (
+        <ModelBoundary key={url}>
+          <Suspense fallback={null}>
+            <ImportedModel
+              url={url}
+              settings={settings}
+            />
+          </Suspense>
+        </ModelBoundary>
       )}
+
+      {settings.shapes.map(item => (
+        <CreatedShape
+          key={item.id}
+          item={item}
+          settings={settings}
+        />
+      ))}
     </group>
   );
 }
 
-function PracticeScene({ state, resetKey }) {
-  return (
-    <Canvas
-      camera={{
-        position: [3.6, 2.1, 4.5],
-        fov: 42,
-      }}
-      gl={{
-        antialias: true,
-        alpha: true,
-      }}
-      dpr={[1, 1.75]}
-    >
-      <ambientLight intensity={1.3} />
-
-      <directionalLight
-        position={[4, 6, 4]}
-        intensity={4}
-        color="#ffe1ad"
-      />
-
-      <directionalLight
-        position={[-4, 2, -3]}
-        intensity={2}
-        color="#d6a66a"
-      />
-
-      <pointLight
-        position={[0, -2, 3]}
-        intensity={8}
-        color="#8c6038"
-      />
-
-      <PracticeModel
-        key={resetKey}
-        state={state}
-      />
-
-      <gridHelper
-        args={[12, 24, "#735436", "#30251b"]}
-        position={[0, -1.6, 0]}
-      />
-
-      <OrbitControls
-        key={`camera-${resetKey}`}
-        enablePan={false}
-        enableDamping
-        minDistance={3}
-        maxDistance={12}
-      />
-    </Canvas>
-  );
-}
-
 export default function VoiceAcademy() {
-  const [enabled, setEnabled] = useState(false);
-
-  const [model, setModel] = useState({
-    ...INITIAL_MODEL,
-  });
-
-  const [resetKey, setResetKey] = useState(0);
-
-  const [settings, setSettings] = useState({
-    ...DEFAULT_VOICE_SETTINGS,
-    voiceFeedback: false,
-  });
-
-  const [selected, setSelected] = useState(0);
-  const [manual, setManual] = useState("");
-  const [completed, setCompleted] = useState([]);
-  const [busy, setBusy] = useState(false);
-
-  const [feedback, setFeedback] = useState(
-    "Waiting for your first command."
+  const modelUrl = useActiveModel(
+    "/models/household/Telescope.glb"
   );
 
-  const handleCommand = useCallback((text) => {
-    const command = String(text)
-      .trim()
-      .toLowerCase();
+  const [settings, setSettings] = useState(initial);
+  const [listening, setListening] = useState(false);
+  const [transcript, setTranscript] = useState("");
+  const [manual, setManual] = useState("");
+  const [status, setStatus] = useState("Ready");
+  const [history, setHistory] = useState([]);
+  const [language, setLanguage] = useState("en-IN");
+  const [feedback, setFeedback] = useState(false);
+  const [search, setSearch] = useState("");
 
-    switch (command) {
-      case "rotate left":
-        setModel((p) => ({
-          ...p,
-          rotation: p.rotation + Math.PI / 4,
-        }));
-        break;
+  const settingsRef = useRef(initial);
+  const undoRef = useRef([]);
+  const redoRef = useRef([]);
+  const recognitionRef = useRef(null);
+  const sceneRef = useRef(null);
+  const controlsRef = useRef(null);
+  const executeRef = useRef(null);
 
-      case "rotate right":
-        setModel((p) => ({
-          ...p,
-          rotation: p.rotation - Math.PI / 4,
-        }));
-        break;
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-      case "zoom in":
-        setModel((p) => ({
-          ...p,
-          scale: Math.min(p.scale * 1.18, 2),
-        }));
-        break;
+  function update(next) {
+    undoRef.current.push(settingsRef.current);
+    redoRef.current = [];
 
-      case "zoom out":
-        setModel((p) => ({
-          ...p,
-          scale: Math.max(p.scale * 0.85, 0.45),
-        }));
-        break;
+    settingsRef.current = next;
+    setSettings(next);
+  }
 
-      case "show wireframe":
-        setModel((p) => ({
-          ...p,
-          wireframe: true,
-          xray: false,
-        }));
-        break;
+  function report(text, message, success = true) {
+    setStatus(message);
 
-      case "show texture":
-        setModel((p) => ({
-          ...p,
-          wireframe: false,
-          xray: false,
-        }));
-        break;
+    setHistory(previous => [
+      {
+        id: crypto.randomUUID(),
+        text,
+        message,
+        success,
+        time: new Date().toLocaleTimeString()
+      },
+      ...previous
+    ].slice(0, 50));
 
-      case "enable x-ray":
-        setModel((p) => ({
-          ...p,
-          wireframe: false,
-          xray: true,
-        }));
-        break;
+    if (
+      feedback &&
+      !recognitionRef.current &&
+      window.speechSynthesis
+    ) {
+      window.speechSynthesis.cancel();
 
-      case "start rotation":
-        setModel((p) => ({
-          ...p,
-          spinning: true,
-        }));
-        break;
+      const utterance =
+        new SpeechSynthesisUtterance(message);
 
-      case "stop rotation":
-        setModel((p) => ({
-          ...p,
-          spinning: false,
-        }));
-        break;
+      utterance.lang = language;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
 
-      case "reset view":
-        setModel({ ...INITIAL_MODEL });
-        setResetKey((p) => p + 1);
-        break;
-
-      default:
-        setFeedback(
-          "This command is available in the full 3D Studio, not the practice model."
-        );
-        return false;
+  async function exportModel() {
+    if (!sceneRef.current) {
+      throw new Error("No active scene");
     }
 
-    setFeedback(`Executed: ${command}`);
+    const exporter = new GLTFExporter();
 
-    setCompleted((previous) =>
-      previous.includes(command)
-        ? previous
-        : [...previous, command]
+    const result = await exporter.parseAsync(
+      sceneRef.current,
+      { binary: true, onlyVisible: true }
     );
 
-    return true;
-  }, []);
+    const url = URL.createObjectURL(
+      new Blob([result], {
+        type: "model/gltf-binary"
+      })
+    );
 
-  const voice = useVoiceRecognition(
-    enabled,
-    handleCommand,
-    settings
-  );
+    const link = document.createElement("a");
 
-  const {
-    supported,
-    listening,
-    speaking,
-    speechDetected,
-    transcript,
-    interimTranscript,
-    confidence,
-    history = [],
-    commandCount = 0,
-    failedCount = 0,
-    error,
-    isProcessing,
-    runManualCommand,
-    clearHistory,
-    clearTranscript,
-    retry,
-    cancelSpeech,
-  } = voice;
+    link.href = url;
+    link.download = `MorphiX-Voice-${Date.now()}.glb`;
+    link.click();
 
-  const activeLesson = LESSONS[selected];
-  const LessonIcon = activeLesson.icon;
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
-  const active =
-    listening || speechDetected || speaking;
+  async function execute(raw) {
+    let text = String(raw || "")
+      .toLowerCase()
+      .replace(/[.,!?]/g, "")
+      .replace(/^hey morphix\s*/, "")
+      .trim();
 
-  const completedLessons = LESSONS.filter(
-    (lesson) => completed.includes(lesson.command)
-  ).length;
+    if (!text) return;
 
-  const progress = Math.round(
-    (completedLessons / LESSONS.length) * 100
-  );
+    const current = settingsRef.current;
 
-  const attempts = commandCount + failedCount;
+    const aliases = {
+      "reset": "reset view",
+      "spin": "start rotation",
+      "stop": "stop rotation",
+      "show texture": "hide wireframe",
+      "download glb": "export model",
+      "download model": "export model",
+      "create box": "create cube",
+      "make a cube": "create cube",
+      "make it bigger": "increase size",
+      "make it smaller": "decrease size"
+    };
 
-  const acceptance = attempts
-    ? Math.round((commandCount / attempts) * 100)
-    : null;
+    text = aliases[text] || text;
 
-  async function executeManual(command) {
-    if (!command.trim() || busy || isProcessing) {
+    const actions = {
+      "rotate left": { ry: current.ry + Math.PI / 6 },
+      "rotate right": { ry: current.ry - Math.PI / 6 },
+      "rotate up": { rx: current.rx - Math.PI / 6 },
+      "rotate down": { rx: current.rx + Math.PI / 6 },
+
+      "zoom in": {
+        scale: Math.min(4, current.scale * 1.2)
+      },
+
+      "zoom out": {
+        scale: Math.max(0.2, current.scale / 1.2)
+      },
+
+      "increase size": {
+        scale: Math.min(4, current.scale * 1.2)
+      },
+
+      "decrease size": {
+        scale: Math.max(0.2, current.scale / 1.2)
+      },
+
+      "show wireframe": { wireframe: true },
+      "hide wireframe": { wireframe: false },
+      "start rotation": { rotating: true },
+      "stop rotation": { rotating: false },
+      "hide model": { showModel: false },
+      "show model": { showModel: true },
+      "clear shapes": { shapes: [] },
+
+      "delete shape": {
+        shapes: current.shapes.slice(0, -1)
+      }
+    };
+
+    if (Object.hasOwn(actions, text)) {
+      update({ ...current, ...actions[text] });
+      report(text, "Command executed");
       return;
     }
 
-    setBusy(true);
+    if (text === "reset view") {
+      update({
+        ...current,
+        rx: 0,
+        ry: 0,
+        scale: 1,
+        rotating: false,
+        wireframe: false,
+        color: null
+      });
+
+      controlsRef.current?.reset();
+      report(text, "View restored");
+      return;
+    }
+
+    if (text === "undo" || text === "redo") {
+      const source =
+        text === "undo" ? undoRef : redoRef;
+
+      const target =
+        text === "undo" ? redoRef : undoRef;
+
+      if (!source.current.length) {
+        report(text, `Nothing to ${text}`, false);
+        return;
+      }
+
+      target.current.push(current);
+
+      const next = source.current.pop();
+
+      settingsRef.current = next;
+      setSettings(next);
+
+      report(text, `${text} completed`);
+      return;
+    }
+
+    const shapeMatch = text.match(
+      /^create (?:a )?(cube|sphere|cone|cylinder|torus)$/
+    );
+
+    if (shapeMatch) {
+      const type = shapeMatch[1];
+      const index = current.shapes.length;
+
+      const item = {
+        id: crypto.randomUUID(),
+        type,
+        color: current.color || "#d5bd8b",
+        position: [
+          ((index % 3) - 1) * 1.7,
+          Math.floor(index / 3) * 1.6,
+          1.8
+        ]
+      };
+
+      update({
+        ...current,
+        shapes: [...current.shapes, item]
+      });
+
+      report(text, `${type} created`);
+      return;
+    }
+
+    const colors = {
+      gold: "#d5bd8b",
+      silver: "#c5c9cf",
+      white: "#f4f0e8",
+      black: "#242424",
+      blue: "#709bc9",
+      green: "#8dbba0",
+      red: "#c86d75",
+      purple: "#ad92ce",
+      pink: "#d5a2b6",
+      yellow: "#ded080"
+    };
+
+    const colorMatch = text.match(
+      /^(?:make it|change color to|change colour to|color|colour) (.+)$/
+    );
+
+    if (
+      colorMatch &&
+      Object.hasOwn(colors, colorMatch[1])
+    ) {
+      update({
+        ...current,
+        color: colors[colorMatch[1]]
+      });
+
+      report(text, `Colour changed to ${colorMatch[1]}`);
+      return;
+    }
+
+    if (text === "export model") {
+      try {
+        await exportModel();
+        report(text, "GLB export completed");
+      } catch (error) {
+        report(text, error.message, false);
+      }
+
+      return;
+    }
+
+    report(text, "Unsupported command", false);
+  }
+
+  executeRef.current = execute;
+
+  function stopMicrophone() {
+    const recognition = recognitionRef.current;
+
+    recognitionRef.current = null;
+
+    if (recognition) {
+      recognition.onend = null;
+      recognition.onresult = null;
+      recognition.onerror = null;
+
+      try {
+        recognition.abort();
+      } catch {}
+    }
+
+    setListening(false);
+    setStatus("Microphone stopped");
+  }
+
+  function startMicrophone() {
+    if (recognitionRef.current) return;
+
+    if (!Recognition) {
+      setStatus(
+        "Speech recognition unavailable. Use Chrome, Edge or manual commands."
+      );
+
+      return;
+    }
+
+    const recognition = new Recognition();
+
+    recognition.lang = language;
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognitionRef.current = recognition;
+
+    recognition.onstart = () => {
+      setListening(true);
+      setStatus("Listening for commands");
+    };
+
+    recognition.onresult = event => {
+      let preview = "";
+
+      for (
+        let index = event.resultIndex;
+        index < event.results.length;
+        index++
+      ) {
+        const result = event.results[index];
+        const text = result[0].transcript;
+
+        preview += text + " ";
+
+        if (result.isFinal) {
+          executeRef.current?.(text);
+        }
+      }
+
+      setTranscript(preview.trim());
+    };
+
+    recognition.onerror = event => {
+      setStatus(`Microphone error: ${event.error}`);
+      setListening(false);
+    };
+
+    recognition.onend = () => {
+      recognitionRef.current = null;
+      setListening(false);
+    };
 
     try {
-      await runManualCommand(command);
-    } finally {
-      setBusy(false);
+      recognition.start();
+      setStatus("Connecting microphone");
+    } catch (error) {
+      recognitionRef.current = null;
+      setStatus(error.message);
     }
   }
 
-  async function submitManual(event) {
-    event.preventDefault();
+  useEffect(() => {
+    return () => {
+      const recognition = recognitionRef.current;
 
-    if (!manual.trim()) return;
+      if (recognition) {
+        recognition.onend = null;
+        recognition.onresult = null;
+        recognition.onerror = null;
+        recognition.abort();
+      }
 
-    const command = manual.trim();
-    setManual("");
-
-    await executeManual(command);
-  }
-
-  function updateSetting(key, value) {
-    setSettings((previous) => ({
-      ...previous,
-      [key]: value,
-    }));
-  }
+      window.speechSynthesis?.cancel();
+    };
+  }, []);
 
   return (
-    <main className="mva-page">
+    <main className="mxva">
 
-      {/* HERO SECTION */}
-
-      <section className="mva-hero">
-        <div className="mva-hero-content">
-          <span className="mva-eyebrow">
+      <header className="mxva-header">
+        <div>
+          <span className="mxva-kicker">
             <AudioLines size={15} />
-            MORPHIX VOICE INTELLIGENCE
+            MORPHIX / VOCAL INTELLIGENCE
           </span>
 
-          <h1>
-            Your voice.
-            <br />
-            <span>Your control.</span>
-          </h1>
+          <h1>Voice Academy<span>.</span></h1>
 
           <p>
-            Discover a new way to interact with
-            three-dimensional objects using
-            natural voice commands.
+            Speak naturally. Create freely.
+            Control your world in three dimensions.
           </p>
-
-          <div className="mva-hero-tags">
-            <span>
-              <Globe size={14} />
-              English & Tamil
-            </span>
-
-            <span>
-              <Mic size={14} />
-              Voice recognition
-            </span>
-
-            <span>
-              <Box size={14} />
-              Interactive practice
-            </span>
-          </div>
         </div>
 
-        <div className="mva-hero-art">
-          <div className="mva-art-ring ring-one" />
-          <div className="mva-art-ring ring-two" />
-          <div className="mva-art-ring ring-three" />
-
-          <div className="mva-art-mic">
-            <Mic size={60} strokeWidth={1.2} />
-          </div>
-
-          <div className="mva-art-label">
-            <span />
-            VOICE INTERFACE
-          </div>
+        <div className="mxva-status">
+          <i className={listening ? "online" : ""} />
+          {listening ? "Listening" : "Standby"}
         </div>
-      </section>
+      </header>
 
-      {/* STATISTICS */}
-
-      <section className="mva-stat-grid">
-        <article className="mva-stat">
-          <div className="mva-stat-icon">
-            <Activity size={20} />
-          </div>
-
-          <div>
-            <span>Voice engine</span>
-            <strong>
-              {listening
-                ? "Listening"
-                : enabled
-                  ? "Enabled"
-                  : "Standby"}
-            </strong>
-          </div>
-        </article>
-
-        <article className="mva-stat">
-          <div className="mva-stat-icon">
-            <CheckCircle2 size={20} />
-          </div>
-
-          <div>
-            <span>Accepted commands</span>
-            <strong>{commandCount}</strong>
-          </div>
-        </article>
-
-        <article className="mva-stat">
-          <div className="mva-stat-icon">
-            <AudioLines size={20} />
-          </div>
-
-          <div>
-            <span>Acceptance rate</span>
-            <strong>
-              {acceptance === null
-                ? "—"
-                : `${acceptance}%`}
-            </strong>
-          </div>
-        </article>
-
-        <article className="mva-stat">
-          <div className="mva-stat-icon">
-            <Sparkles size={20} />
-          </div>
-
-          <div>
-            <span>Lessons completed</span>
-            <strong>
-              {completedLessons}/{LESSONS.length}
-            </strong>
-          </div>
-        </article>
-      </section>
-
-      {/* MAIN WORKSPACE */}
-
-      <section className="mva-workspace">
-
-        {/* PRACTICE MODEL */}
-
-        <article className="mva-panel mva-practice">
-          <div className="mva-panel-header">
-            <div className="mva-heading">
-              <div className="mva-heading-icon">
-                <Box size={22} />
-              </div>
-
-              <div>
-                <h2>Practice workspace</h2>
-                <p>Interactive 3D environment</p>
-              </div>
-            </div>
-
-            <button
-              className="mva-icon-button"
-              title="Reset model"
-              aria-label="Reset model"
-              onClick={() => {
-                setModel({ ...INITIAL_MODEL });
-                setResetKey((p) => p + 1);
-              }}
-            >
-              <RotateCcw size={17} />
-            </button>
-          </div>
-
-          <div className="mva-model-stage">
-            <div className="mva-stage-label">
-              <span />
-              LIVE 3D PRACTICE
-            </div>
-
-            <PracticeScene
-              state={model}
-              resetKey={resetKey}
-            />
-
-            <div className="mva-stage-bottom">
-              <span>
-                {model.wireframe
-                  ? "Wireframe"
-                  : model.xray
-                    ? "X-Ray"
-                    : "Solid material"}
-              </span>
-
-              <span>
-                {Math.round(model.scale * 100)}%
-                scale
-              </span>
-            </div>
-          </div>
-
-          <div className="mva-current-lesson">
-            <div className="mva-lesson-icon">
-              <LessonIcon size={25} />
-            </div>
-
+      <section className="mxva-stats">
+        {[
+          [Mic, "Microphone", listening ? "Active" : "Offline"],
+          [Command, "Available commands", commands.length],
+          [Box, "Created shapes", settings.shapes.length],
+          [Activity, "Successful commands",
+            history.filter(item => item.success).length]
+        ].map(([Icon, label, value]) => (
+          <article key={label}>
+            <Icon size={22} />
             <div>
-              <span className="mva-eyebrow">
-                CURRENT LESSON
+              <small>{label}</small>
+              <strong>{value}</strong>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="mxva-workspace">
+
+        <article className="mxva-panel">
+
+          <div className="mxva-panel-header">
+            <div>
+              <span className="mxva-kicker">
+                INTERACTIVE SCENE
               </span>
-
-              <h3>
-                “{activeLesson.command}”
-              </h3>
-
-              <p>{activeLesson.description}</p>
+              <h2>3D Workspace</h2>
             </div>
 
-            <button
-              className="mva-icon-button"
-              title="Execute selected command"
-              aria-label="Execute selected command"
-              disabled={busy || isProcessing}
-              onClick={() =>
-                executeManual(activeLesson.command)
-              }
-            >
-              <Play size={17} />
-            </button>
-          </div>
-
-          <div
-            className="mva-feedback"
-            aria-live="polite"
-          >
-            <Terminal size={16} />
-            <span>{feedback}</span>
-          </div>
-        </article>
-
-        {/* VOICE CONTROL */}
-
-        <article className="mva-panel mva-control">
-          <div className="mva-panel-header">
-            <div className="mva-heading">
-              <div className="mva-heading-icon">
-                <AudioLines size={22} />
-              </div>
-
-              <div>
-                <h2>Voice recognition</h2>
-                <p>Speak naturally to control</p>
-              </div>
-            </div>
-
-            <span
-              className={`mva-status ${
-                active ? "active" : ""
-              }`}
-            >
-              <i />
-              {listening
-                ? "Listening"
-                : speaking
-                  ? "Responding"
-                  : "Standby"}
-            </span>
-          </div>
-
-          <div className="mva-visualizer">
-            <div
-              className={`mva-mic-orbit ${
-                active ? "active" : ""
-              }`}
-            >
-              <div className="mva-mic-ring" />
+            <div className="mxva-actions">
+              <button
+                title="Reset view"
+                onClick={() => execute("reset view")}
+              >
+                <RotateCcw size={18} />
+              </button>
 
               <button
-                type="button"
-                className={`mva-mic ${
-                  enabled ? "active" : ""
-                }`}
-                aria-label={
-                  enabled
-                    ? "Disable microphone"
-                    : "Enable microphone"
-                }
-                aria-pressed={enabled}
-                disabled={!supported}
-                onClick={() =>
-                  setEnabled((p) => !p)
-                }
+                title="Export model"
+                onClick={() => execute("export model")}
               >
-                {enabled ? (
-                  <Mic size={34} />
-                ) : (
-                  <MicOff size={34} />
-                )}
+                <Download size={18} />
               </button>
             </div>
+          </div>
 
-            <div
-              className={`mva-wave ${
-                active ? "active" : ""
-              }`}
-              aria-hidden="true"
+          <div className="mxva-viewport">
+
+            <Canvas camera={{
+              position: [5, 3.5, 7],
+              fov: 45
+            }}>
+              <color
+                attach="background"
+                args={["#141412"]}
+              />
+
+              <ambientLight intensity={1.6} />
+
+              <directionalLight
+                position={[5, 8, 5]}
+                intensity={2.5}
+              />
+
+              <directionalLight
+                position={[-4, 3, -3]}
+                intensity={1.3}
+                color="#ead7ad"
+              />
+
+              <VoiceScene
+                url={modelUrl}
+                settings={settings}
+                sceneRef={sceneRef}
+              />
+
+              <Grid
+                position={[0, -2, 0]}
+                infiniteGrid
+                cellColor="#34322d"
+                sectionColor="#6c6250"
+                fadeDistance={30}
+              />
+
+              <OrbitControls
+                ref={controlsRef}
+                makeDefault
+              />
+            </Canvas>
+
+            <div className="mxva-view-label">
+              <Box size={14} /> PERSPECTIVE VIEW
+            </div>
+
+            <div className="mxva-scene-status">
+              <i /> {status}
+            </div>
+
+          </div>
+
+          <div className="mxva-footer">
+            <span>Voice-controlled scene</span>
+            <span>
+              {settings.wireframe ? "Wireframe" : "Solid"}
+              {" / "}
+              {settings.scale.toFixed(2)}× scale
+            </span>
+          </div>
+
+        </article>
+
+        <aside className="mxva-panel">
+
+          <div className="mxva-panel-header">
+            <div>
+              <span className="mxva-kicker">
+                SPEECH ENGINE
+              </span>
+              <h2>Voice Control</h2>
+            </div>
+            <AudioLines size={22} />
+          </div>
+
+          <div className={
+            `mxva-visualizer ${listening ? "active" : ""}`
+          }>
+
+            <div className="mxva-ring outer" />
+            <div className="mxva-ring inner" />
+
+            <button
+              className="mxva-mic"
+              aria-label={
+                listening ? "Stop microphone" : "Start microphone"
+              }
+              onClick={
+                listening
+                  ? stopMicrophone
+                  : startMicrophone
+              }
             >
-              {WAVE.map((height, index) => (
-                <span
+              {listening
+                ? <MicOff size={34} />
+                : <Mic size={34} />}
+            </button>
+
+            <div className="mxva-wave">
+              {Array.from({ length: 25 }, (_, index) => (
+                <i
                   key={index}
                   style={{
-                    "--wave-height": `${height}%`,
-                    "--wave-delay": `${index * -0.07}s`,
+                    "--delay": `${index * 0.065}s`,
+                    "--height": `${12 + (index * 17) % 40}px`
                   }}
                 />
               ))}
             </div>
 
-            <h3>
-              {!supported
-                ? "Microphone unavailable"
-                : speaking
-                  ? "Voice response"
-                  : listening
-                    ? "Listening to you"
-                    : enabled
-                      ? "Voice engine enabled"
-                      : "Activate your microphone"}
-            </h3>
-
-            <p>
+            <span>
               {listening
-                ? "Speak one of the practice commands."
-                : "Enable voice control to begin."}
-            </p>
-
-            <button
-              className="mva-primary-button"
-              disabled={!supported}
-              onClick={() =>
-                setEnabled((p) => !p)
-              }
-            >
-              {enabled ? (
-                <MicOff size={17} />
-              ) : (
-                <Mic size={17} />
-              )}
-
-              {enabled
-                ? "Stop listening"
-                : "Start listening"}
-            </button>
-
-            {speaking && (
-              <button
-                className="mva-secondary-button"
-                onClick={cancelSpeech}
-              >
-                Stop voice response
-              </button>
-            )}
-          </div>
-
-          <div className="mva-language">
-            <div className="mva-field-label">
-              <Globe size={16} />
-              Recognition language
-            </div>
-
-            <div className="mva-language-options">
-              <button
-                className={
-                  settings.language === "en-IN"
-                    ? "selected"
-                    : ""
-                }
-                onClick={() =>
-                  updateSetting("language", "en-IN")
-                }
-              >
-                English
-              </button>
-
-              <button
-                className={
-                  settings.language === "ta-IN"
-                    ? "selected"
-                    : ""
-                }
-                onClick={() =>
-                  updateSetting("language", "ta-IN")
-                }
-              >
-                தமிழ்
-              </button>
-            </div>
-          </div>
-
-          <div className="mva-transcript">
-            <div className="mva-transcript-header">
-              <span>
-                <Terminal size={15} />
-                Live transcript
-              </span>
-
-              <button
-                className="mva-icon-button"
-                title="Clear transcript"
-                aria-label="Clear transcript"
-                onClick={clearTranscript}
-              >
-                <Trash2 size={14} />
-              </button>
-            </div>
-
-            <p aria-live="polite">
-              {[
-                transcript,
-                interimTranscript,
-              ].filter(Boolean).join(" ") ||
-                "Recognized speech will appear here."}
-            </p>
-
-            <div className="mva-confidence-label">
-              <span>Speech confidence</span>
-
-              <strong>
-                {confidence > 0
-                  ? `${Math.round(confidence * 100)}%`
-                  : "—"}
-              </strong>
-            </div>
-
-            <div className="mva-progress-track">
-              <span
-                style={{
-                  width: `${Math.max(
-                    0,
-                    Math.min(100, confidence * 100)
-                  )}%`,
-                }}
-              />
-            </div>
-          </div>
-
-          {error && (
-            <div className="mva-error" role="alert">
-              <AlertCircle size={18} />
-
-              <div>
-                <strong>Voice engine notice</strong>
-                <p>{error}</p>
-
-                {enabled && (
-                  <button onClick={retry}>
-                    Retry connection
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-
-          <form
-            className="mva-manual"
-            onSubmit={submitManual}
-          >
-            <label htmlFor="mva-command">
-              <Terminal size={15} />
-              Manual command
-            </label>
-
-            <div className="mva-input-wrap">
-              <input
-                id="mva-command"
-                value={manual}
-                onChange={(e) =>
-                  setManual(e.target.value)
-                }
-                placeholder="Try rotate left..."
-                autoComplete="off"
-              />
-
-              <button
-                type="submit"
-                aria-label="Execute command"
-                disabled={
-                  !manual.trim() ||
-                  busy ||
-                  isProcessing
-                }
-              >
-                <Send size={17} />
-              </button>
-            </div>
-          </form>
-
-          <button
-            className="mva-feedback-toggle"
-            aria-pressed={settings.voiceFeedback}
-            onClick={() =>
-              updateSetting(
-                "voiceFeedback",
-                !settings.voiceFeedback
-              )
-            }
-          >
-            {settings.voiceFeedback ? (
-              <Volume2 size={17} />
-            ) : (
-              <VolumeX size={17} />
-            )}
-
-            <span>Spoken feedback</span>
-
-            <i
-              className={
-                settings.voiceFeedback
-                  ? "selected"
-                  : ""
-              }
-            />
-          </button>
-        </article>
-      </section>
-
-      {/* LEARNING PROGRESS */}
-
-      <section className="mva-learning">
-        <div className="mva-section-header">
-          <div>
-            <span className="mva-eyebrow">
-              DEVELOP YOUR SKILLS
+                ? "Speak your command"
+                : "Tap microphone to begin"}
             </span>
 
-            <h2>Voice command library</h2>
+          </div>
 
+          <div className="mxva-transcript">
+            <small>LIVE TRANSCRIPTION</small>
             <p>
-              Select a lesson and speak its command,
-              or execute it manually.
+              {transcript ||
+                "Your spoken words will appear here."}
             </p>
           </div>
 
-          <div className="mva-learning-progress">
-            <div>
-              <span>Session progress</span>
-              <strong>{progress}%</strong>
-            </div>
+          <div className="mxva-settings">
 
-            <div className="mva-progress-track">
-              <span
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="mva-lesson-grid">
-          {LESSONS.map((lesson, index) => {
-            const Icon = lesson.icon;
-
-            const done = completed.includes(
-              lesson.command
-            );
-
-            return (
-              <button
-                key={lesson.command}
-                className={`mva-lesson-card ${
-                  selected === index
-                    ? "selected"
-                    : ""
-                }`}
-                aria-pressed={selected === index}
-                onClick={() => setSelected(index)}
+            <label>
+              Recognition language
+              <select
+                value={language}
+                disabled={listening}
+                onChange={event =>
+                  setLanguage(event.target.value)
+                }
               >
-                <div className="mva-lesson-top">
-                  <div className="mva-lesson-icon">
-                    <Icon size={21} />
-                  </div>
+                <option value="en-IN">English — India</option>
+                <option value="en-US">English — US</option>
+                <option value="en-GB">English — UK</option>
+              </select>
+            </label>
 
-                  {done ? (
-                    <CheckCircle2
-                      size={20}
-                      className="mva-completed"
-                    />
-                  ) : (
-                    <span>
-                      {String(index + 1).padStart(
-                        2,
-                        "0"
-                      )}
-                    </span>
-                  )}
-                </div>
+            <label className="mxva-toggle">
+              Spoken feedback
+              <input
+                type="checkbox"
+                checked={feedback}
+                onChange={event =>
+                  setFeedback(event.target.checked)
+                }
+              />
+            </label>
 
-                <h3>{lesson.title}</h3>
+          </div>
 
-                <p>{lesson.description}</p>
+          <form
+            className="mxva-manual"
+            onSubmit={event => {
+              event.preventDefault();
+              execute(manual);
+              setManual("");
+            }}
+          >
+            <Terminal size={17} />
 
-                <div className="mva-lesson-footer">
-                  <span>
-                    {done
-                      ? "Completed"
-                      : "Select lesson"}
-                  </span>
+            <input
+              value={manual}
+              onChange={event =>
+                setManual(event.target.value)
+              }
+              placeholder="Type a command..."
+              aria-label="Manual voice command"
+            />
 
-                  <ArrowUpRight size={16} />
-                </div>
-              </button>
-            );
-          })}
-        </div>
+            <button
+              type="submit"
+              disabled={!manual.trim()}
+              title="Execute command"
+            >
+              <Send size={17} />
+            </button>
+          </form>
+
+        </aside>
+
       </section>
 
-      {/* HISTORY */}
+      <section className="mxva-library">
 
-      <section className="mva-panel mva-history">
-        <div className="mva-panel-header">
-          <div className="mva-heading">
-            <div className="mva-heading-icon">
-              <History size={22} />
-            </div>
+        <div className="mxva-panel-header">
+          <div>
+            <span className="mxva-kicker">
+              EXPLORE YOUR VOICE
+            </span>
+            <h2>Command Library</h2>
+          </div>
 
-            <div>
-              <h2>Command history</h2>
-              <p>Review your practice session</p>
-            </div>
+          <input
+            className="mxva-search"
+            placeholder="Search commands..."
+            value={search}
+            onChange={event =>
+              setSearch(event.target.value)
+            }
+          />
+        </div>
+
+        <div className="mxva-command-grid">
+          {commands
+            .filter(command =>
+              command.toLowerCase().includes(
+                search.toLowerCase()
+              )
+            )
+            .map(command => (
+              <button
+                key={command}
+                onClick={() => execute(command)}
+              >
+                <Command size={16} />
+                {command}
+              </button>
+            ))}
+        </div>
+
+      </section>
+
+      <section className="mxva-panel mxva-history">
+
+        <div className="mxva-panel-header">
+          <div>
+            <span className="mxva-kicker">
+              SESSION ACTIVITY
+            </span>
+            <h2>Command History</h2>
           </div>
 
           <button
-            className="mva-secondary-button"
-            onClick={clearHistory}
-            disabled={!history.length}
+            className="mxva-clear"
+            onClick={() => setHistory([])}
           >
-            <Trash2 size={15} />
+            <Trash2 size={16} />
             Clear history
           </button>
         </div>
 
-        {history.length === 0 ? (
-          <div className="mva-empty-history">
-            <History size={30} />
-
-            <h3>No commands yet</h3>
-
-            <p>
-              Your voice and manual commands will
-              appear here.
-            </p>
-          </div>
-        ) : (
-          <div className="mva-history-list">
-            {history.map((item) => (
-              <div
-                className="mva-history-item"
-                key={item.id}
-              >
-                <div
-                  className={`mva-history-icon ${
-                    item.success
-                      ? "success"
-                      : "failed"
-                  }`}
-                >
-                  {item.success ? (
-                    <CheckCircle2 size={18} />
-                  ) : (
-                    <AlertCircle size={18} />
-                  )}
-                </div>
-
-                <div>
-                  <strong>
-                    {item.command ||
-                      item.transcript ||
-                      "Unknown command"}
-                  </strong>
-
-                  <small>
-                    {item.source === "voice"
-                      ? "Voice command"
-                      : "Manual command"}
-                  </small>
-                </div>
-
-                <span className="mva-history-result">
-                  {item.success
-                    ? "Executed"
-                    : "Failed"}
-                </span>
-
-                <time>
-                  {new Date(
-                    item.timestamp
-                  ).toLocaleTimeString()}
-                </time>
-              </div>
-            ))}
+        {!history.length && (
+          <div className="mxva-empty">
+            <History size={28} />
+            <p>No commands executed yet.</p>
           </div>
         )}
+
+        {history.map(item => (
+          <article
+            key={item.id}
+            className={
+              `mxva-history-item ${item.success ? "" : "failed"}`
+            }
+          >
+            <CheckCircle2 size={19} />
+
+            <div>
+              <strong>{item.text}</strong>
+              <small>{item.message}</small>
+            </div>
+
+            <time>{item.time}</time>
+          </article>
+        ))}
+
       </section>
 
-      <div className="mva-footer">
-        <span>
-          <ShieldCheck size={16} />
-          Browser-based speech recognition
-        </span>
-
-        <span>MORPHIX · VOICE ACADEMY</span>
-      </div>
     </main>
   );
 }
