@@ -23,7 +23,7 @@ import {
 import {
   generate,
   status,
-  modelUrl,
+  generatedModelUrl,
 } from "../services/moduleApi";
 
 import "../styles/CreationStudio.css";
@@ -376,13 +376,13 @@ export default function CreationStudio() {
             </span>
 
             {job?.status === "completed" &&
-              job.model_url && (
+              job.glb_download_url && (
                 <Link
                   className="mc-primary"
                   to={
                     "/app/studio?model=" +
                     encodeURIComponent(
-                      modelUrl(job.model_url)
+                      generatedModelUrl(job)
                     )
                   }
                 >
