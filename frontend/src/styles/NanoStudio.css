@@ -1,28 +1,30 @@
-
 /* ==========================================
-   MORPHIX — PREMIUM NANO TECHNOLOGY STUDIO
+   MORPHIX — CINEMATIC NANO LABORATORY
 ========================================== */
 
 .nano-page {
-  --nano-orange: #ff6508;
-  --nano-orange-light: #ff9b59;
-  --nano-text: #18212e;
-  --nano-muted: #788391;
-  --nano-border: #e5e9ef;
-  --nano-surface: #ffffff;
+  --nano-gold: #d6a66a;
+  --nano-light: #f7d9a0;
+  --nano-text: #f8f2e9;
+  --nano-muted: #a99b8e;
+  --nano-border: rgba(214, 166, 106, 0.17);
+  --nano-glass: rgba(214, 166, 106, 0.035);
 
+  position: relative;
   width: 100%;
   min-width: 0;
-  padding: 4px 0 24px;
-
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 12px 0 30px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   color: var(--nano-text);
-
-  animation: nano-page-enter .5s ease both;
+  font-family: "Inter", sans-serif;
 }
 
-.nano-page *,
-.nano-page *::before,
-.nano-page *::after {
+.nano-page * {
   box-sizing: border-box;
 }
 
@@ -31,474 +33,294 @@
   cursor: pointer;
 }
 
-.nano-page button:focus-visible,
-.nano-page input:focus-visible {
-  outline: 2px solid var(--nano-orange);
-  outline-offset: 3px;
+.nano-page p {
+  color: var(--nano-muted);
+  line-height: 1.8;
 }
 
-/* ==========================================
-   HEADER
-========================================== */
+/* HEADER */
 
-.nano-header {
-  position: relative;
-
+.nano-page .nano-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-
   gap: 20px;
-  padding: 26px;
-
-  overflow: hidden;
-
-  border: 1px solid #ffe0ca;
-  border-radius: 22px;
-
-  background: linear-gradient(
-    115deg,
-    #ffffff 20%,
-    #fff7f0 70%,
-    #ffe6d2
-  );
-
-  box-shadow:
-    0 8px 30px #d95c0010;
-}
-
-.nano-header::before {
-  content: "";
-
-  position: absolute;
-
-  width: 250px;
-  height: 250px;
-
-  right: -70px;
-  top: -120px;
-
-  border: 35px solid #ff650809;
-  border-radius: 50%;
-
-  pointer-events: none;
+  padding: 8px 0 16px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .nano-heading {
   display: flex;
   align-items: center;
   gap: 18px;
-
-  min-width: 0;
-  z-index: 1;
 }
 
 .nano-brand-icon {
   display: grid;
   place-items: center;
-
   flex-shrink: 0;
-
-  width: 64px;
-  height: 64px;
-
-  border-radius: 20px;
-
-  background: linear-gradient(
-    145deg,
-    #ffa15e,
-    #ff6508
-  );
-
-  color: white;
-
-  box-shadow:
-    0 8px 25px #ff650840,
-    inset 0 1px 1px #ffffff60;
+  width: 68px;
+  height: 68px;
+  border: 1px solid var(--nano-border);
+  border-radius: 18px;
+  background: var(--nano-glass);
+  color: var(--nano-light);
 }
 
 .nano-brand-icon svg {
-  animation: nano-orbit 18s linear infinite;
+  animation: nano-spin 24s linear infinite;
 }
 
 .nano-eyebrow {
-  display: block;
-
+  color: var(--nano-gold);
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-
-  color: #e65c00;
-
-  margin-bottom: 5px;
+  font-weight: 600;
+  letter-spacing: 3px;
 }
 
-.nano-header h1 {
-  font-size: clamp(23px, 2.6vw, 36px);
-  font-weight: 800;
-  letter-spacing: -1.4px;
-  line-height: 1.15;
-
-  margin: 0 0 7px;
+.nano-heading h1 {
+  margin: 7px 0;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 450;
+  letter-spacing: -1.3px;
+  color: var(--nano-text);
 }
 
-.nano-header p {
+.nano-heading p {
   margin: 0;
-
-  color: var(--nano-muted);
   font-size: 13px;
 }
 
-.nano-primary {
-  position: relative;
-
+.nano-page .nano-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-
-  padding: 12px 17px;
-
+  gap: 10px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
   background: linear-gradient(
     135deg,
-    #ff934c,
-    #ff6508
+    #f7d9a0,
+    #d6a66a
   );
-
-  border: 0;
-  border-radius: 12px;
-
-  color: white;
+  color: #211811;
   font-size: 12px;
-  font-weight: 700;
-
-  box-shadow: 0 6px 18px #ff65082b;
-
-  transition:
-    transform .25s,
-    box-shadow .25s;
+  font-weight: 600;
+  transition: transform 0.3s ease;
 }
 
 .nano-primary:hover {
   transform: translateY(-3px);
-
-  box-shadow: 0 10px 24px #ff650845;
 }
 
-/* ==========================================
-   STATISTIC CARDS
-========================================== */
+/* STATISTICS */
 
 .nano-stats {
   display: grid;
-
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
-
-  gap: 14px;
-
-  margin: 20px 0 26px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .nano-stat {
   display: flex;
   align-items: center;
-  gap: 12px;
-
-  min-width: 0;
-
-  padding: 17px;
-
-  background: white;
-
+  gap: 16px;
+  min-height: 104px;
+  padding: 20px;
   border: 1px solid var(--nano-border);
-  border-radius: 16px;
-
-  box-shadow: 0 4px 20px #18212e05;
-
-  transition:
-    transform .3s,
-    border-color .3s,
-    box-shadow .3s;
-
-  animation: nano-page-enter .5s ease both;
-}
-
-.nano-stat:nth-child(2) {
-  animation-delay: .07s;
-}
-
-.nano-stat:nth-child(3) {
-  animation-delay: .14s;
-}
-
-.nano-stat:nth-child(4) {
-  animation-delay: .21s;
+  border-radius: 14px;
+  background: var(--nano-glass);
+  transition: background 0.3s ease;
 }
 
 .nano-stat:hover {
-  transform: translateY(-4px);
-  border-color: #ffbd91;
-  box-shadow: 0 8px 25px #ff650814;
+  background: rgba(214, 166, 106, 0.075);
 }
 
 .nano-stat-icon {
   display: grid;
   place-items: center;
-
-  width: 44px;
-  height: 44px;
-
   flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--nano-border);
+  background: rgba(214, 166, 106, 0.055);
+  color: var(--nano-gold);
+}
 
-  color: var(--nano-orange);
-  background: #fff0e5;
-
-  border-radius: 13px;
+.nano-stat > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .nano-stat span {
-  display: block;
-
   color: var(--nano-muted);
   font-size: 11px;
-
-  margin-bottom: 4px;
 }
 
 .nano-stat strong {
-  display: block;
-
-  font-size: 24px;
-  line-height: 1.2;
-
-  letter-spacing: -.8px;
+  color: var(--nano-text);
+  font-size: 25px;
+  font-weight: 450;
 }
 
-.nano-stat strong small {
+.nano-stat small {
   font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0;
+  color: var(--nano-muted);
 }
 
-/* ==========================================
-   STRUCTURE LIBRARY
-========================================== */
+/* STRUCTURE LIBRARY */
 
 .nano-section-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  margin-bottom: 12px;
+  gap: 15px;
+  margin-top: 8px;
 }
 
 .nano-section-title h2 {
-  font-size: 17px;
-  font-weight: 750;
-
   margin: 0;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
 }
 
-.nano-section-title span {
-  color: var(--nano-muted);
+.nano-section-title > span {
   font-size: 11px;
+  color: var(--nano-muted);
 }
 
 .nano-library {
   display: grid;
-
-  grid-template-columns:
-    repeat(7, minmax(0, 1fr));
-
-  gap: 10px;
-
-  margin-bottom: 22px;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(125px, 1fr)
+  );
+  gap: 12px;
 }
 
 .nano-page .nano-molecule-card {
   position: relative;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
-  min-width: 0;
-  min-height: 130px;
-
-  gap: 7px;
-  padding: 14px 8px;
-
+  gap: 9px;
+  min-height: 145px;
+  padding: 17px 10px;
   border: 1px solid var(--nano-border);
-  border-radius: 15px;
-
-  background: #ffffff;
+  border-radius: 14px;
+  background: var(--nano-glass);
   color: var(--nano-text);
-
-  box-shadow: 0 4px 12px #18212e04;
-
+  text-align: center;
   transition:
-    transform .3s,
-    border-color .3s,
-    background .3s,
-    box-shadow .3s;
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.nano-page .nano-molecule-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(214, 166, 106, 0.4);
+  background: rgba(214, 166, 106, 0.075);
+}
+
+.nano-page .nano-molecule-card.active {
+  border-color: rgba(214, 166, 106, 0.65);
+  background: rgba(214, 166, 106, 0.1);
 }
 
 .nano-molecule-symbol {
   display: grid;
   place-items: center;
+  width: 45px;
+  height: 45px;
+  margin-bottom: 3px;
+  color: var(--nano-gold);
+}
 
-  width: 43px;
-  height: 43px;
-
-  border-radius: 14px;
-
-  background: #f3f5f8;
-  color: #8491a2;
-
-  transition:
-    transform .4s,
-    background .3s,
-    color .3s;
+.nano-molecule-card.active .nano-molecule-symbol {
+  color: var(--nano-light);
 }
 
 .nano-molecule-card strong {
-  font-size: 15px;
-  font-weight: 750;
-
-  text-align: center;
-  overflow-wrap: anywhere;
+  font-size: 17px;
+  font-weight: 500;
 }
 
-.nano-molecule-card span {
-  font-size: 10px;
+.nano-molecule-card > span {
   color: var(--nano-muted);
-
-  text-align: center;
-}
-
-.nano-page .nano-molecule-card:hover,
-.nano-page .nano-molecule-card.active {
-  background: linear-gradient(
-    145deg,
-    #ffffff,
-    #fff1e6
-  );
-
-  border-color: #ff9e5e;
-
-  transform: translateY(-4px);
-
-  box-shadow: 0 8px 20px #ff65081a;
-}
-
-.nano-molecule-card.active .nano-molecule-symbol,
-.nano-molecule-card:hover .nano-molecule-symbol {
-  color: white;
-
-  background: linear-gradient(
-    145deg,
-    #ffa466,
-    #ff6508
-  );
-
-  transform: rotate(-8deg) scale(1.08);
+  font-size: 10px;
+  line-height: 1.5;
 }
 
 .nano-active-dot {
   position: absolute;
-
-  top: 10px;
-  right: 10px;
-
-  width: 7px;
-  height: 7px;
-
+  top: 13px;
+  right: 13px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--nano-orange);
-
-  box-shadow: 0 0 0 4px #ff650815;
+  background: var(--nano-light);
+  box-shadow: 0 0 10px var(--nano-gold);
 }
 
-/* ==========================================
-   MAIN WORKSPACE
-========================================== */
+/* MAIN WORKSPACE */
 
 .nano-workspace {
   display: grid;
-
-  grid-template-columns:
-    minmax(0, 1fr)
-    285px;
-
-  align-items: start;
-  gap: 16px;
-
-  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: stretch;
+  gap: 22px;
+  width: 100%;
+  background: transparent;
+  border: none;
 }
+
+/* 3D VIEWPORT */
 
 .nano-viewport {
   position: relative;
-
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  height: 580px;
-
+  min-height: 650px;
   overflow: hidden;
+  border: 1px solid var(--nano-border);
+  border-radius: 17px;
 
-  background: #f3f6fa;
-
-  border: 1px solid #dfe5ec;
-  border-radius: 22px;
-
-  box-shadow: 0 10px 30px #18212e08;
-
-  transition:
-    background .35s,
-    border-color .35s;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(214, 166, 106, 0.09),
+      transparent 65%
+    ),
+    var(--nano-glass);
 }
 
 .nano-viewport.dark {
-  background: #101722;
-  border-color: #273344;
-
-  color: #f1f5f9;
-}
-
-.nano-canvas {
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  touch-action: none;
-}
-
-.nano-canvas > div,
-.nano-canvas canvas {
-  width: 100% !important;
-  height: 100% !important;
-
-  display: block;
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .nano-viewport-header {
   position: absolute;
-
   top: 0;
   left: 0;
   right: 0;
-
-  z-index: 5;
-
+  z-index: 3;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-
-  padding: 22px;
-
+  gap: 15px;
+  padding: 25px;
   pointer-events: none;
 }
 
@@ -509,255 +331,182 @@
 .nano-live {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-
-  color: #e65c00;
-
+  gap: 8px;
+  color: var(--nano-gold);
   font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
 }
 
 .nano-live i {
-  width: 7px;
-  height: 7px;
-
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #ff6508;
-
+  background: var(--nano-gold);
   animation: nano-pulse 2s infinite;
 }
 
 .nano-viewport-header h2 {
-  margin: 7px 0 3px;
-
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -.8px;
+  margin: 12px 0 5px;
+  color: var(--nano-text);
+  font-size: 28px;
+  font-weight: 450;
+  letter-spacing: -0.8px;
 }
 
 .nano-viewport-header p {
   margin: 0;
-
-  font-size: 12px;
-  color: var(--nano-muted);
+  font-size: 11px;
 }
 
-.nano-page .nano-icon-button {
-  display: grid;
-  place-items: center;
-
-  width: 39px;
-  height: 39px;
-
-  border-radius: 11px;
-  border: 1px solid #ffffff90;
-
-  background: #ffffffc9;
-  color: #475569;
-
-  backdrop-filter: blur(15px);
-
-  box-shadow: 0 3px 12px #18212e0b;
-
-  transition:
-    color .25s,
-    transform .25s,
-    background .25s;
+.nano-canvas {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 650px;
 }
 
-.nano-page .nano-icon-button:hover {
-  color: var(--nano-orange);
-  transform: rotate(12deg);
+.nano-canvas > div {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
 }
 
-.nano-viewport.dark .nano-icon-button {
-  background: #1e293bd9;
-  color: white;
-
-  border-color: #334155;
+.nano-canvas canvas {
+  display: block;
+  outline: none;
 }
 
-/* ==========================================
-   FLOATING CONTROLS
-========================================== */
+/* VIEWPORT TOOLS */
 
-.nano-floating-tools {
-  position: absolute;
-
-  bottom: 47px;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  z-index: 5;
-
-  display: flex;
-  align-items: center;
-  gap: 6px;
-
-  padding: 7px;
-
-  border: 1px solid #ffffffb0;
-  border-radius: 16px;
-
-  background: #ffffffd9;
-
-  backdrop-filter: blur(20px);
-
-  box-shadow:
-    0 10px 35px #18212e18,
-    inset 0 1px 0 #ffffff;
-}
-
+.nano-page .nano-icon-button,
 .nano-page .nano-floating-tools button {
   display: grid;
   place-items: center;
-
   width: 40px;
   height: 40px;
-
-  border: 0;
-  border-radius: 10px;
-
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
   background: transparent;
-  color: #64748b;
-
-  transition:
-    background .25s,
-    color .25s,
-    transform .25s;
+  color: var(--nano-muted);
+  transition: all 0.25s ease;
 }
 
-.nano-page .nano-floating-tools button:hover {
-  background: #fff0e5;
-  color: #ff6508;
-
-  transform: translateY(-3px);
+.nano-page .nano-icon-button {
+  background: rgba(214, 166, 106, 0.065);
+  border-color: var(--nano-border);
 }
 
-.nano-page .nano-floating-tools button.active {
-  background: #ff6508;
-  color: white;
-
-  box-shadow: 0 4px 12px #ff65082b;
+.nano-floating-tools {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px;
+  transform: translateX(-50%);
+  border: 1px solid var(--nano-border);
+  border-radius: 14px;
+  background: rgba(27, 19, 14, 0.75);
+  backdrop-filter: blur(20px);
 }
 
-.nano-viewport.dark .nano-floating-tools {
-  background: #1e293bd9;
-  border-color: #334155;
-  box-shadow: 0 8px 30px #00000040;
-}
-
-.nano-viewport.dark .nano-floating-tools button {
-  color: #cbd5e1;
-}
-
-.nano-viewport.dark .nano-floating-tools button.active {
-  color: white;
+.nano-page .nano-floating-tools button:hover,
+.nano-page .nano-floating-tools button.active,
+.nano-page .nano-icon-button:hover {
+  color: var(--nano-light);
+  background: rgba(214, 166, 106, 0.12);
+  border-color: var(--nano-border);
 }
 
 .nano-viewport-hint {
   position: absolute;
-
-  bottom: 16px;
+  bottom: 20px;
   left: 0;
   right: 0;
-
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 6px;
-
+  justify-content: center;
+  gap: 7px;
   padding: 0 12px;
-
+  color: var(--nano-muted);
   font-size: 10px;
   text-align: center;
-
-  color: #8491a2;
-
   pointer-events: none;
 }
 
 .nano-viewport:fullscreen {
   width: 100%;
   height: 100%;
-
-  border: 0;
+  border: none;
   border-radius: 0;
+  background: #110d0a;
 }
 
-/* ==========================================
-   INSPECTOR PANELS
-========================================== */
+/* RIGHT INSPECTOR */
 
-.nano-inspector {
+.nano-page .nano-inspector {
+  position: relative;
+  top: auto;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
   display: flex;
   flex-direction: column;
-
-  min-width: 0;
-  gap: 14px;
+  gap: 18px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .nano-panel {
   min-width: 0;
-
-  padding: 17px;
-
+  padding: 21px;
+  background: var(--nano-glass);
   border: 1px solid var(--nano-border);
-  border-radius: 17px;
-
-  background: white;
-
-  box-shadow: 0 5px 20px #18212e06;
+  border-radius: 15px;
 }
 
 .nano-panel-heading {
   display: flex;
   align-items: center;
-  gap: 9px;
-
-  padding-bottom: 13px;
-  margin-bottom: 15px;
-
-  border-bottom: 1px solid #edf0f3;
+  gap: 10px;
+  margin-bottom: 23px;
 }
 
 .nano-panel-heading svg {
-  color: var(--nano-orange);
+  color: var(--nano-gold);
+  flex-shrink: 0;
 }
 
 .nano-panel-heading h3 {
-  font-size: 14px;
-  font-weight: 750;
-
   margin: 0;
+  color: var(--nano-text);
+  font-size: 14px;
+  font-weight: 550;
 }
 
 .nano-label {
   display: block;
-
-  font-size: 11px;
-  font-weight: 650;
-
+  margin-bottom: 10px;
   color: var(--nano-muted);
-
-  margin-bottom: 9px;
+  font-size: 11px;
 }
 
-/* ==========================================
-   REPRESENTATION CONTROLS
-========================================== */
+/* REPRESENTATION MODES */
 
 .nano-mode-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
-
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
 .nano-page .nano-mode-grid button {
@@ -765,288 +514,202 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-
-  min-height: 65px;
-  min-width: 0;
-
-  padding: 8px 4px;
-
-  border: 1px solid #e6eaf0;
-  border-radius: 10px;
-
-  background: #f8fafc;
-  color: #64748b;
-
+  gap: 8px;
+  min-height: 66px;
+  padding: 8px 3px;
+  border: 1px solid var(--nano-border);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--nano-muted);
   font-size: 9px;
-  font-weight: 600;
-
-  transition: all .25s ease;
+  line-height: 1.4;
+  transition: all 0.25s ease;
 }
 
-.nano-page .nano-mode-grid button.active,
-.nano-page .nano-mode-grid button:hover {
-  background: #fff0e5;
-
-  color: #e65c00;
-  border-color: #ffb98c;
+.nano-mode-grid button svg {
+  color: var(--nano-gold);
 }
 
-/* ==========================================
-   SLIDERS
-========================================== */
+.nano-page .nano-mode-grid button:hover,
+.nano-page .nano-mode-grid button.active {
+  border-color: rgba(214, 166, 106, 0.5);
+  background: rgba(214, 166, 106, 0.09);
+  color: var(--nano-light);
+}
+
+/* SLIDERS */
 
 .nano-slider {
-  margin-bottom: 17px;
+  margin: 21px 0;
 }
 
 .nano-slider label {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  gap: 8px;
-
-  color: #64748b;
-
-  font-size: 11px;
-  font-weight: 600;
-
-  margin-bottom: 9px;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--nano-muted);
+  font-size: 12px;
 }
 
 .nano-slider label strong {
-  color: var(--nano-orange);
-
-  background: #fff0e5;
-
-  padding: 3px 7px;
-  border-radius: 6px;
-
-  font-size: 10px;
+  color: var(--nano-light);
+  font-size: 11px;
+  font-weight: 500;
 }
 
-.nano-slider input[type="range"] {
+.nano-page .nano-slider input[type="range"] {
   appearance: none;
-
+  -webkit-appearance: none;
   width: 100%;
-  height: 5px;
-
-  border: 0;
-  border-radius: 20px;
-
-  background: #e9edf2;
-
+  height: 4px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  background: rgba(214, 166, 106, 0.17);
   cursor: pointer;
+  accent-color: var(--nano-gold);
 }
 
 .nano-slider input[type="range"]::-webkit-slider-thumb {
   appearance: none;
-
-  width: 15px;
-  height: 15px;
-
-  background: var(--nano-orange);
-
-  border: 2px solid white;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border: none;
   border-radius: 50%;
-
-  box-shadow: 0 0 0 2px #ff650835;
-
-  transition: transform .2s;
-}
-
-.nano-slider input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.25);
+  background: var(--nano-gold);
+  box-shadow: 0 0 10px rgba(214, 166, 106, 0.2);
 }
 
 .nano-slider input[type="range"]::-moz-range-thumb {
   width: 13px;
   height: 13px;
-
-  background: var(--nano-orange);
-
-  border: 2px solid white;
+  border: none;
   border-radius: 50%;
+  background: var(--nano-gold);
 }
 
-/* ==========================================
-   ANIMATED TOGGLE SWITCHES
-========================================== */
+/* TOGGLE SWITCHES */
 
 .nano-toggle-row {
   position: relative;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  gap: 12px;
-
-  min-height: 36px;
-
-  color: #64748b;
-
-  font-size: 11px;
-  font-weight: 600;
-
+  gap: 10px;
+  min-height: 40px;
+  color: var(--nano-muted);
+  font-size: 12px;
   cursor: pointer;
 }
 
 .nano-toggle-row input {
   position: absolute;
-
   right: 0;
-
   width: 34px;
   height: 19px;
-
   opacity: 0;
-
   cursor: pointer;
 }
 
 .nano-switch {
   position: relative;
-
+  flex-shrink: 0;
   width: 34px;
   height: 19px;
-
-  flex-shrink: 0;
-
   border-radius: 20px;
-
-  background: #dce2e9;
-
-  transition: background .3s;
+  border: 1px solid var(--nano-border);
+  background: rgba(214, 166, 106, 0.06);
+  transition: background 0.25s ease;
+  pointer-events: none;
 }
 
-.nano-switch::before {
+.nano-switch::after {
   content: "";
-
   position: absolute;
-
-  width: 13px;
-  height: 13px;
-
-  left: 3px;
   top: 3px;
-
+  left: 3px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: white;
-
-  box-shadow: 0 2px 4px #00000015;
-
-  transition: transform .3s;
+  background: var(--nano-muted);
+  transition: transform 0.25s ease;
 }
 
 .nano-toggle-row input:checked + .nano-switch {
-  background: var(--nano-orange);
+  background: var(--nano-gold);
 }
 
-.nano-toggle-row input:checked + .nano-switch::before {
+.nano-toggle-row input:checked + .nano-switch::after {
   transform: translateX(15px);
+  background: #211811;
 }
 
 .nano-toggle-row input:focus-visible + .nano-switch {
-  outline: 2px solid var(--nano-orange);
+  outline: 2px solid var(--nano-light);
   outline-offset: 3px;
 }
+
+/* RESET */
 
 .nano-page .nano-reset {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   width: 100%;
-
-  padding: 10px;
-
-  margin-top: 13px;
-
-  border: 1px solid #e5e9ef;
+  padding: 11px;
+  margin-top: 18px;
+  border: 1px solid var(--nano-border);
   border-radius: 9px;
-
-  background: #f8fafc;
-  color: #64748b;
-
+  background: transparent;
+  color: var(--nano-gold);
   font-size: 11px;
-
-  transition: all .25s;
+  transition: background 0.25s ease;
 }
 
 .nano-page .nano-reset:hover {
-  color: #ff6508;
-  border-color: #ffb98c;
-  background: #fff5ed;
+  background: rgba(214, 166, 106, 0.09);
 }
 
-/* ==========================================
-   ATOM INSPECTOR
-========================================== */
-
-.nano-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  gap: 12px;
-
-  min-height: 90px;
-
-  color: #94a3b8;
-
-  text-align: center;
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.nano-empty svg {
-  color: #ffb98c;
-}
+/* ATOM INSPECTOR */
 
 .nano-element-card {
   display: flex;
   align-items: center;
   gap: 12px;
-
-  padding: 12px;
-
+  padding: 13px;
+  margin-bottom: 15px;
+  border: 1px solid var(--nano-border);
   border-radius: 12px;
-  background: #f7f9fb;
-
-  margin-bottom: 12px;
-
-  animation: nano-page-enter .3s ease both;
+  background: var(--nano-glass);
 }
 
 .nano-element-symbol {
   display: grid;
   place-items: center;
-
+  flex-shrink: 0;
   width: 44px;
   height: 44px;
+  border-radius: 10px;
+  color: #110d0a;
+  font-size: 20px;
+  font-weight: 650;
+}
 
-  border: 1px solid #00000010;
-  border-radius: 12px;
-
-  font-size: 22px;
-  font-weight: 800;
-
-  color: white;
-
-  text-shadow:
-    0 1px 4px #00000080;
+.nano-element-card > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .nano-element-card strong {
-  display: block;
-
   font-size: 13px;
-
-  margin-bottom: 4px;
+  color: var(--nano-text);
 }
 
 .nano-element-card span {
@@ -1056,151 +719,131 @@
 
 .nano-detail {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-
+  justify-content: space-between;
   gap: 10px;
-
-  padding: 9px 0;
-
-  font-size: 11px;
-
-  border-bottom: 1px solid #edf0f3;
-}
-
-.nano-detail span {
+  padding: 11px 0;
   color: var(--nano-muted);
+  font-size: 11px;
 }
 
-/* ==========================================
-   INFORMATION PANELS
-========================================== */
+.nano-detail strong {
+  color: var(--nano-light);
+  font-weight: 500;
+}
+
+.nano-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 100px;
+  padding: 15px;
+  color: var(--nano-muted);
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.nano-empty svg {
+  color: var(--nano-gold);
+  opacity: 0.65;
+}
+
+/* STRUCTURE INFORMATION */
 
 .nano-bottom-grid {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
 
-  grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 1fr);
-
-  gap: 16px;
-
-  margin-top: 16px;
+.nano-bottom-grid .nano-panel {
+  padding: 25px;
 }
 
 .nano-formula {
-  display: inline-block;
-
-  font-size: 27px;
-  font-weight: 800;
-
-  color: var(--nano-orange);
-
-  margin-bottom: 10px;
+  margin: 10px 0 15px;
+  color: var(--nano-light);
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: -1px;
 }
 
 .nano-bottom-grid p {
-  font-size: 12px;
-  line-height: 1.8;
-
-  color: var(--nano-muted);
-
   margin: 0;
+  font-size: 13px;
 }
 
 .nano-composition {
   display: grid;
-
-  grid-template-columns:
-    12px
-    65px
-    minmax(0, 1fr)
-    24px;
-
+  grid-template-columns: 10px minmax(65px, auto) 1fr 25px;
   align-items: center;
-  gap: 9px;
-
-  margin: 14px 0;
-
-  font-size: 11px;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--nano-muted);
+  font-size: 12px;
 }
 
 .nano-element-dot {
-  width: 11px;
-  height: 11px;
-
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  border: 1px solid #00000015;
 }
 
 .nano-progress {
-  height: 7px;
-
-  border-radius: 20px;
-
-  background: #edf0f4;
+  height: 5px;
   overflow: hidden;
+  border-radius: 10px;
+  background: rgba(214, 166, 106, 0.08);
 }
 
 .nano-progress > div {
   height: 100%;
-
-  border-radius: 20px;
-
-  box-shadow: inset 0 0 0 1px #0000000d;
-
-  transition: width .6s ease;
+  border-radius: 10px;
+  transition: width 0.4s ease;
 }
 
 .nano-composition strong {
+  color: var(--nano-text);
+  font-size: 12px;
+  font-weight: 500;
   text-align: right;
 }
 
-.nano-disclaimer {
+/* FOOTER */
+
+.nano-page .nano-disclaimer {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-
-  padding: 13px 15px;
-  margin-top: 18px;
-
-  border: 1px solid #ffe1c9;
-  border-radius: 12px;
-
-  background: #fff8f1;
-
-  color: #a46a42;
-
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: var(--nano-muted);
   font-size: 11px;
-  line-height: 1.6;
+  line-height: 1.7;
+  text-align: center;
 }
 
 .nano-disclaimer svg {
   flex-shrink: 0;
-  color: #ff6508;
+  color: var(--nano-gold);
 }
 
-/* ==========================================
-   ANIMATIONS
-========================================== */
+/* ACCESSIBILITY */
 
-@keyframes nano-page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.nano-page button:focus-visible,
+.nano-page input:focus-visible {
+  outline: 2px solid var(--nano-light);
+  outline-offset: 3px;
 }
 
-@keyframes nano-orbit {
-  from {
-    transform: rotate(0deg);
-  }
+/* ANIMATIONS */
 
+@keyframes nano-spin {
   to {
     transform: rotate(360deg);
   }
@@ -1208,126 +851,86 @@
 
 @keyframes nano-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 #ff650840;
+    box-shadow: 0 0 0 0 rgba(214, 166, 106, 0.3);
   }
 
   50% {
-    box-shadow: 0 0 0 6px #ff650800;
+    box-shadow: 0 0 0 6px rgba(214, 166, 106, 0);
   }
 }
 
-/* ==========================================
-   RESPONSIVE LAYOUT
-========================================== */
+/* RESPONSIVE */
 
-@media (max-width: 1350px) {
-  .nano-library {
-    grid-template-columns:
-      repeat(4, minmax(0, 1fr));
+@media (max-width: 1100px) {
+  .nano-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .nano-workspace {
-    grid-template-columns:
-      minmax(0, 1fr)
-      260px;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 14px;
   }
 
-  .nano-stat {
-    padding: 13px;
-    gap: 9px;
-  }
-
-  .nano-stat strong {
-    font-size: 21px;
+  .nano-panel {
+    padding: 16px;
   }
 }
 
-@media (max-width: 1050px) {
-  .nano-stats {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-
+@media (max-width: 850px) {
   .nano-workspace {
     grid-template-columns: 1fr;
   }
 
-  .nano-inspector {
+  .nano-page .nano-inspector {
     display: grid;
-
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .nano-viewport {
-    height: 520px;
+  .nano-viewport,
+  .nano-canvas {
+    min-height: 520px;
   }
 }
 
-@media (max-width: 650px) {
-  .nano-header {
-    padding: 18px;
+@media (max-width: 600px) {
+  .nano-page {
+    gap: 18px;
   }
 
-  .nano-heading {
-    gap: 12px;
+  .nano-stat {
+    gap: 10px;
+    padding: 12px;
   }
 
-  .nano-brand-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
+  .nano-stat-icon {
+    width: 35px;
+    height: 35px;
   }
 
-  .nano-header h1 {
-    font-size: 22px;
+  .nano-stat strong {
+    font-size: 20px;
   }
 
   .nano-library {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .nano-inspector,
+  .nano-page .nano-inspector,
   .nano-bottom-grid {
     grid-template-columns: 1fr;
   }
 
-  .nano-viewport {
-    height: 430px;
+  .nano-viewport,
+  .nano-canvas {
+    min-height: 440px;
   }
 
   .nano-viewport-header {
-    padding: 15px;
+    padding: 17px;
   }
 
   .nano-viewport-header h2 {
-    font-size: 21px;
-  }
-
-  .nano-floating-tools {
-    gap: 3px;
-    padding: 5px;
-  }
-
-  .nano-page .nano-floating-tools button {
-    width: 34px;
-    height: 34px;
-  }
-
-  .nano-stat-icon {
-    width: 34px;
-    height: 34px;
-  }
-
-  .nano-stat strong {
-    font-size: 18px;
-  }
-
-  .nano-stat span {
-    font-size: 10px;
+    font-size: 23px;
   }
 }
 
@@ -1335,7 +938,7 @@
   .nano-page *,
   .nano-page *::before,
   .nano-page *::after {
-    animation: none !important;
-    transition: none !important;
+    animation: none;
+    transition: none;
   }
 }

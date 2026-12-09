@@ -1838,3 +1838,543 @@ body:has(.mx-workspace) {
     scroll-behavior: auto !important;
   }
 }
+
+/* MORPHIX SETTINGS REDESIGN V2 */
+
+dialog.mxw-settings-dialog[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    padding: 0 !important;
+    width: min(560px, calc(100vw - 32px)) !important;
+    height: fit-content !important;
+    max-height: 90dvh !important;
+    max-width: none !important;
+    overflow: auto !important;
+    background: #211811 !important;
+    color: #f8f2e9 !important;
+    border: 1px solid #d6a66a35 !important;
+    border-radius: 24px !important;
+    box-shadow: 0 30px 100px #00000070 !important;
+    transform: none !important;
+    backdrop-filter: none !important;
+}
+
+dialog.mxw-settings-dialog::backdrop {
+    background: rgba(12, 9, 6, .68) !important;
+    backdrop-filter: blur(7px);
+}
+
+.mxw-settings-dialog .mxw-settings-modal {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 28px !important;
+    margin: 0 !important;
+    background: linear-gradient(
+        145deg, #302419, #211811 55%, #1b140f
+    ) !important;
+    color: #f8f2e9 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 24px !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+}
+
+.mxw-settings-dialog .mxw-modal-header {
+    display: grid !important;
+    grid-template-columns: 48px minmax(0, 1fr) 36px !important;
+    align-items: center !important;
+    gap: 15px !important;
+    padding: 0 0 22px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #d6a66a25 !important;
+}
+
+.mxw-settings-dialog .mxw-modal-header h2 {
+    margin: 0 0 6px !important;
+    font-size: 21px !important;
+    color: #f8f2e9 !important;
+    font-weight: 600 !important;
+}
+
+.mxw-settings-dialog .mxw-modal-header p {
+    margin: 0 !important;
+    font-size: 12px !important;
+    color: #b7a797 !important;
+}
+
+.mxw-settings-dialog .mxw-modal-icon {
+    display: grid !important;
+    place-items: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    color: #d6a66a !important;
+    background: #d6a66a12 !important;
+    border-radius: 13px !important;
+}
+
+.mxw-settings-dialog .mxw-settings-section {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    padding: 22px 0 0 !important;
+    background: transparent !important;
+}
+
+.mxw-settings-dialog .mxw-settings-section h3 {
+    margin: 0 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #f8f2e9 !important;
+}
+
+/* APPEARANCE */
+
+.mxw-settings-dialog .mxw-theme-options {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+.mxw-settings-dialog button.mxw-theme-option {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    width: 100% !important;
+    padding: 12px !important;
+    background: #d6a66a08 !important;
+    color: #f8f2e9 !important;
+    border: 1px solid #d6a66a30 !important;
+    border-radius: 13px !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+    transition: all .3s ease !important;
+}
+
+.mxw-settings-dialog button.mxw-theme-option.selected,
+.mxw-settings-dialog button.mxw-theme-option[aria-pressed="true"] {
+    background: #d6a66a15 !important;
+    border-color: #d6a66a !important;
+    color: #f7d9a0 !important;
+}
+
+.mxw-settings-dialog .mxw-theme-preview {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    height: 65px !important;
+    border-radius: 8px !important;
+    background: linear-gradient(
+        135deg, #211811, #59402a
+    ) !important;
+    border: 1px solid #d6a66a25 !important;
+}
+
+.mxw-settings-dialog .light .mxw-theme-preview {
+    background: linear-gradient(
+        135deg, #f4ead9, #cdb48f
+    ) !important;
+}
+
+.mxw-settings-dialog .mxw-theme-preview span {
+    display: block !important;
+    width: 17% !important;
+    height: 45% !important;
+    background: #d6a66a40 !important;
+    border: 1px solid #d6a66a60 !important;
+    border-radius: 5px !important;
+}
+
+/* SETTINGS ROWS */
+
+.mxw-settings-dialog .mxw-setting-row {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) 44px !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 14px !important;
+    margin: 0 !important;
+    background: #d6a66a07 !important;
+    border: 1px solid #d6a66a20 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+.mxw-settings-dialog .mxw-setting-row > div {
+    min-width: 0 !important;
+}
+
+.mxw-settings-dialog .mxw-setting-row strong,
+.mxw-settings-dialog .mxw-setting-row small {
+    display: block !important;
+    white-space: normal !important;
+}
+
+.mxw-settings-dialog .mxw-setting-row strong {
+    color: #f8f2e9 !important;
+    font-size: 13px !important;
+    font-weight: 550 !important;
+}
+
+.mxw-settings-dialog .mxw-setting-row small {
+    color: #b7a797 !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+    margin-top: 5px !important;
+}
+
+.mxw-settings-dialog .mxw-setting-row svg {
+    color: #d6a66a !important;
+}
+
+/* FUNCTIONAL TOGGLE SWITCHES */
+
+.mxw-settings-dialog button.mxw-switch {
+    position: relative !important;
+    display: block !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #110d0a !important;
+    border: 1px solid #d6a66a45 !important;
+    border-radius: 30px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+}
+
+.mxw-settings-dialog button.mxw-switch::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 3px !important;
+    left: 3px !important;
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 50% !important;
+    background: #b7a797 !important;
+    transform: translateX(0) !important;
+    transition: transform .25s ease !important;
+}
+
+.mxw-settings-dialog button.mxw-switch.active,
+.mxw-settings-dialog button.mxw-switch[aria-checked="true"] {
+    background: #d6a66a !important;
+    border-color: #d6a66a !important;
+}
+
+.mxw-settings-dialog button.mxw-switch.active::after,
+.mxw-settings-dialog button.mxw-switch[aria-checked="true"]::after {
+    transform: translateX(20px) !important;
+    background: #211811 !important;
+}
+
+/* RENDER QUALITY */
+
+.mxw-settings-dialog .mxw-quality-settings {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding-top: 5px !important;
+}
+
+.mxw-settings-dialog .mxw-quality-settings label {
+    color: #f8f2e9 !important;
+    font-size: 13px !important;
+}
+
+.mxw-settings-dialog .mxw-quality-settings select {
+    width: 100% !important;
+    min-height: 45px !important;
+    padding: 12px !important;
+    color: #f8f2e9 !important;
+    background: #d6a66a0d !important;
+    border: 1px solid #d6a66a35 !important;
+    border-radius: 10px !important;
+}
+
+.mxw-settings-dialog select option {
+    background: #211811 !important;
+    color: #f8f2e9 !important;
+}
+
+.mxw-settings-dialog select:disabled {
+    opacity: .45 !important;
+    cursor: not-allowed !important;
+}
+
+/* FOOTER */
+
+.mxw-settings-dialog .mxw-modal-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 20px 0 0 !important;
+    margin-top: 24px !important;
+    background: transparent !important;
+    border-top: 1px solid #d6a66a25 !important;
+}
+
+.mxw-settings-dialog .mx-outline-button,
+.mxw-settings-dialog .mxw-icon-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 10px !important;
+    color: #d6a66a !important;
+    background: #d6a66a08 !important;
+    border: 1px solid #d6a66a30 !important;
+    border-radius: 9px !important;
+}
+
+.mxw-settings-dialog .mx-premium-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 12px 24px !important;
+    background: linear-gradient(
+        135deg, #f7d9a0, #bd914f
+    ) !important;
+    color: #171009 !important;
+    border: 1px solid #d6a66a !important;
+    border-radius: 10px !important;
+}
+
+.mxw-settings-dialog button:focus-visible,
+.mxw-settings-dialog select:focus-visible {
+    outline: 2px solid #d6a66a !important;
+    outline-offset: 3px !important;
+}
+
+@media (max-width: 600px) {
+    .mxw-settings-dialog .mxw-settings-modal {
+        padding: 18px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mxw-settings-dialog * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* MORPHIX SEAMLESS STUDIO */
+
+.mx-studio-page,
+.mx-studio-page .mx-workspace,
+.mx-studio-page .mx-studio-header,
+.mx-studio-page .mx-studio-layout,
+.mx-studio-page .mx-studio-rail,
+.mx-studio-page .mx-studio-main,
+.mx-studio-page .mxw-workspace-heading,
+.mx-studio-page .mxw-heading-content {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+/* Remove horizontal separator lines */
+
+.mx-studio-page .mx-studio-header,
+.mx-studio-page .mx-studio-rail,
+.mx-studio-page .mxw-workspace-heading {
+    border-top: none !important;
+    border-bottom: none !important;
+}
+
+/* Workspace title */
+
+.mx-studio-page .mx-studio-header {
+    padding: 16px 0 !important;
+    margin-bottom: 14px !important;
+}
+
+/* Module navigation */
+
+.mx-studio-page .mx-studio-rail {
+    padding: 10px 0 !important;
+    gap: 12px !important;
+}
+
+.mx-studio-page .mx-rail-button {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    color: #b7a797 !important;
+    border-radius: 14px !important;
+    transition: all .3s ease !important;
+}
+
+.mx-studio-page .mx-rail-button:hover,
+.mx-studio-page .mx-rail-button.active,
+.mx-studio-page .mx-rail-button[aria-pressed="true"] {
+    background: rgba(214,166,106,.065) !important;
+    border-color: rgba(214,166,106,.22) !important;
+    color: #f7d9a0 !important;
+}
+
+/* Module heading */
+
+.mx-studio-page .mxw-workspace-heading {
+    padding: 18px 0 !important;
+    margin-bottom: 12px !important;
+}
+
+.mx-studio-page .mxw-heading-content h1 {
+    color: #f8f2e9 !important;
+}
+
+.mx-studio-page .mxw-heading-content p {
+    color: #b7a797 !important;
+}
+
+/* Remove outer decorative edges */
+
+.mx-studio-page .mx-workspace::before,
+.mx-studio-page .mx-workspace::after,
+.mx-studio-page .mx-studio-header::before,
+.mx-studio-page .mx-studio-header::after {
+    display: none !important;
+}
+
+
+
+/* MORPHIX VIEWPORT VISIBILITY FIX */
+
+.mx-workspace .mx-cinematic-viewport,
+.mx-workspace .mxw-model-viewport,
+.mx-workspace .mxw-viewport-content,
+.mx-workspace .mxw-module-panel:not([hidden]),
+.mx-workspace .mx-module-enter:not([hidden]),
+.mx-workspace .mx-premium-viewer-panel {
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+}
+
+.mx-workspace .mxw-module-panel[hidden],
+.mx-workspace .mx-studio-inspector[hidden] {
+    display: none !important;
+}
+
+
+
+/* MORPHIX ALL MODULE VISIBILITY FIX */
+
+.mx-workspace .mx-cinematic-viewport,
+.mx-workspace .mxw-model-viewport,
+.mx-workspace .mxw-viewport-content,
+.mx-workspace .mx-studio-inspector,
+.mx-workspace .mxw-module-panel:not([hidden]),
+.mx-workspace .mxw-module-panel:not([hidden]) *,
+.mx-workspace .mx-module-enter,
+.mx-workspace .mx-premium-viewer-panel,
+.mx-workspace .mxw-information-strip,
+.mx-workspace .mxw-extra-content {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Prevent entrance animations from hiding active modules */
+
+.mx-workspace .mxw-module-panel,
+.mx-workspace .mx-module-enter,
+.mx-workspace .mx-premium-viewer-panel,
+.mx-workspace .mx-cinematic-viewport {
+    animation: none !important;
+}
+
+/* Performance mode must not hide workspace content */
+
+.mx-workspace.mx-performance-mode .mxw-module-panel:not([hidden]),
+.mx-workspace.mx-performance-mode .mxw-model-viewport,
+.mx-workspace.mx-performance-mode .mx-premium-viewer-panel {
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+}
+
+/* Preserve inactive module behaviour */
+
+.mx-workspace .mxw-module-panel[hidden],
+.mx-workspace .mx-studio-inspector[hidden] {
+    display: none !important;
+}
+
+/* Geometry inspection alignment */
+
+.mx-studio-inspector {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.mx-studio-inspector .mxw-module-panel {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.mx-studio-inspector strong,
+.mx-studio-inspector span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.mx-studio-inspector strong {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #f8f2e9;
+}
+.mx-studio-inspector strong,
+.mx-studio-inspector span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.mx-studio-inspector strong {
+    font-size: 13px;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+}
+/* Light studio viewport */
+
+.mx-workspace[data-theme="light"] .mxw-model-viewport {
+    background: #f5f0e8 !important;
+    border: 1px solid rgba(180, 145, 95, .25);
+    color-scheme: light;
+}
+
+/* Dark studio viewport */
+
+.mx-workspace[data-theme="dark"] .mxw-model-viewport {
+    background: radial-gradient(
+        ellipse at 70% 15%,
+        #38291c,
+        #110d0a 75%
+    ) !important;
+    border: 1px solid rgba(214, 166, 106, .17);
+    color-scheme: dark;
+}
+
+.mx-workspace .mxw-model-viewport {
+    transition: background .4s ease, border-color .4s ease;
+}

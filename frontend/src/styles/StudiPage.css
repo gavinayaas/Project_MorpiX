@@ -274,3 +274,436 @@ body:has(.morphix-studio-page) {
     transition: none !important;
   }
 }
+/* MORPHIX — UNIFIED MODULE DESIGN */
+
+.mx-studio-page .mxw-module-panel > section,
+.mx-studio-page .mxw-module-panel > .mx-gesture-panel,
+.mx-studio-page .mxw-module-panel > .mx-grab-panel,
+.mx-studio-page .mxw-module-panel > .mx-drawing-panel,
+.mx-studio-page .mxw-module-panel > .mx-editing-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #f8f2e9;
+  overflow: visible;
+}
+
+/* Compact module headers */
+
+.mx-studio-page .mxw-module-panel > section > header,
+.mx-studio-page .mxw-module-panel .mxe-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap;
+  gap: 12px !important;
+  padding: 10px 0 18px !important;
+  margin: 0 0 14px !important;
+  min-height: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #d6a66a25 !important;
+  box-shadow: none !important;
+}
+
+/* Heading alignment */
+
+.mx-studio-page .mxw-module-panel .mxe-heading {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+}
+
+.mx-studio-page .mxw-module-panel .mxe-header-icon {
+  width: 40px !important;
+  height: 40px !important;
+  flex-shrink: 0;
+  background: #d6a66a12 !important;
+  color: #d6a66a !important;
+  border: 1px solid #d6a66a25;
+  border-radius: 10px;
+  box-shadow: none !important;
+}
+
+.mx-studio-page .mxw-module-panel .mxe-icon-orbit {
+  display: none;
+}
+
+/* Module typography */
+
+.mx-studio-page .mxw-module-panel h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #f8f2e9 !important;
+  margin: 4px 0;
+}
+
+.mx-studio-page .mxw-module-panel h4 {
+  color: #f7d9a0;
+  font-size: 13px;
+}
+
+.mx-studio-page .mxw-module-panel p {
+  color: #a99b8e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mx-studio-page .mxw-module-panel .mxe-eyebrow {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #d6a66a !important;
+}
+
+/* Power switch */
+
+.mx-studio-page .mxw-module-panel .mxe-power {
+  position: static !important;
+  flex-shrink: 0;
+  width: auto;
+  min-width: 65px;
+  height: 34px;
+  padding: 7px 12px;
+  background: #d6a66a0d !important;
+  border: 1px solid #d6a66a35 !important;
+  border-radius: 8px;
+  color: #d6a66a !important;
+  box-shadow: none !important;
+}
+
+.mx-studio-page .mxw-module-panel .mxe-power.active {
+  background: #d6a66a !important;
+  color: #211811 !important;
+}
+
+/* Editing sections */
+
+.mx-studio-page .mxw-module-panel .mxe-section {
+  padding: 16px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #d6a66a20 !important;
+  box-shadow: none !important;
+}
+
+/* Transform controls */
+
+.mx-studio-page .mxw-module-panel .mxe-transform-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mx-studio-page .mxw-module-panel .mxe-transform-tool {
+  min-width: 0;
+  padding: 12px 8px;
+  background: #d6a66a08 !important;
+  border: 1px solid #d6a66a20 !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+}
+
+.mx-studio-page .mxw-module-panel .mxe-transform-tool.selected {
+  background: #d6a66a18 !important;
+  border-color: #d6a66a70 !important;
+}
+
+.mx-studio-page .mxw-module-panel input[type="range"] {
+  accent-color: #d6a66a;
+}
+/* MORPHIX — FINAL CONTROL SURFACES */
+
+.mx-studio-page .mxw-module-panel {
+  --module-surface: #211811;
+  --module-input: #302419;
+  --module-gold: #d6a66a;
+  --module-text: #f8f2e9;
+  --module-muted: #b7a797;
+  --module-border: #d6a66a25;
+}
+
+/* Voice and Gesture theme variables */
+
+.mx-studio-page .mx-voice-panel {
+  --v-orange: #d6a66a;
+  --v-text: #f8f2e9;
+  --v-muted: #b7a797;
+  --v-border: #d6a66a25;
+}
+
+.mx-studio-page .mx-gesture-panel {
+  --g-orange: #d6a66a;
+  --g-orange-light: #302419;
+  --g-text: #f8f2e9;
+  --g-muted: #b7a797;
+  --g-border: #d6a66a25;
+  --gesture-accent: #d6a66a;
+}
+
+/* Voice transcript and input */
+
+.mx-studio-page .mxv-transcript-body,
+.mx-studio-page .mxv-input-wrapper {
+  background: #302419 !important;
+  border: 1px solid #d6a66a25 !important;
+  box-shadow: none !important;
+  color: #f8f2e9 !important;
+  border-radius: 10px;
+}
+
+.mx-studio-page .mxv-input-wrapper input {
+  background: transparent !important;
+  color: #f8f2e9 !important;
+  border: none !important;
+  min-width: 0;
+  box-shadow: none !important;
+}
+
+/* Manual command buttons */
+
+.mx-studio-page .mxv-quick-commands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mx-studio-page .mxv-quick-commands button,
+.mx-studio-page .mxv-small-icon,
+.mx-studio-page .mxv-input-wrapper button {
+  background: #d6a66a12 !important;
+  color: #d6a66a !important;
+  border: 1px solid #d6a66a25 !important;
+  border-radius: 8px;
+  box-shadow: none !important;
+}
+
+.mx-studio-page .mxv-quick-commands button:hover {
+  background: #d6a66a25 !important;
+  border-color: #d6a66a70 !important;
+}
+
+/* Compact metrics */
+
+.mx-studio-page .mxv-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mx-studio-page .mxv-metric {
+  padding: 12px !important;
+  min-height: 100px;
+  background: #d6a66a06 !important;
+  border: 1px solid #d6a66a20 !important;
+  border-radius: 12px;
+  box-shadow: none !important;
+}
+
+.mx-studio-page .mxv-metric strong {
+  color: #f8f2e9 !important;
+  font-size: 23px;
+}
+
+/* Progress tracks */
+
+.mx-studio-page .mxv-progress {
+  background: #493625 !important;
+  height: 4px;
+}
+
+.mx-studio-page .mxv-progress > span {
+  background: linear-gradient(
+    90deg,
+    #9e7547,
+    #d6a66a
+  ) !important;
+}
+
+/* Consistent text inputs */
+
+.mx-studio-page .mxw-module-panel input:not(
+  [type="range"], [type="color"],
+  [type="checkbox"], [type="radio"]
+),
+.mx-studio-page .mxw-module-panel select,
+.mx-studio-page .mxw-module-panel textarea {
+  background: #302419;
+  color: #f8f2e9;
+  border-color: #d6a66a25;
+}
+
+.mx-studio-page .mxw-module-panel input::placeholder,
+.mx-studio-page .mxw-module-panel textarea::placeholder {
+  color: #a99b8e;
+}
+
+/* Accessible focus */
+
+.mx-studio-page .mxw-module-panel button:focus-visible,
+.mx-studio-page .mxw-module-panel input:focus-visible,
+.mx-studio-page .mxw-module-panel select:focus-visible {
+  outline: 2px solid #d6a66a;
+  outline-offset: 3px;
+}
+/* MORPHIX — COMPACT MODULE HEADERS */
+
+.mx-studio-page .mxw-module-panel
+:is(section, div) > header {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 64px !important;
+  align-items: center !important;
+  justify-content: initial !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  gap: 12px !important;
+  padding: 12px 0 18px !important;
+  margin: 0 0 16px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #d6a66a20 !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+/* Heading: icon and title */
+
+.mx-studio-page .mxw-module-panel
+:is(section, div) > header > div:first-child {
+  position: static !important;
+  display: grid !important;
+  grid-template-columns: 38px minmax(0, 1fr) !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+/* Compact module icon */
+
+.mx-studio-page .mxw-module-panel
+header [class*="header-icon"] {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #d6a66a12 !important;
+  color: #d6a66a !important;
+  border: 1px solid #d6a66a25 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.mx-studio-page .mxw-module-panel
+header [class*="header-icon"] svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Remove decorative header effects */
+
+.mx-studio-page .mxw-module-panel
+header [class*="icon-orbit"],
+.mx-studio-page .mxw-module-panel
+header [class*="eyebrow"] {
+  display: none !important;
+}
+
+/* Heading text */
+
+.mx-studio-page .mxw-module-panel header h3 {
+  position: static !important;
+  display: block !important;
+  width: auto !important;
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+  color: #f8f2e9 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -.2px !important;
+  transform: none !important;
+}
+
+.mx-studio-page .mxw-module-panel header p {
+  position: static !important;
+  width: auto !important;
+  margin: 0 !important;
+  color: #b7a797 !important;
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+/* ON/OFF button — separate grid column */
+
+.mx-studio-page .mxw-module-panel
+header > button {
+  position: static !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  gap: 5px !important;
+  width: 64px !important;
+  min-width: 64px !important;
+  max-width: 64px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  background: #d6a66a0d !important;
+  color: #b7a797 !important;
+  border: 1px solid #d6a66a30 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+.mx-studio-page .mxw-module-panel
+header > button svg {
+  width: 13px !important;
+  height: 13px !important;
+  flex-shrink: 0 !important;
+}
+
+.mx-studio-page .mxw-module-panel
+header > button.active,
+.mx-studio-page .mxw-module-panel
+header > button[aria-pressed="true"] {
+  background: #d6a66a20 !important;
+  border-color: #d6a66a65 !important;
+  color: #f7d9a0 !important;
+}
+
+/* Prevent overflow */
+
+.mx-studio-page .mxw-module-panel header * {
+  box-sizing: border-box;
+}
+
+.mx-studio-page .mxw-module-panel
+header > div > div {
+  min-width: 0 !important;
+}

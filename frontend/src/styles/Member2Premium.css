@@ -16,7 +16,7 @@
   --m2-ivory: #f8f2e9;
   --m2-muted: #a99b8e;
 
-  --m2-border: rgba(214, 166, 106, .18);
+  --m2-border: rgba(214, 166, 106, 0.17);
   --m2-glow: rgba(214, 166, 106, .12);
 
   --m2-ease: cubic-bezier(.22, 1, .36, 1);
@@ -62,8 +62,8 @@
     ),
     linear-gradient(
       145deg,
-      #211811,
-      #110d0a 65%
+      rgba(214, 166, 106, 0.035),
+      rgba(214, 166, 106, 0.035) 65%
     ) !important;
 
   border: 1px solid var(--m2-border);
@@ -117,7 +117,7 @@
     linear-gradient(
       110deg,
       rgba(56, 35, 23, .8),
-      rgba(17, 13, 10, .92)
+      rgba(214, 166, 106, 0.035)
     ) !important;
 
   border-bottom: 1px solid var(--m2-border);
@@ -133,7 +133,7 @@
     linear-gradient(
       145deg,
       #493622,
-      #211811
+      rgba(214, 166, 106, 0.035)
     );
 
   border: 1px solid var(--m2-border);
@@ -268,7 +268,7 @@
 .mx-workspace .mx-cinematic-secondary {
   color: var(--m2-muted);
 
-  background: rgba(33, 24, 17, .75);
+  background: rgba(214, 166, 106, 0.035);
   border: 1px solid var(--m2-border);
   border-radius: 10px;
 }
@@ -289,7 +289,7 @@
     linear-gradient(
       145deg,
       rgba(56, 35, 23, .94),
-      rgba(17, 13, 10, .94)
+      rgba(214, 166, 106, 0.035)
     ) !important;
 
   border: 1px solid var(--m2-border);
@@ -360,8 +360,8 @@
     radial-gradient(
       ellipse at 50% 40%,
       #382317,
-      #211811 40%,
-      #110d0a 85%
+      rgba(214, 166, 106, 0.035) 40%,
+      rgba(214, 166, 106, 0.035) 85%
     ) !important;
 }
 
@@ -437,7 +437,7 @@
     radial-gradient(
       circle,
       #493622,
-      #211811
+      rgba(214, 166, 106, 0.035)
     );
 
   border: 1px solid var(--m2-border);
@@ -472,7 +472,7 @@
 .mx-workspace .mx-hud-label {
   color: var(--m2-muted);
 
-  background: rgba(17, 13, 10, .78);
+  background: rgba(214, 166, 106, 0.035);
   border: 1px solid var(--m2-border);
 
   backdrop-filter: blur(16px);
@@ -505,7 +505,7 @@
 ) {
   color: var(--m2-ivory);
 
-  background: #17110d;
+  background: rgba(214, 166, 106, 0.035);
   border: 1px solid var(--m2-border);
   border-radius: 9px;
 
@@ -529,7 +529,7 @@
 
 .mx-workspace select option {
   color: var(--m2-ivory);
-  background: #211811;
+  background: rgba(214, 166, 106, 0.035);
 }
 
 .mx-workspace input[type="range"] {
@@ -565,8 +565,8 @@
   background:
     linear-gradient(
       145deg,
-      #2b2017,
-      #110d0a
+      rgba(214, 166, 106, 0.035),
+      rgba(214, 166, 106, 0.035)
     ) !important;
 
   color: var(--m2-ivory);

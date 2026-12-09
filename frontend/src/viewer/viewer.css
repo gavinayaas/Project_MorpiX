@@ -4,11 +4,11 @@
 ========================================= */
 
 .mx2-viewer {
-  --mx-orange: #ff6508;
+  --mx-orange: #d6a66a;
   --mx-orange-dark: #e95500;
   --mx-orange-light: #fff0e4;
   --mx-background: #f8f9fc;
-  --mx-surface: #ffffff;
+  --mx-surface: #211811;
   --mx-border: #e8e9ed;
   --mx-text: #202632;
   --mx-muted: #858b98;
@@ -72,7 +72,7 @@
   color: var(--mx-orange);
   border-color: #ffc49e;
   background: #fff8f3;
-  box-shadow: 0 4px 12px rgba(255, 101, 8, 0.08);
+  box-shadow: 0 4px 12px rgba(214, 166, 106, 0.08);
 }
 
 .mx2-viewer button:active:not(:disabled) {
@@ -80,10 +80,10 @@
 }
 
 .mx2-viewer button[aria-pressed="true"] {
-  color: #ffffff;
-  background: linear-gradient(135deg, #ff8a35, #ff6508);
+  color: #211811;
+  background: linear-gradient(135deg, #ff8a35, #d6a66a);
   border-color: transparent;
-  box-shadow: 0 4px 12px rgba(255, 101, 8, 0.2);
+  box-shadow: 0 4px 12px rgba(214, 166, 106, 0.2);
 }
 
 .mx2-viewer button:disabled {
@@ -214,13 +214,13 @@
 
   background: radial-gradient(
     ellipse at 50% 40%,
-    #ffffff 0%,
-    #fff7ef 45%,
+    #211811 0%,
+    #211811 45%,
     #f6eee6 100%
   );
 
   box-shadow:
-    inset 0 0 40px rgba(255, 101, 8, 0.025),
+    inset 0 0 40px rgba(214, 166, 106, 0.025),
     0 6px 24px rgba(31, 41, 55, 0.04);
 }
 
@@ -303,7 +303,7 @@
   gap: 10px;
 
   padding: 10px 0;
-  color: #626977;
+  color: #b7a797;
   font-size: 12px;
   font-weight: 600;
 }
@@ -322,7 +322,7 @@
 
   border: none;
   border-radius: 20px;
-  background: #e9e9ee;
+  background: #493625;
   cursor: pointer;
 }
 
@@ -333,11 +333,11 @@
   width: 17px;
   height: 17px;
 
-  border: 3px solid #ffffff;
+  border: 3px solid #211811;
   border-radius: 50%;
   background: var(--mx-orange);
 
-  box-shadow: 0 2px 8px rgba(255, 101, 8, 0.35);
+  box-shadow: 0 2px 8px rgba(214, 166, 106, 0.35);
   transition: transform 0.2s ease;
 }
 
@@ -349,11 +349,11 @@
   width: 13px;
   height: 13px;
 
-  border: 3px solid #ffffff;
+  border: 3px solid #211811;
   border-radius: 50%;
   background: var(--mx-orange);
 
-  box-shadow: 0 2px 8px rgba(255, 101, 8, 0.35);
+  box-shadow: 0 2px 8px rgba(214, 166, 106, 0.35);
 }
 
 /* =========================================
@@ -365,7 +365,7 @@
   height: 40px;
 
   padding: 4px;
-  background: #ffffff;
+  background: #211811;
   border: 1px solid var(--mx-border);
   border-radius: 10px;
 
@@ -495,14 +495,14 @@
   width: 100%;
   height: 3px;
 
-  background: linear-gradient(90deg, #ff6508, #ffbd89);
+  background: linear-gradient(90deg, #d6a66a, #ffbd89);
 }
 
 .mx2-stats > div:hover {
   transform: translateY(-3px);
   border-color: #ffd0ae;
 
-  box-shadow: 0 8px 24px rgba(255, 101, 8, 0.08);
+  box-shadow: 0 8px 24px rgba(214, 166, 106, 0.08);
 }
 
 .mx2-stats small {
@@ -772,15 +772,15 @@
   isolation: isolate;
   padding: 28px;
   margin-top: 24px;
-  border: 1px solid rgba(255, 101, 8, 0.12);
+  border: 1px solid rgba(214, 166, 106, 0.12);
   border-radius: 28px;
   background:
     radial-gradient(
       ellipse at top right,
-      rgba(255, 101, 8, 0.08),
+      rgba(214, 166, 106, 0.08),
       transparent 45%
     ),
-    linear-gradient(145deg, #ffffff, #f7f8fa);
+    linear-gradient(145deg, #211811, #f7f8fa);
   box-shadow:
     0 20px 60px rgba(15, 23, 42, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -815,15 +815,15 @@
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: #ff6508;
-  box-shadow: 0 0 18px rgba(255, 101, 8, 0.65);
+  background: #d6a66a;
+  box-shadow: 0 0 18px rgba(214, 166, 106, 0.65);
 }
 
 .mx2-module-indicator::after {
   content: "";
   position: absolute;
   inset: -5px;
-  border: 1px solid #ff6508;
+  border: 1px solid #d6a66a;
   border-radius: 50%;
   animation: mxModulePulse 2.4s infinite;
 }
@@ -979,18 +979,18 @@
   gap: 9px;
 
   padding: 11px 18px;
-  border: 1px solid rgba(255, 101, 8, 0.35);
+  border: 1px solid rgba(214, 166, 106, 0.35);
   border-radius: 12px;
 
-  background: linear-gradient(135deg, #ff8b35, #ff6508, #ed4c00);
+  background: linear-gradient(135deg, #ff8b35, #d6a66a, #ed4c00);
 
-  color: #ffffff;
+  color: #211811;
   font-weight: 700;
   overflow: hidden;
   cursor: pointer;
 
   box-shadow:
-    0 6px 20px rgba(255, 101, 8, 0.25),
+    0 6px 20px rgba(214, 166, 106, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
 
   transition:
@@ -1022,7 +1022,7 @@
 .mx2-toolbar .mx2-save-version:hover:not(:disabled) {
   transform: translateY(-3px);
 
-  box-shadow: 0 12px 32px rgba(255, 101, 8, 0.35);
+  box-shadow: 0 12px 32px rgba(214, 166, 106, 0.35);
 }
 
 .mx2-save-version:active:not(:disabled) {
@@ -1039,7 +1039,7 @@
   height: 7px;
   border-radius: 50%;
 
-  background: #ffffff;
+  background: #211811;
 
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 
@@ -1141,13 +1141,13 @@
 
 .mx-studio-shell .mx2-toolbar button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 101, 8, 0.16);
+  box-shadow: 0 8px 24px rgba(214, 166, 106, 0.16);
 }
 
 .mx-studio-shell .mx2-toolbar button[aria-pressed="true"] {
-  color: #ff6508;
-  background: rgba(255, 101, 8, 0.12);
-  border-color: rgba(255, 101, 8, 0.3);
+  color: #d6a66a;
+  background: rgba(214, 166, 106, 0.12);
+  border-color: rgba(214, 166, 106, 0.3);
 }
 
 .mx-studio-shell .mx2-stats {
@@ -1182,10 +1182,10 @@
   transform: translateX(-50%);
   padding: 12px 20px;
   border-radius: 14px;
-  color: #ffffff;
+  color: #211811;
   background: rgba(15, 17, 23, 0.85);
   backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 101, 8, 0.3);
+  border: 1px solid rgba(214, 166, 106, 0.3);
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
 }
 
@@ -1263,13 +1263,13 @@
 }
 .mx-premium-viewer-panel button:hover:not(:disabled) {
   transform: translateY(-2px);
-  border-color: #ff6508;
-  background: #ff65081a;
+  border-color: #d6a66a;
+  background: #d6a66a1a;
 }
 .mx-premium-viewer-panel button[aria-pressed="true"] {
-  color: #ff873d;
-  border-color: #ff6508;
-  background: #ff650822;
+  color: #e8bd82;
+  border-color: #d6a66a;
+  background: #d6a66a22;
 }
 .mx-premium-viewer-panel button:disabled {
   opacity: 0.4;
@@ -1277,7 +1277,7 @@
 }
 .mx-premium-viewer-panel input[type="range"] {
   width: 100%;
-  accent-color: #ff6508;
+  accent-color: #d6a66a;
 }
 .mx-studio-notification {
   position: fixed;
@@ -1289,7 +1289,7 @@
   gap: 12px;
   max-width: calc(100vw - 48px);
   padding: 15px 18px;
-  border: 1px solid #ff650855;
+  border: 1px solid #d6a66a55;
   border-radius: 15px;
   background: #14161eee;
   color: white;

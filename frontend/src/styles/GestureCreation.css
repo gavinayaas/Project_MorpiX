@@ -3,13 +3,13 @@
   --gc-light: #ead7ad;
   --gc-text: #f3f0e9;
   --gc-muted: #a9a397;
-  --gc-border: rgba(213,189,139,.16);
+  --gc-border: rgba(214, 166, 106, 0.17);
 
   margin-top: 38px;
   padding: 28px;
   border: 1px solid var(--gc-border);
   border-radius: 22px;
-  background: linear-gradient(145deg,#211f1a,#151513);
+  background: rgba(214, 166, 106, 0.035);
   color: var(--gc-text);
   box-shadow: 0 20px 65px #00000025;
   animation: gcEnter .65s ease both;
@@ -106,7 +106,7 @@
   padding: 19px;
   border: 1px solid var(--gc-border);
   border-radius: 15px;
-  background: #171714;
+  background: rgba(214, 166, 106, 0.035);
 }
 
 .mxgc-label {
@@ -233,7 +233,7 @@
   min-height: 40px;
   border: 1px solid var(--gc-border);
   border-radius: 8px;
-  background: #22211c;
+  background: rgba(214, 166, 106, 0.035);
   color: var(--gc-light);
   padding: 10px;
   color-scheme: dark;
@@ -246,7 +246,7 @@
 .mxgc-main {
   min-width: 0;
   padding: 15px;
-  background: #171714;
+  background: rgba(214, 166, 106, 0.035);
   border: 1px solid var(--gc-border);
   border-radius: 15px;
 }
@@ -289,7 +289,7 @@
   border: 1px solid var(--gc-border);
   border-radius: 8px;
   color: var(--gc-light);
-  background: #24221d;
+  background: rgba(214, 166, 106, 0.035);
 }
 
 .mxgc-actions button:hover:not(:disabled) {
@@ -305,7 +305,7 @@
   overflow: hidden;
   border: 1px solid var(--gc-border);
   border-radius: 12px;
-  background-color: #11110f;
+  background-color: rgba(214, 166, 106, 0.035);
   background-image:
     linear-gradient(#d5bd8b07 1px,transparent 1px),
     linear-gradient(90deg,#d5bd8b07 1px,transparent 1px);
