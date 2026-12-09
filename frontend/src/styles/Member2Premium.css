@@ -1,0 +1,730 @@
+
+/* ==========================================
+   MORPHIX — PREMIUM CINEMATIC DESIGN SYSTEM
+   Member 2 Workspace
+========================================== */
+
+.mx-studio-page,
+.gold-gesture-academy,
+.gold-voice-academy,
+.mx-workspace {
+  --m2-bg: #110d0a;
+  --m2-panel: #211811;
+  --m2-depth: #382317;
+  --m2-gold: #d6a66a;
+  --m2-champagne: #f7d9a0;
+  --m2-ivory: #f8f2e9;
+  --m2-muted: #a99b8e;
+
+  --m2-border: rgba(214, 166, 106, .18);
+  --m2-glow: rgba(214, 166, 106, .12);
+
+  --m2-ease: cubic-bezier(.22, 1, .36, 1);
+
+  --mx-orange: var(--m2-gold);
+  --mx-orange-dark: #b58b58;
+  --mx-orange-light: #38291b;
+
+  --mx-bg: var(--m2-bg);
+  --mx-background: var(--m2-bg);
+  --mx-surface: var(--m2-panel);
+  --mx-surface-secondary: #2b2017;
+  --mx-border: var(--m2-border);
+  --mx-text: var(--m2-ivory);
+  --mx-muted: var(--m2-muted);
+  --mx-text-secondary: var(--m2-muted);
+  --mx-accent: var(--m2-gold);
+  --mx-accent-soft: var(--m2-glow);
+
+  --g-orange: var(--m2-gold);
+  --g-orange-light: #38291b;
+  --g-text: var(--m2-ivory);
+  --g-muted: var(--m2-muted);
+  --g-border: var(--m2-border);
+  --gesture-accent: var(--m2-gold);
+
+  color: var(--m2-ivory);
+}
+
+/* ==========================================
+   WORKSPACE ENTRANCE
+========================================== */
+
+.mx-workspace {
+  position: relative;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 0%,
+      rgba(214, 166, 106, .09),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #211811,
+      #110d0a 65%
+    ) !important;
+
+  border: 1px solid var(--m2-border);
+  border-radius: 20px;
+
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, .28),
+    inset 0 1px 0 rgba(247, 217, 160, .05);
+
+  animation:
+    m2-workspace-enter .85s var(--m2-ease) both;
+}
+
+@keyframes m2-workspace-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   TYPOGRAPHY
+========================================== */
+
+.mx-workspace :is(h1, h2, h3, h4),
+.gold-gesture-academy :is(h1, h2, h3),
+.gold-voice-academy :is(h1, h2, h3) {
+  color: var(--m2-ivory);
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.mx-workspace :is(p, small),
+.gold-gesture-academy p,
+.gold-voice-academy p {
+  color: var(--m2-muted);
+  line-height: 1.65;
+}
+
+/* ==========================================
+   PREMIUM HEADER
+========================================== */
+
+.mx-workspace .mx-studio-header {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(56, 35, 23, .8),
+      rgba(17, 13, 10, .92)
+    ) !important;
+
+  border-bottom: 1px solid var(--m2-border);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.mx-workspace .mx-brand-icon {
+  color: var(--m2-champagne);
+
+  background:
+    linear-gradient(
+      145deg,
+      #493622,
+      #211811
+    );
+
+  border: 1px solid var(--m2-border);
+  border-radius: 12px;
+
+  box-shadow:
+    0 5px 25px var(--m2-glow);
+
+  transition:
+    transform .5s var(--m2-ease),
+    box-shadow .5s var(--m2-ease);
+}
+
+.mx-workspace .mx-brand-icon:hover {
+  transform: rotate(-7deg) scale(1.07);
+
+  box-shadow:
+    0 8px 30px rgba(214, 166, 106, .2);
+}
+
+/* ==========================================
+   BUTTON INTERACTIONS
+========================================== */
+
+.mx-workspace button,
+.gold-gesture-academy button,
+.gold-voice-academy button {
+  transition:
+    background .35s var(--m2-ease),
+    color .25s ease,
+    border-color .3s ease,
+    box-shadow .4s var(--m2-ease),
+    transform .35s var(--m2-ease);
+}
+
+.mx-workspace button:not(:disabled):hover,
+.gold-gesture-academy button:not(:disabled):hover,
+.gold-voice-academy button:not(:disabled):hover {
+  transform: translateY(-2px);
+  border-color: rgba(214, 166, 106, .48);
+
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, .18);
+}
+
+.mx-workspace button:not(:disabled):active {
+  transform: translateY(0) scale(.96);
+}
+
+.mx-workspace button:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================
+   PRIMARY GOLD BUTTON
+========================================== */
+
+.mx-workspace .mx-premium-button,
+.mx-workspace .mx-cinematic-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  color: #110d0a !important;
+
+  background:
+    linear-gradient(
+      115deg,
+      #b58b58,
+      #f7d9a0,
+      #d6a66a
+    ) !important;
+
+  background-size: 200% 100% !important;
+
+  border: 1px solid rgba(247, 217, 160, .4);
+  border-radius: 10px;
+
+  font-weight: 650;
+
+  box-shadow:
+    0 5px 20px rgba(214, 166, 106, .14);
+
+  transition:
+    background-position .7s var(--m2-ease),
+    transform .35s var(--m2-ease),
+    box-shadow .4s ease;
+}
+
+.mx-workspace .mx-premium-button::after,
+.mx-workspace .mx-cinematic-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, .25) 50%,
+      transparent 80%
+    );
+
+  transform: translateX(-130%);
+
+  transition:
+    transform .8s var(--m2-ease);
+}
+
+.mx-workspace .mx-premium-button:hover::after,
+.mx-workspace .mx-cinematic-primary:hover::after {
+  transform: translateX(130%);
+}
+
+.mx-workspace .mx-premium-button:hover,
+.mx-workspace .mx-cinematic-primary:hover {
+  background-position: 100% 0 !important;
+
+  box-shadow:
+    0 8px 35px rgba(214, 166, 106, .23);
+}
+
+/* ==========================================
+   SECONDARY CONTROLS
+========================================== */
+
+.mx-workspace .mx-outline-button,
+.mx-workspace .mxw-icon-button,
+.mx-workspace .mx-cinematic-secondary {
+  color: var(--m2-muted);
+
+  background: rgba(33, 24, 17, .75);
+  border: 1px solid var(--m2-border);
+  border-radius: 10px;
+}
+
+.mx-workspace .mx-outline-button:hover,
+.mx-workspace .mxw-icon-button:hover,
+.mx-workspace .mx-cinematic-secondary:hover {
+  color: var(--m2-champagne);
+  background: #38291b;
+}
+
+/* ==========================================
+   FLOATING VIEWPORT TOOLBAR
+========================================== */
+
+.mx-workspace .mx-floating-toolbar {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(56, 35, 23, .94),
+      rgba(17, 13, 10, .94)
+    ) !important;
+
+  border: 1px solid var(--m2-border);
+  border-radius: 16px;
+
+  backdrop-filter: blur(25px);
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, .35);
+
+  animation:
+    m2-toolbar-enter .7s var(--m2-ease) both;
+}
+
+@keyframes m2-toolbar-enter {
+  from {
+    opacity: 0;
+    margin-bottom: -12px;
+  }
+
+  to {
+    opacity: 1;
+    margin-bottom: 0;
+  }
+}
+
+.mx-workspace .mx-floating-tool {
+  position: relative;
+  color: var(--m2-muted);
+  border-radius: 9px;
+}
+
+.mx-workspace .mx-floating-tool:hover {
+  color: var(--m2-champagne);
+  background: var(--m2-glow);
+}
+
+.mx-workspace .mx-floating-tool.active,
+.mx-workspace .mx-floating-tool[aria-pressed="true"] {
+  color: var(--m2-champagne) !important;
+
+  background:
+    linear-gradient(
+      145deg,
+      #493622,
+      #30241a
+    ) !important;
+
+  box-shadow:
+    inset 0 0 0 1px var(--m2-border),
+    0 0 18px var(--m2-glow);
+}
+
+.mx-workspace .mx-toolbar-divider {
+  background: var(--m2-border);
+}
+
+/* ==========================================
+   EMPTY VIEWPORT
+========================================== */
+
+.mx-workspace .mxw-empty-viewport {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      #382317,
+      #211811 40%,
+      #110d0a 85%
+    ) !important;
+}
+
+.mx-workspace .mxw-empty-viewport::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      rgba(214, 166, 106, .045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(214, 166, 106, .045) 1px,
+      transparent 1px
+    );
+
+  background-size: 42px 42px;
+
+  mask-image:
+    radial-gradient(ellipse, black, transparent 80%);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.mx-workspace .mxw-empty-viewport::after {
+  content: "";
+  position: absolute;
+
+  width: 65%;
+  aspect-ratio: 1;
+  left: 17.5%;
+  top: 5%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(214, 166, 106, .10),
+      transparent 65%
+    );
+
+  pointer-events: none;
+  z-index: -1;
+
+  animation:
+    m2-ambient-light 9s ease-in-out infinite;
+}
+
+@keyframes m2-ambient-light {
+  0%, 100% {
+    opacity: .5;
+    transform: scale(.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.mx-workspace .mxw-empty-content {
+  animation:
+    m2-workspace-enter .9s var(--m2-ease) both;
+}
+
+.mx-workspace .mxw-empty-icon {
+  color: var(--m2-champagne);
+
+  background:
+    radial-gradient(
+      circle,
+      #493622,
+      #211811
+    );
+
+  border: 1px solid var(--m2-border);
+
+  animation:
+    m2-icon-float 5s ease-in-out infinite;
+}
+
+@keyframes m2-icon-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.mx-workspace .mxw-empty-eyebrow {
+  color: var(--m2-gold);
+  letter-spacing: .18em;
+}
+
+/* ==========================================
+   VIEWPORT INFORMATION
+========================================== */
+
+.mx-workspace .mx-viewport-hud {
+  color: var(--m2-ivory);
+}
+
+.mx-workspace .mx-hud-label {
+  color: var(--m2-muted);
+
+  background: rgba(17, 13, 10, .78);
+  border: 1px solid var(--m2-border);
+
+  backdrop-filter: blur(16px);
+}
+
+/* Keep real success indicators green. */
+
+.mx-workspace .mx-live-dot {
+  animation: m2-live-pulse 2s ease infinite;
+}
+
+@keyframes m2-live-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .5;
+  }
+}
+
+/* ==========================================
+   INPUTS AND SELECTS
+========================================== */
+
+.mx-workspace :is(
+  input:not([type="range"]):not([type="checkbox"]),
+  select,
+  textarea
+) {
+  color: var(--m2-ivory);
+
+  background: #17110d;
+  border: 1px solid var(--m2-border);
+  border-radius: 9px;
+
+  transition:
+    border-color .25s ease,
+    background .25s ease,
+    box-shadow .35s var(--m2-ease);
+}
+
+.mx-workspace :is(input, select, textarea):focus {
+  border-color: var(--m2-gold);
+
+  box-shadow:
+    0 0 0 3px var(--m2-glow);
+}
+
+.mx-workspace input::placeholder,
+.mx-workspace textarea::placeholder {
+  color: #897b6d;
+}
+
+.mx-workspace select option {
+  color: var(--m2-ivory);
+  background: #211811;
+}
+
+.mx-workspace input[type="range"] {
+  accent-color: var(--m2-gold);
+  cursor: pointer;
+}
+
+/* ==========================================
+   SETTINGS SWITCHES
+========================================== */
+
+.mx-workspace .mxw-switch {
+  background: #38291b;
+  border: 1px solid var(--m2-border);
+
+  transition:
+    background .4s var(--m2-ease),
+    box-shadow .4s ease;
+}
+
+.mx-workspace .mxw-switch.active {
+  background: #b58b58;
+
+  box-shadow:
+    0 0 15px var(--m2-glow);
+}
+
+/* ==========================================
+   SETTINGS AND MODALS
+========================================== */
+
+.mx-workspace .mx-premium-modal {
+  background:
+    linear-gradient(
+      145deg,
+      #2b2017,
+      #110d0a
+    ) !important;
+
+  color: var(--m2-ivory);
+
+  border: 1px solid var(--m2-border);
+  border-radius: 20px;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, .55);
+
+  animation:
+    m2-modal-enter .4s var(--m2-ease) both;
+}
+
+@keyframes m2-modal-enter {
+  from {
+    opacity: 0;
+    scale: .96;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.mx-workspace .mxw-modal-header,
+.mx-workspace .mxw-modal-footer {
+  border-color: var(--m2-border);
+}
+
+.mx-workspace .mxw-modal-icon,
+.mx-workspace .mxw-setting-icon {
+  color: var(--m2-gold);
+  background: var(--m2-glow);
+  border-radius: 10px;
+}
+
+.mx-workspace .mxw-setting-row {
+  border-color: var(--m2-border);
+  border-radius: 10px;
+
+  transition:
+    background .3s ease,
+    border-color .3s ease;
+}
+
+.mx-workspace .mxw-setting-row:hover {
+  background: rgba(214, 166, 106, .045);
+}
+
+.mx-workspace .mxw-setting-description {
+  color: var(--m2-muted);
+}
+
+.mx-workspace .mxw-shortcut-row {
+  border-color: var(--m2-border);
+}
+
+/* ==========================================
+   ACADEMY PAGE ENTRANCE
+========================================== */
+
+.gold-gesture-academy,
+.gold-voice-academy {
+  min-width: 0;
+
+  animation:
+    m2-workspace-enter .65s var(--m2-ease) both;
+}
+
+.gold-gesture-academy video,
+.gold-voice-academy video {
+  border-radius: 14px;
+  border: 1px solid var(--m2-border);
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, .25);
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.mx-workspace,
+.mx-workspace *,
+.gold-gesture-academy *,
+.gold-voice-academy * {
+  scrollbar-width: thin;
+  scrollbar-color: #59432e transparent;
+}
+
+.mx-workspace ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.mx-workspace ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mx-workspace ::-webkit-scrollbar-thumb {
+  background: #59432e;
+  border-radius: 20px;
+}
+
+.mx-workspace ::-webkit-scrollbar-thumb:hover {
+  background: #b58b58;
+}
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+.mx-workspace :focus-visible,
+.gold-gesture-academy :focus-visible,
+.gold-voice-academy :focus-visible {
+  outline: 2px solid var(--m2-gold);
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   RESPONSIVE WORKSPACE
+========================================== */
+
+@media (max-width: 768px) {
+  .mx-workspace {
+    border-radius: 12px;
+  }
+
+  .mx-workspace .mx-floating-toolbar {
+    max-width: calc(100% - 24px);
+    overflow-x: auto;
+    border-radius: 12px;
+  }
+
+  .mx-workspace .mx-floating-tool {
+    flex-shrink: 0;
+  }
+
+  .mx-workspace .mx-premium-modal {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-workspace,
+  .mx-workspace *,
+  .gold-gesture-academy,
+  .gold-gesture-academy *,
+  .gold-voice-academy,
+  .gold-voice-academy * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
