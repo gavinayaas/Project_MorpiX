@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   User,
   Mail,
@@ -14,8 +14,10 @@ import {
 } from "lucide-react";
 
 import AuthLayout from "../components/AuthLayout";
+import { registerUser, saveSession } from "../services/auth";
 
 export default function Register() {
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -58,7 +60,7 @@ export default function Register() {
     "Excellent",
   ][strength];
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
     setError("");
     setMessage("");
@@ -83,9 +85,13 @@ export default function Register() {
       return;
     }
 
-    setMessage(
-      "Validation successful. Account creation will be connected to the backend next.",
-    );
+    try {
+      const data = await registerUser(name.trim(), email, password);
+      saveSession(data);
+      navigate("/app/dashboard");
+    } catch (err) {
+      setError(err.message || "Registration failed. Please try again.");
+    }
   };
 
   return (

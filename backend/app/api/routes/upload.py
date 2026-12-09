@@ -1,9 +1,12 @@
+
 import uuid
 from pathlib import Path
 
-from fastapi import APIRouter, File, UploadFile
+from fastapi import APIRouter, Depends, File, UploadFile
 
 from app.core.config import settings
+from app.api.routes.auth import get_current_user
+from app.db.models import User
 from app.services.image_validator import validate_image
 
 router = APIRouter()
@@ -11,9 +14,15 @@ router = APIRouter()
 UPLOAD_DIR = Path(settings.storage_dir) / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
+# Temporary ownership tracking for uploaded images.
+uploads = {}
+
 
 @router.post("/upload")
-async def upload_image(file: UploadFile = File(...)):
+async def upload_image(
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
+):
     image_data = await validate_image(file)
 
     upload_id = str(uuid.uuid4())
@@ -27,6 +36,8 @@ async def upload_image(file: UploadFile = File(...)):
     saved_path = UPLOAD_DIR / saved_filename
 
     saved_path.write_bytes(image_data["content"])
+
+    uploads[upload_id] = current_user.id
 
     return {
         "message": "Image uploaded and validated successfully",
