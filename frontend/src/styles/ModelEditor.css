@@ -1,0 +1,406 @@
+/* =========================================
+   MORPHIX — PREMIUM MODEL EDITOR
+========================================= */
+
+.mxd-main:has(> .mx-editor-page) {
+  padding: 0;
+}
+
+.mx-editor-page {
+  min-width: 0;
+  width: 100%;
+  animation: editorEntrance 0.5s ease both;
+}
+
+@keyframes editorEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   WORKSPACE LAYOUT
+========================================= */
+
+.mx-editor-page .morphix-studio-root {
+  min-height: 0;
+}
+
+.mx-editor-page .mx-workspace {
+  --mx-rail-width: 68px;
+  --mx-inspector-width: 292px;
+  --mx-header-height: 58px;
+
+  min-height: 0;
+}
+
+.mx-editor-page .mx-studio-layout {
+  align-items: stretch;
+}
+
+.mx-editor-page .mx-studio-main {
+  padding: 14px;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* =========================================
+   COMPACT HEADER
+========================================= */
+
+.mx-editor-page .mx-studio-header {
+  position: relative;
+  top: auto;
+  min-height: 58px;
+  padding: 8px 16px;
+  box-shadow: none;
+}
+
+.mx-editor-page .mx-studio-brand,
+.mx-editor-page .mxw-header-divider {
+  display: none;
+}
+
+.mx-editor-page .mxw-project-name {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   LEFT TOOLBAR
+========================================= */
+
+.mx-editor-page .mx-studio-rail {
+  position: relative;
+  top: auto;
+  height: auto;
+  max-height: none;
+  padding: 8px 5px;
+  gap: 4px;
+  overflow: visible;
+}
+
+.mx-editor-page .mx-rail-button {
+  width: 54px;
+  min-height: 49px;
+  padding: 5px;
+  border-radius: 10px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mx-editor-page .mx-rail-button:hover {
+  background: var(--mx-accent-soft);
+  color: var(--mx-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #ff650815;
+}
+
+.mx-editor-page .mx-rail-button:active {
+  transform: scale(0.95);
+}
+
+/* =========================================
+   RIGHT INSPECTOR
+========================================= */
+
+.mx-editor-page .mx-studio-inspector {
+  position: relative;
+  top: auto;
+
+  max-height: max(
+    580px,
+    calc(100dvh - 160px)
+  );
+
+  padding: 12px;
+  gap: 10px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #e2e2e2 transparent;
+}
+
+.mx-editor-page
+.mx-studio-inspector::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mx-editor-page
+.mx-studio-inspector::-webkit-scrollbar-thumb {
+  background: #dedede;
+  border-radius: 20px;
+}
+
+/* =========================================
+   LARGE 3D VIEWPORT
+========================================= */
+
+.mx-editor-page .mxw-model-viewport {
+  height: max(
+    440px,
+    calc(100dvh - 260px)
+  );
+
+  border-radius: 14px;
+  box-shadow: 0 8px 28px #1721270b;
+
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.mx-editor-page .mxw-model-viewport:hover {
+  box-shadow:
+    0 12px 32px rgba(255, 101, 8, 0.08);
+}
+
+.mx-editor-page .mx-studio-shell .mx2-canvas {
+  min-height: 0;
+}
+
+.mx-editor-page .mxw-workspace-heading h1,
+.mx-editor-page .mxw-workspace-heading h2 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+
+.mx-editor-page .mx-premium-viewer-panel {
+  padding: 0;
+  gap: 12px;
+}
+
+/* =========================================
+   ORGANIZED CONTROL GRID
+========================================= */
+
+.mx-editor-page .mx-studio-shell .mx2-toolbar,
+.mx-editor-page .mx-studio-shell .mx2-properties {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px;
+
+  background: var(--mx-surface-secondary);
+  border: 1px solid var(--mx-border);
+  border-radius: 12px;
+}
+
+.mx-editor-page .mx2-toolbar::before {
+  content: "VIEW & TRANSFORM";
+
+  grid-column: 1 / -1;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+
+  color: var(--mx-text-secondary);
+
+  padding: 4px 0 8px;
+}
+
+/* =========================================
+   BUTTONS AND SELECT INPUTS
+========================================= */
+
+.mx-editor-page .mx2-toolbar > button,
+.mx-editor-page .mx2-toolbar > select,
+.mx-editor-page .mx2-properties > button {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+
+  margin: 0;
+  padding: 7px 5px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  border-radius: 8px;
+  background: var(--mx-surface);
+  border: 1px solid var(--mx-border);
+  color: var(--mx-text);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mx-editor-page .mx2-toolbar > select,
+.mx-editor-page .mx2-toolbar > .mx2-save-version,
+.mx-editor-page .mx2-properties > h3,
+.mx-editor-page .mx2-properties > label {
+  grid-column: 1 / -1;
+}
+
+/* =========================================
+   PRIMARY ACTION
+========================================= */
+
+.mx-editor-page .mx2-toolbar > .mx2-save-version {
+  background: linear-gradient(
+    135deg,
+    #ff8c38,
+    #ff6508
+  );
+
+  color: white;
+  border-color: #ff6508;
+  font-weight: 600;
+
+  min-height: 42px;
+
+  box-shadow:
+    0 5px 15px rgba(255, 101, 8, 0.18);
+}
+
+.mx-editor-page
+.mx2-toolbar > .mx2-save-version:hover {
+  box-shadow:
+    0 8px 22px rgba(255, 101, 8, 0.28);
+
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   PROPERTY HEADINGS
+========================================= */
+
+.mx-editor-page .mx2-properties > h3 {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================
+   HOVER AND ACTIVE EFFECTS
+========================================= */
+
+.mx-editor-page
+.mx2-toolbar > button:hover:not(:disabled),
+
+.mx-editor-page
+.mx2-properties > button:hover:not(:disabled) {
+  border-color: var(--mx-accent);
+  box-shadow: 0 3px 12px #ff650819;
+  transform: translateY(-1px);
+}
+
+.mx-editor-page
+.mx2-toolbar > button:active,
+
+.mx-editor-page
+.mx2-properties > button:active {
+  transform: scale(0.97);
+}
+
+.mx-editor-page
+.mx2-toolbar > button[aria-pressed="true"],
+
+.mx-editor-page
+.mx2-properties > button[aria-pressed="true"] {
+  background: var(--mx-accent-soft);
+  color: var(--mx-accent);
+  border-color: var(--mx-accent);
+}
+
+.mx-editor-page .mx2-toolbar > select:focus {
+  outline: none;
+  border-color: #ff6508;
+  box-shadow: 0 0 0 3px #ff650815;
+}
+
+/* =========================================
+   FLOATING VIEWPORT TOOLBAR
+========================================= */
+
+.mx-editor-page .mx-floating-toolbar {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  transition:
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.mx-editor-page .mx-floating-toolbar:hover {
+  box-shadow: 0 8px 30px #00000020;
+}
+
+.mx-editor-page .mxw-information-strip {
+  gap: 8px;
+}
+
+/* =========================================
+   RESPONSIVE WORKSPACE
+========================================= */
+
+@media (min-width: 1101px) {
+  .mxd-shell:has(.mx-editor-page):not(.mxd-collapsed) {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .mx-editor-page .mx-workspace {
+    --mx-inspector-width: 245px;
+    --mx-rail-width: 60px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mx-editor-page .mx-studio-inspector {
+    max-height: none;
+  }
+
+  .mx-editor-page .mx-studio-rail {
+    overflow: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .mx-editor-page .mx-studio-rail {
+    position: fixed;
+    top: 65px;
+    height: calc(100dvh - 65px);
+  }
+
+  .mx-editor-page .mxw-model-viewport {
+    height: 420px;
+  }
+
+  .mx-editor-page .mx-studio-main {
+    padding: 8px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-editor-page *,
+  .mx-editor-page *::before,
+  .mx-editor-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

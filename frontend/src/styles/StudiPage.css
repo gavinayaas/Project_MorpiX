@@ -1,0 +1,276 @@
+/* MORPHIX — STUDIO LAYOUT */
+
+.mxd-shell:has(.morphix-studio-page) {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.mxd-shell:has(.morphix-studio-page)
+.mxd-workspace {
+  min-width: 0;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible;
+}
+
+.mxd-shell:has(.morphix-studio-page)
+.mxd-main {
+  padding: 12px;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+}
+
+body:has(.morphix-studio-page) {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#root:has(.morphix-studio-page) {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.morphix-studio-page {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+}
+
+/* STUDIO CONTAINER */
+
+.morphix-studio-page .mx-workspace {
+  --mx-rail-width: 64px;
+  --mx-inspector-width: 280px;
+  --mx-header-height: 60px;
+
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+
+  border: 1px solid #e7e9ed;
+  border-radius: 16px;
+  background: #f7f8fa;
+
+  animation: studioReveal 0.35s ease both;
+}
+
+/* HEADER */
+
+.morphix-studio-page .mx-studio-header {
+  position: relative;
+  top: auto;
+  padding: 10px 16px;
+  min-height: 60px;
+  box-shadow: none;
+  border-radius: 16px 16px 0 0;
+}
+
+.morphix-studio-page .mx-studio-brand {
+  display: none;
+}
+
+/* MAIN WORKSPACE */
+
+.morphix-studio-page .mx-studio-layout {
+  display: grid;
+  grid-template-columns:
+    64px minmax(0, 1fr) 280px;
+
+  align-items: start;
+  min-height: 0;
+  overflow: visible;
+}
+
+.morphix-studio-page
+.mx-studio-layout.mxw-inspector-collapsed {
+  grid-template-columns:
+    64px minmax(0, 1fr) 0;
+}
+
+.morphix-studio-page .mx-studio-main {
+  min-width: 0;
+  padding: 16px;
+  gap: 14px;
+  overflow: visible;
+}
+
+/* LEFT TOOL RAIL */
+
+.morphix-studio-page .mx-studio-rail {
+  position: relative;
+  top: auto;
+  height: auto;
+  max-height: none;
+  padding: 8px 4px;
+  gap: 5px;
+  overflow: visible;
+}
+
+.morphix-studio-page .mx-rail-button {
+  width: 52px;
+  min-height: 48px;
+  border-radius: 10px;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.morphix-studio-page .mx-rail-button:hover {
+  background: #fff0e5;
+  color: #ff6508;
+  transform: translateY(-2px);
+}
+
+/* VIEWPORT */
+
+.morphix-studio-page .mxw-model-viewport {
+  width: 100%;
+  height: clamp(440px, 65dvh, 850px);
+  min-height: 440px;
+
+  border-radius: 14px;
+  border: 1px solid #e1e5ea;
+
+  box-shadow: 0 8px 30px #18202b0a;
+}
+
+/* RIGHT CONTROL PANEL */
+
+.morphix-studio-page .mx-studio-inspector {
+  position: relative;
+  top: auto;
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  padding: 12px;
+  overflow: visible;
+}
+
+.morphix-studio-page .mx2-toolbar,
+.morphix-studio-page .mx2-properties {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.morphix-studio-page .mx2-toolbar > button,
+.morphix-studio-page .mx2-toolbar > select,
+.morphix-studio-page .mx2-properties > button {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 8px;
+
+  border-radius: 8px;
+  font-size: 12px;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.morphix-studio-page .mx2-toolbar > select,
+.morphix-studio-page .mx2-save-version,
+.morphix-studio-page .mx2-properties > h3,
+.morphix-studio-page .mx2-properties > label {
+  grid-column: 1 / -1;
+}
+
+.morphix-studio-page
+.mx2-toolbar > button:hover:not(:disabled) {
+  border-color: #ff6508;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px #ff650819;
+}
+
+/* PAGE TRANSITION */
+
+@keyframes studioReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .morphix-studio-page .mx-studio-layout,
+  .morphix-studio-page
+  .mx-studio-layout.mxw-inspector-collapsed {
+    grid-template-columns:
+      64px minmax(0, 1fr);
+  }
+
+  .morphix-studio-page .mx-studio-rail {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .morphix-studio-page .mx-studio-main,
+  .morphix-studio-page .mx-studio-inspector {
+    grid-column: 2;
+  }
+
+  .morphix-studio-page .mx-studio-inspector {
+    width: auto;
+    margin: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .morphix-studio-page .mx-studio-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .morphix-studio-page .mx-studio-rail {
+    position: relative;
+    visibility: visible;
+    transform: none;
+    flex-direction: row;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .morphix-studio-page .mx-rail-button {
+    flex-shrink: 0;
+  }
+
+  .morphix-studio-page .mx-studio-main {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .morphix-studio-page .mx-studio-inspector {
+    width: calc(100% - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morphix-studio-page *,
+  .morphix-studio-page {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,8 +1,6 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import CinematicBackground from "../components/CinematicBackground";
-import { Play, Pause } from "lucide-react";
 import { motion } from "framer-motion";
+
 import {
   Box,
   Sparkles,
@@ -11,485 +9,551 @@ import {
   Upload,
   Users,
   Layers,
-  Clock3,
-  Activity,
   Atom,
-  Scan,
   Hand,
   Mic,
-  ChevronRight,
+  Bot,
   CalendarDays,
   Plus,
-  Globe2,
+  FolderOpen,
+  Clock3,
+  Command,
+  Orbit,
+  Grid3X3,
+  Cpu,
 } from "lucide-react";
 
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
-
+import DashboardScene from "../components/DashboardScene";
 import "../styles/Dashboard.css";
 
-const quickActions = [
+// ============================================
+// CREATION TOOLS
+// ============================================
+
+const creationTools = [
   {
     title: "Generate 3D",
-    description: "Transform images into models",
+    description:
+      "Transform your ideas into detailed 3D models.",
     icon: Sparkles,
     path: "/app/creation",
-    color: "orange",
+    number: "01",
   },
   {
     title: "Import Model",
-    description: "Explore your existing assets",
+    description:
+      "Bring existing 3D assets into your workspace.",
     icon: Upload,
     path: "/app/creation?tab=import",
-    color: "purple",
+    number: "02",
   },
   {
-    title: "Open 3D Studio",
-    description: "Interact with your creations",
+    title: "3D Studio",
+    description:
+      "Refine, customize and interact with your models.",
     icon: Box,
     path: "/app/studio",
-    color: "blue",
+    number: "03",
   },
   {
-    title: "Create Crew Room",
-    description: "Design together in real time",
-    icon: Users,
-    path: "/app/rooms",
-    color: "green",
+    title: "My Models",
+    description:
+      "Access and manage your personal 3D collection.",
+    icon: Layers,
+    path: "/app/models",
+    number: "04",
   },
 ];
 
-const explore = [
+// ============================================
+// ADVANCED MODULES
+// ============================================
+
+const advancedTools = [
   {
-    title: "Nano Technology",
-    category: "SCIENTIFIC EXPLORATION",
-    image: "/images/nano.webp",
+    title: "Nano Laboratory",
+    description: "Scientific visualization",
     icon: Atom,
     path: "/app/nano",
   },
   {
-    title: "Professional 3D Studio",
-    category: "CREATIVE WORKSPACE",
-    image: "/images/studio.png",
-    icon: Box,
-    path: "/app/studio",
-  },
-  {
     title: "Gesture Intelligence",
-    category: "NATURAL INTERACTION",
-    image: "/images/gesture.webp",
+    description: "Natural model interaction",
     icon: Hand,
     path: "/app/gesture",
   },
-];
-
-const statistics = [
-  { label: "Total Models", value: "0", icon: Box },
-  { label: "Generated Models", value: "0", icon: Sparkles },
-  { label: "Saved Scenes", value: "0", icon: Layers },
-  { label: "Crew Rooms", value: "0", icon: Users },
-];
-
-const chartData = [
-  { day: "Mon", models: 0 },
-  { day: "Tue", models: 0 },
-  { day: "Wed", models: 0 },
-  { day: "Thu", models: 0 },
-  { day: "Fri", models: 0 },
-  { day: "Sat", models: 0 },
-  { day: "Sun", models: 0 },
-];
-
-const animation = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45 },
+  {
+    title: "Voice Academy",
+    description: "Voice-powered creativity",
+    icon: Mic,
+    path: "/app/voice",
   },
-};
+  {
+    title: "AI Assistant",
+    description: "Intelligent creative assistance",
+    icon: Bot,
+    path: "/app/assistant",
+  },
+  {
+    title: "Professional Studio",
+    description: "Advanced 3D environment",
+    icon: Orbit,
+    path: "/app/studio",
+  },
+  {
+    title: "Model Library",
+    description: "Explore the 3D collection",
+    icon: Box,
+    path: "/app/library",
+  },
+];
 
-function Reveal({ children, className = "", delay = 0 }) {
+// ============================================
+// REVEAL ANIMATION
+// ============================================
+
+function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}) {
   return (
     <motion.div
       className={className}
-      variants={animation}
-      initial="hidden"
-      animate="visible"
-      transition={{ delay }}
+      initial={{
+        opacity: 0,
+        y: 16,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
+      transition={{
+        duration: 0.5,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
       {children}
     </motion.div>
   );
 }
 
+// ============================================
+// MAIN DASHBOARD
+// ============================================
+
 export default function Dashboard() {
-  const [period, setPeriod] = useState("7");
-  const [backgroundAnimated, setBackgroundAnimated] = useState(true);
-
-  const [backgroundQuality, setBackgroundQuality] = useState("balanced");
-  const displayedChart =
-    period === "7"
-      ? chartData
-      : Array.from({ length: 30 }, (_, i) => ({
-          day: `${i + 1}`,
-          models: 0,
-        }));
-
-  const today = new Date().toLocaleDateString("en-IN", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  });
+  const today = new Date().toLocaleDateString(
+    "en-IN",
+    {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    }
+  );
 
   return (
-    <div className="mxd-dashboard">
-      {/* PAGE TITLE */}
+    <div className="mxdb-dashboard">
 
-      <Reveal className="mxd-page-heading">
+      {/* ====================================
+          PREMIUM BACKGROUND
+      ==================================== */}
+
+      <div
+        className="mxdb-background"
+        aria-hidden="true"
+      >
+        <div className="mxdb-grid" />
+
+        <div className="mxdb-glow mxdb-glow-one" />
+
+        <div className="mxdb-glow mxdb-glow-two" />
+      </div>
+
+      {/* ====================================
+          DASHBOARD HEADER
+      ==================================== */}
+
+      <Reveal className="mxdb-heading">
         <div>
-          <div className="mxd-eyebrow">
-            <span /> CREATIVE COMMAND CENTER
+          <div className="mxdb-breadcrumb">
+            <Command size={13} />
+
+            WORKSPACE
+
+            <span>/</span>
+
+            OVERVIEW
           </div>
 
           <h1>
-            Overview<span>.</span>
+            Creative workspace<span>.</span>
           </h1>
 
-          <p>Everything you need to create beyond dimensions.</p>
-        </div>
-
-        <div className="mxd-date">
-          <CalendarDays size={17} />
-          {today}
-        </div>
-      </Reveal>
-
-      {/* HERO SECTION */}
-
-      <Reveal className="mxd-hero mxd-cinematic-hero">
-        <div className="mxd-live-scene">
-          <CinematicBackground
-            theme="dark"
-            quality={backgroundQuality}
-            animated={backgroundAnimated}
-            interactive={true}
-            opacity={1}
-          />
-        </div>
-
-        <div className="mxd-cinematic-gradient" />
-        <div className="mxd-cinematic-grid" />
-
-        <div className="mxd-hero-copy">
-          <div className="mxd-live-badge">
-            <span className="mxd-live-pulse" />
-            INTERACTIVE 3D WORKSPACE
-          </div>
-
-          <div className="mxd-hero-kicker">IMAGINATION WITHOUT LIMITS</div>
-
-          <h2>
-            Imagine.
-            <br />
-            Create.
-            <br />
-            <span>Go beyond.</span>
-          </h2>
-
           <p>
-            Transform your imagination into immersive three-dimensional
-            experiences with MorphiX.
+            Manage your creations and bring your
+            next idea to life.
           </p>
-
-          <div className="mxd-cinematic-actions">
-            <Link to="/app/creation" className="mxd-cinematic-primary">
-              <Sparkles size={19} />
-              Generate 3D
-              <ArrowUpRight size={17} />
-            </Link>
-
-            <Link to="/app/studio" className="mxd-cinematic-secondary">
-              <Box size={18} />
-              Open Studio
-            </Link>
-          </div>
-
-          <div className="mxd-hero-capabilities">
-            <span>
-              <Hand size={14} /> Gesture
-            </span>
-
-            <span>
-              <Mic size={14} /> Voice
-            </span>
-
-            <span>
-              <Users size={14} /> Collaborate
-            </span>
-          </div>
         </div>
 
-        <div className="mxd-scene-label">
-          <span />
-          MORPHIX REALTIME ENGINE
-          <small>Interactive procedural 3D</small>
-        </div>
+        <div className="mxdb-heading-actions">
+          <div className="mxdb-date">
+            <CalendarDays size={16} />
 
-        <div className="mxd-scene-controls">
-          <button
-            title={backgroundAnimated ? "Pause animation" : "Resume animation"}
-            aria-label={
-              backgroundAnimated ? "Pause animation" : "Resume animation"
-            }
-            onClick={() => setBackgroundAnimated((previous) => !previous)}
+            {today}
+          </div>
+
+          <Link
+            to="/app/creation"
+            className="mxdb-primary"
           >
-            {backgroundAnimated ? <Pause size={17} /> : <Play size={17} />}
-          </button>
+            <Plus size={18} />
 
-          <select
-            aria-label="3D background quality"
-            value={backgroundQuality}
-            onChange={(event) => setBackgroundQuality(event.target.value)}
-          >
-            <option value="low">Performance</option>
-            <option value="balanced">Balanced</option>
-            <option value="high">High Quality</option>
-          </select>
-        </div>
-
-        <span className="mxd-corner top-left" />
-        <span className="mxd-corner top-right" />
-        <span className="mxd-corner bottom-left" />
-        <span className="mxd-corner bottom-right" />
-      </Reveal>
-
-      {/* STATISTICS */}
-
-      <div className="mxd-stats">
-        {statistics.map(({ label, value, icon: Icon }, i) => (
-          <Reveal key={label} className="mxd-stat-card" delay={i * 0.08}>
-            <div className="mxd-stat-top">
-              <div className="mxd-stat-icon">
-                <Icon size={21} />
-              </div>
-
-              <ArrowUpRight size={17} />
-            </div>
-
-            <strong>{value}</strong>
-            <span>{label}</span>
-            <small>Data integration pending</small>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* QUICK ACTIONS */}
-
-      <section className="mxd-section">
-        <div className="mxd-section-heading">
-          <div>
-            <h2>Quick actions</h2>
-            <p>Jump directly into your creative workflow.</p>
-          </div>
-        </div>
-
-        <div className="mxd-quick-grid">
-          {quickActions.map(
-            ({ title, description, icon: Icon, path, color }) => (
-              <Link key={title} to={path} className="mxd-quick-card">
-                <div className={`mxd-quick-icon ${color}`}>
-                  <Icon size={24} />
-                </div>
-
-                <h3>{title}</h3>
-                <p>{description}</p>
-
-                <ArrowUpRight size={18} className="mxd-quick-arrow" />
-              </Link>
-            ),
-          )}
-        </div>
-      </section>
-
-      {/* ANALYTICS AND ACTIVITY */}
-
-      <div className="mxd-analytics-grid">
-        <Reveal className="mxd-panel">
-          <div className="mxd-panel-heading">
-            <div>
-              <h2>Creation activity</h2>
-              <p>Track your model generation activity.</p>
-            </div>
-
-            <select value={period} onChange={(e) => setPeriod(e.target.value)}>
-              <option value="7">Last 7 days</option>
-              <option value="30">Last 30 days</option>
-            </select>
-          </div>
-
-          <div className="mxd-chart-total">
-            <strong>0</strong>
-            <span>Models generated</span>
-          </div>
-
-          <div className="mxd-chart">
-            <ResponsiveContainer width="100%" height={230}>
-              <AreaChart data={displayedChart}>
-                <defs>
-                  <linearGradient id="mxdChartFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#ff6508" stopOpacity={0.3} />
-                    <stop offset="100%" stopColor="#ff6508" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-
-                <CartesianGrid
-                  stroke="#e9e6e3"
-                  strokeDasharray="4 4"
-                  vertical={false}
-                />
-
-                <XAxis
-                  dataKey="day"
-                  tickLine={false}
-                  axisLine={false}
-                  tick={{ fontSize: 11, fill: "#8b949b" }}
-                />
-
-                <YAxis
-                  allowDecimals={false}
-                  domain={[0, 4]}
-                  tickLine={false}
-                  axisLine={false}
-                  tick={{ fontSize: 11, fill: "#8b949b" }}
-                />
-
-                <Tooltip />
-
-                <Area
-                  type="monotone"
-                  dataKey="models"
-                  stroke="#ff6508"
-                  strokeWidth={3}
-                  fill="url(#mxdChartFill)"
-                  animationDuration={1200}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div className="mxd-data-note">
-            <Activity size={15} />
-            Empty-state preview — analytics not connected.
-          </div>
-        </Reveal>
-
-        <Reveal className="mxd-panel">
-          <div className="mxd-panel-heading">
-            <div>
-              <h2>Recent activity</h2>
-              <p>Your latest workspace updates.</p>
-            </div>
-
-            <Clock3 size={20} />
-          </div>
-
-          <div className="mxd-empty">
-            <div className="mxd-empty-icon">
-              <Activity size={34} />
-            </div>
-
-            <h3>No activity yet</h3>
-
-            <p>
-              Your creations and saved scenes will appear here after
-              integration.
-            </p>
-
-            <Link to="/app/history">
-              View scene history <ArrowRight size={16} />
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-
-      {/* EXPLORE MODULES */}
-
-      <section className="mxd-section">
-        <div className="mxd-section-heading">
-          <div>
-            <h2>Explore your universe</h2>
-            <p>Discover new dimensions of creation.</p>
-          </div>
-
-          <Link to="/app/library" className="mxd-text-link">
-            Explore library <ArrowRight size={17} />
+            New creation
           </Link>
         </div>
+      </Reveal>
 
-        <div className="mxd-explore-grid">
-          {explore.map(({ title, category, image, icon: Icon, path }) => (
-            <Link key={title} to={path} className="mxd-explore-card">
-              <div className="mxd-explore-image">
-                <img src={image} alt={title} />
+      {/* ====================================
+          MAIN WORKSPACE
+      ==================================== */}
 
-                <div className="mxd-explore-icon">
-                  <Icon size={20} />
-                </div>
+      <div className="mxdb-workspace-grid">
+
+        {/* CREATION TOOLS */}
+
+        <Reveal
+          className="mxdb-creation-panel"
+          delay={0.08}
+        >
+          <div className="mxdb-section-heading">
+            <div>
+              <div className="mxdb-kicker">
+                <Sparkles size={13} />
+
+                CREATION ENGINE
               </div>
 
-              <div className="mxd-explore-content">
-                <small>{category}</small>
-                <h3>{title}</h3>
-                <span>
-                  Explore module <ArrowUpRight size={16} />
-                </span>
+              <h2>Start creating</h2>
+
+              <p>
+                Choose how you want to work today.
+              </p>
+            </div>
+
+            <div className="mxdb-heading-icon">
+              <Grid3X3 size={20} />
+            </div>
+          </div>
+
+          <div className="mxdb-tools-grid">
+            {creationTools.map(
+              ({
+                title,
+                description,
+                icon: Icon,
+                path,
+                number,
+              }) => (
+                <Link
+                  key={title}
+                  to={path}
+                  className="mxdb-tool-card"
+                >
+                  <div className="mxdb-tool-top">
+                    <div className="mxdb-tool-icon">
+                      <Icon
+                        size={25}
+                        strokeWidth={1.5}
+                      />
+                    </div>
+
+                    <span className="mxdb-tool-number">
+                      {number}
+                    </span>
+                  </div>
+
+                  <div className="mxdb-tool-content">
+                    <h3>{title}</h3>
+
+                    <p>{description}</p>
+                  </div>
+
+                  <div className="mxdb-tool-footer">
+                    <span>Open workspace</span>
+
+                    <ArrowUpRight size={17} />
+                  </div>
+                </Link>
+              )
+            )}
+          </div>
+        </Reveal>
+
+        {/* ====================================
+            ORIGINAL TELESCOPE EXHIBITION STAGE
+        ==================================== */}
+
+        <Reveal
+          className="mxdb-preview-panel"
+          delay={0.15}
+        >
+          <div className="mxdb-preview-header">
+            <div>
+              <div className="mxdb-kicker">
+                <Orbit size={13} />
+
+                MORPHIX EXHIBITION
               </div>
+
+              <h2>The creative collection</h2>
+            </div>
+
+            <div className="mxdb-live">
+              <span />
+
+              LIVE 3D
+            </div>
+          </div>
+
+          {/* Original telescope, clock and globe */}
+
+          <div className="mxdb-viewport">
+            <div className="mxdb-scene">
+              <DashboardScene />
+            </div>
+          </div>
+
+          <div className="mxdb-preview-footer">
+            <div>
+              <strong>
+                Interactive exhibition
+              </strong>
+
+              <small>
+                Drag to rotate · Explore the collection
+              </small>
+            </div>
+
+            <Link to="/app/studio">
+              Open studio
+
+              <ArrowUpRight size={15} />
             </Link>
-          ))}
-        </div>
-      </section>
+          </div>
+        </Reveal>
+      </div>
 
-      {/* INTERACTION MODULES */}
+      {/* ====================================
+          PROJECTS AND QUICK ACCESS
+      ==================================== */}
 
-      <section className="mxd-section">
-        <div className="mxd-section-heading">
+      <div className="mxdb-secondary-grid">
+
+        {/* PROJECT WORKSPACE */}
+
+        <Reveal
+          className="mxdb-project-panel"
+          delay={0.22}
+        >
+          <div className="mxdb-section-heading">
+            <div>
+              <div className="mxdb-kicker">
+                <FolderOpen size={13} />
+
+                YOUR WORK
+              </div>
+
+              <h2>Projects</h2>
+
+              <p>
+                Continue building your 3D creations.
+              </p>
+            </div>
+
+            <Link
+              to="/app/creation"
+              className="mxdb-small-button"
+            >
+              <Plus size={17} />
+
+              Create
+            </Link>
+          </div>
+
+          <div className="mxdb-empty-project">
+            <div className="mxdb-folder-visual">
+              <div className="mxdb-folder-orbit" />
+
+              <FolderOpen
+                size={37}
+                strokeWidth={1.2}
+              />
+            </div>
+
+            <h3>
+              Ready for your next idea?
+            </h3>
+
+            <p>
+              Create something new or continue
+              working on your existing models.
+            </p>
+
+            <Link to="/app/models">
+              View my models
+
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        </Reveal>
+
+        {/* QUICK ACCESS */}
+
+        <Reveal
+          className="mxdb-activity-panel"
+          delay={0.28}
+        >
+          <div className="mxdb-section-heading">
+            <div>
+              <div className="mxdb-kicker">
+                <Clock3 size={13} />
+
+                WORKSPACE SHORTCUTS
+              </div>
+
+              <h2>Quick access</h2>
+            </div>
+          </div>
+
+          <div className="mxdb-access-list">
+
+            <Link to="/app/creation">
+              <div className="mxdb-access-icon">
+                <Sparkles size={19} />
+              </div>
+
+              <div>
+                <strong>Model creation</strong>
+
+                <small>
+                  Generate a new 3D asset
+                </small>
+              </div>
+
+              <ArrowUpRight size={16} />
+            </Link>
+
+            <Link to="/app/studio">
+              <div className="mxdb-access-icon">
+                <Layers size={19} />
+              </div>
+
+              <div>
+                <strong>Scene workspace</strong>
+
+                <small>
+                  Work with your 3D environment
+                </small>
+              </div>
+
+              <ArrowUpRight size={16} />
+            </Link>
+
+            <Link to="/app/assistant">
+              <div className="mxdb-access-icon">
+                <Bot size={19} />
+              </div>
+
+              <div>
+                <strong>AI Assistant</strong>
+
+                <small>
+                  Get intelligent creative assistance
+                </small>
+              </div>
+
+              <ArrowUpRight size={16} />
+            </Link>
+
+          </div>
+        </Reveal>
+      </div>
+
+      {/* ====================================
+          ADVANCED MODULES
+          NO OLD PHOTOS
+      ==================================== */}
+
+      <Reveal
+        className="mxdb-advanced"
+        delay={0.34}
+      >
+        <div className="mxdb-section-heading">
           <div>
-            <h2>Beyond traditional controls</h2>
-            <p>Experience a new way to interact with 3D.</p>
+            <div className="mxdb-kicker">
+              <Cpu size={13} />
+
+              ADVANCED CAPABILITIES
+            </div>
+
+            <h2>Explore your tools</h2>
+
+            <p>
+              Everything you need to create
+              beyond dimensions.
+            </p>
           </div>
         </div>
 
-        <div className="mxd-interaction-grid">
-          {[
-            ["Gesture Academy", Hand, "/app/gesture"],
-            ["Voice Academy", Mic, "/app/voice"],
-            ["Deep 3D Inspector", Scan, "/app/inspector"],
-            ["Crew Rooms", Globe2, "/app/rooms"],
-          ].map(([title, Icon, path]) => (
-            <Link key={title} to={path} className="mxd-interaction-card">
-              <div className="mxd-stat-icon">
-                <Icon size={22} />
-              </div>
+        <div className="mxdb-advanced-grid">
+          {advancedTools.map(
+            ({
+              title,
+              description,
+              icon: Icon,
+              path,
+            }) => (
+              <Link
+                key={title}
+                to={path}
+                className="mxdb-advanced-card"
+              >
+                <div className="mxdb-advanced-icon">
+                  <Icon
+                    size={25}
+                    strokeWidth={1.4}
+                  />
+                </div>
 
-              <strong>{title}</strong>
-              <ChevronRight size={18} />
-            </Link>
-          ))}
+                <div>
+                  <h3>{title}</h3>
+
+                  <p>{description}</p>
+                </div>
+
+                <ArrowUpRight size={17} />
+              </Link>
+            )
+          )}
         </div>
-      </section>
+      </Reveal>
 
-      <footer className="mxd-footer">
-        <span>© {new Date().getFullYear()} MorphiX</span>
-        <span>CREATE. EXPLORE. INTERACT.</span>
+      {/* ====================================
+          DASHBOARD FOOTER
+      ==================================== */}
+
+      <footer className="mxdb-footer">
+        <span>
+          MORPHI
+          <span className="mxdb-gold">X</span>
+          {" / CREATIVE WORKSPACE"}
+        </span>
+
+        <span>Beyond Dimensions.</span>
       </footer>
+
     </div>
   );
 }
