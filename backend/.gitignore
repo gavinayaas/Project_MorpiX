@@ -1,0 +1,8 @@
+# Uploaded photographs
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+
+# Generated 3D models
+/storage/models/*
+!/storage/models/.gitkeep
+.env
