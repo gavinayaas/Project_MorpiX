@@ -1,10 +1,9 @@
-import hashlib
 import os
 import shutil
 import tempfile
+import hashlib
 
 from pathlib import Path
-
 from gradio_client import handle_file
 
 from app.core.config import settings
@@ -16,7 +15,9 @@ from app.services.advanced_generation import (
     prepare_source,
 )
 
-from app.services.cpu_texture_service import project_texture
+from app.services.cpu_texture_service import (
+    project_texture,
+)
 
 from app.services.material_refinement import (
     refine_glb_materials,
@@ -30,7 +31,6 @@ def generate_hybrid_model(
 ):
 
     def update(percent, message):
-
         print(
             f"[MorphiX Hybrid] {percent}% - {message}",
             flush=True,
@@ -63,31 +63,46 @@ def generate_hybrid_model(
             directory / "source.png",
         )
 
-        cache_dir = Path(settings.storage_dir) / "geometry_cache"
+        cache_dir = (
+            Path(settings.storage_dir)
+            / "geometry_cache"
+        )
 
-        cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_dir.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
 
         image_hash = hashlib.sha256(
             Path(image_path).read_bytes()
         ).hexdigest()
 
-        cached_geometry = cache_dir / f"{image_hash}.glb"
+        cached_geometry = (
+            cache_dir / f"{image_hash}.glb"
+        )
 
         geometry = directory / "geometry.glb"
 
         if cached_geometry.is_file():
 
-            update(35, "Restoring cached high-resolution geometry")
+            update(
+                35,
+                "Restoring cached high-resolution geometry",
+            )
 
             validate_glb(cached_geometry)
 
-            shutil.copy2(cached_geometry, geometry)
+            shutil.copy2(
+                cached_geometry,
+                geometry,
+            )
 
         else:
 
             if os.getenv("MORPHIX_CACHE_ONLY") == "1":
                 raise RuntimeError(
-                    "GPU quota unavailable. Upload the original cached demonstration image."
+                    "GPU quota unavailable. "
+                    "Upload the original cached demonstration image."
                 )
 
             update(20, "Connecting to Hunyuan3D")
@@ -95,11 +110,14 @@ def generate_hybrid_model(
             client = create_client(
                 os.getenv(
                     "HUNYUAN_SPACE_URL",
-                    "tencent/Hunyuan3D-2.1"
+                    "tencent/Hunyuan3D-2.1",
                 )
             )
 
-            update(35, "Reconstructing high-resolution geometry")
+            update(
+                35,
+                "Reconstructing high-resolution geometry",
+            )
 
             result = client.predict(
                 image=handle_file(str(image)),
@@ -118,24 +136,36 @@ def generate_hybrid_model(
             )
 
             models = [
-                p for p in find_files(result[0])
-                if p.suffix.lower() == ".glb"
+                path
+                for path in find_files(result[0])
+                if path.suffix.lower() == ".glb"
             ]
 
             if not models:
-                raise RuntimeError("No geometry returned")
+                raise RuntimeError(
+                    "Hunyuan3D returned no geometry"
+                )
 
             shutil.copy2(models[0], geometry)
 
             validate_glb(geometry)
 
-            shutil.copy2(geometry, cached_geometry)
+            shutil.copy2(
+                geometry,
+                cached_geometry,
+            )
 
-        update(65, "Validating reconstructed geometry")
+        update(
+            65,
+            "Validating reconstructed geometry",
+        )
 
         validate_glb(geometry)
 
-        update(75, "Reconstructing surface colours")
+        update(
+            75,
+            "Reconstructing surface colours",
+        )
 
         coloured = directory / "coloured.glb"
 
@@ -147,7 +177,10 @@ def generate_hybrid_model(
             pitch=20,
         )
 
-        update(90, "Refining surface materials")
+        update(
+            90,
+            "Refining surface materials",
+        )
 
         refined = directory / "refined.glb"
 
@@ -167,7 +200,10 @@ def generate_hybrid_model(
             file_type="obj",
         )
 
-        shutil.copy2(refined, glb_path)
+        shutil.copy2(
+            refined,
+            glb_path,
+        )
 
     update(100, "Generation completed")
 

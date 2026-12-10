@@ -177,6 +177,155 @@ function InspectionHelpers({ model, settings }) {
    MAIN 3D SCENE
 ========================================= */
 
+
+function AuthenticatedScene(props) {
+  const { url } = props;
+
+  const [loaded, setLoaded] = useState(null);
+  const [failure, setFailure] = useState(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    let blobUrl = null;
+    let active = true;
+
+    setLoaded(null);
+    setFailure(null);
+
+    async function load() {
+      try {
+        const target = new URL(
+          url,
+          window.location.origin
+        );
+
+        const protectedModel =
+          /^\/api\/jobs\/[^/]+\/download\/glb\/?$/
+            .test(target.pathname) &&
+          (
+            target.origin === window.location.origin ||
+            ["localhost", "127.0.0.1"].includes(
+              target.hostname
+            )
+          );
+
+        if (!protectedModel) {
+          if (active) setLoaded({ source: url, value: url });
+          return;
+        }
+
+        const token =
+          localStorage.getItem("morphixToken") ||
+          sessionStorage.getItem("morphixToken");
+
+        if (!token) {
+          throw new Error("Please log in again.");
+        }
+
+        const response = await fetch(
+          target.pathname + target.search,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+            credentials: "same-origin",
+            signal: controller.signal,
+            redirect: "error",
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            `Model download failed: HTTP ${response.status}`
+          );
+        }
+
+        const buffer = await response.arrayBuffer();
+
+        const signature = new TextDecoder().decode(
+          buffer.slice(0, 4)
+        );
+
+        if (signature !== "glTF") {
+          throw new Error("Invalid GLB response.");
+        }
+
+        if (!active) return;
+
+        blobUrl = URL.createObjectURL(
+          new Blob([buffer], {
+            type: "model/gltf-binary",
+          })
+        );
+
+        console.log(
+          "[MorphiX] Model loaded:",
+          buffer.byteLength,
+          "bytes"
+        );
+
+        setLoaded({ source: url, value: blobUrl });
+
+      } catch (error) {
+        if (active && error.name !== "AbortError") {
+          setFailure({ source: url, message: error.message });
+          console.error("[MorphiX]", error);
+        }
+      }
+    }
+
+    if (url) load();
+
+    return () => {
+      active = false;
+      controller.abort();
+
+      if (blobUrl) {
+        useGLTF.clear(blobUrl);
+        URL.revokeObjectURL(blobUrl);
+      }
+    };
+  }, [url]);
+
+  if (failure?.source === url) {
+    return (
+      <Html center>
+        <div style={{
+          background: "#191510",
+          color: "#f5f0e8",
+          padding: "24px",
+          border: "1px solid #c8a97e",
+          borderRadius: "14px",
+          minWidth: "260px",
+          textAlign: "center"
+        }}>
+          <h3>Model loading failed</h3>
+          <p>{failure.message}</p>
+        </div>
+      </Html>
+    );
+  }
+
+  if (!loaded || loaded.source !== url) {
+    return (
+      <Html center>
+        <div style={{
+          background: "#191510",
+          color: "#d8bd91",
+          padding: "20px 30px",
+          borderRadius: "12px",
+          whiteSpace: "nowrap"
+        }}>
+          Loading 3D model...
+        </div>
+      </Html>
+    );
+  }
+
+  return <Scene {...props} url={loaded.value} />;
+}
+
 function Scene({
   url,
   settings,
@@ -1326,9 +1475,21 @@ export default function ModelViewer({
             <PerspectiveCamera makeDefault position={[4, 3, 5]} fov={45} />
           )}
 
-          <Suspense fallback={null}>
+          <Suspense fallback={
+      <Html center>
+        <div style={{
+          background: "#191510",
+          color: "#d8bd91",
+          padding: "20px",
+          borderRadius: "12px",
+          whiteSpace: "nowrap"
+        }}>
+          Rendering 3D model...
+        </div>
+      </Html>
+    }>
             {modelUrl ? (
-              <Scene
+              <AuthenticatedScene
                 url={modelUrl}
                 settings={settings}
                 command={command}

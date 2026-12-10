@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-from PIL import Image, ImageEnhance, ImageEnhance
+from PIL import Image, ImageEnhance
 from scipy.spatial import cKDTree
 
 
@@ -14,7 +14,6 @@ def project_texture(
     yaw=45,
     pitch=20,
 ):
-
     print("[MorphiX] Loading geometry", flush=True)
 
     scene = trimesh.load(
@@ -48,10 +47,7 @@ def project_texture(
     ])
 
     rotation = rx @ ry
-
     projected = centered @ rotation.T
-
-    print("[MorphiX] Processing source image", flush=True)
 
     image = Image.open(image_path).convert("RGB")
 
@@ -117,8 +113,6 @@ def project_texture(
             "Insufficient visible surface samples"
         )
 
-    print("[MorphiX] Filling unseen surfaces", flush=True)
-
     surface_tree = cKDTree(vertices[visible])
 
     _, nearest = surface_tree.query(
@@ -127,7 +121,6 @@ def project_texture(
 
     colors[~visible] = colors[visible][nearest]
 
-    # Convert image sRGB colours into linear RGB
     srgb = colors.astype(np.float32) / 255.0
 
     linear = np.where(
@@ -159,9 +152,8 @@ def project_texture(
 
     mesh.export(str(output_path))
 
-    print("[MorphiX] Export completed", flush=True)
-    print("Vertices:", len(mesh.vertices))
-    print("Faces:", len(mesh.faces))
-    print("Output:", output_path)
+    print("Vertices:", len(mesh.vertices), flush=True)
+    print("Faces:", len(mesh.faces), flush=True)
+    print("Output:", output_path, flush=True)
 
     return output_path
