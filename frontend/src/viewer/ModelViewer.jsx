@@ -87,6 +87,8 @@ import "./viewer.css";
 
 import useSceneHistory from "./useSceneHistory";
 import SceneHistoryController from "./SceneHistoryController";
+import { getToken } from "../services/auth";
+import { getActiveModel } from "../services/activeModel";
 
 /* =========================================
    ERROR BOUNDARY
@@ -490,6 +492,7 @@ const initialSettings = {
 export default function ModelViewer({
   initialModule = "viewer",
   modelUrl: externalModelUrl,
+  restoreVersionId,
   gestureEnabled = false,
   voiceEnabled = false,
   onError,
@@ -636,8 +639,8 @@ export default function ModelViewer({
   const lighting = useStudioLighting();
 
   const sceneHistory = useSceneHistory({
-    projectId: `morphix:${modelUrl || "untitled"}`,
-    assetId: modelUrl || "model",
+    projectId: `morphix:${getActiveModel() || modelUrl || "untitled"}`,
+    assetId: getActiveModel() || modelUrl || "model",
 
     model,
     camera,
@@ -717,6 +720,69 @@ export default function ModelViewer({
       setMessage("Scene version restored. Check history for warnings.");
     },
   });
+
+
+  useEffect(() => {
+    if (!restoreVersionId || !model) return;
+
+    let cancelled = false;
+
+    const restoreFromCloud = async () => {
+      try {
+        const token = getToken();
+
+        if (!token) {
+          throw new Error("Please log in again.");
+        }
+
+        const response = await fetch(
+          `/api/scene-history/${encodeURIComponent(restoreVersionId)}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.detail || "Unable to load saved version.");
+        }
+
+        const version = data.version || data;
+
+        if (!version.snapshot) {
+          throw new Error("The cloud version has no scene snapshot.");
+        }
+
+        if (cancelled) return;
+
+        const result = await sceneHistory.restoreCloudVersion(version);
+
+        if (!result || !result.success) {
+          throw new Error(result?.error || "Scene restoration failed.");
+        }
+
+        setMessage(
+          result.partial
+            ? "Version restored with some warnings."
+            : "Cloud version restored successfully.",
+        );
+      } catch (error) {
+        if (!cancelled) {
+          setMessage(error.message || "Cloud restoration failed.");
+        }
+      }
+    };
+
+    restoreFromCloud();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [restoreVersionId, model, sceneHistory.restoreCloudVersion]);
+
 
   const [remoteSelections, setRemoteSelections] = useState({});
   const [remotePointers, setRemotePointers] = useState({});
