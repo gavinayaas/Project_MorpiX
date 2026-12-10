@@ -15,10 +15,17 @@ import Dashboard from "./pages/Dashboard";
 
 import WorkspaceLayout from "./components/WorkspaceLayout";
 import { moduleRegistry } from "./components/modules/moduleRegistry";
+import { getToken } from "./services/auth";
 
 import "./styles/Combined.css";
 import "./styles/WorkspacePremium.css";
 import "./styles/Member2Premium.css";
+
+function ProtectedRoute({ children }) {
+  return getToken()
+    ? children
+    : <Navigate to="/login" replace />;
+}
 
 function Shell() {
   const location = useLocation();
@@ -61,7 +68,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      <Route path="/app" element={<Shell />}>
+      <Route path="/app" element={<ProtectedRoute><Shell /></ProtectedRoute>}>
         <Route
           index
           element={<Navigate to="dashboard" replace />}
