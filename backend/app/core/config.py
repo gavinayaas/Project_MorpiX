@@ -7,6 +7,9 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = 10
     storage_dir: str = "storage"
 
+    secret_key: str = "development-only-change-this-secret"
+    access_token_expire_minutes: int = 60
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

@@ -4,16 +4,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from app.core.config import settings
 from app.services.triposr_service import generate_3d_models
+from app.api.routes.auth import get_current_user
+from app.api.routes.upload import uploads
+from app.db.models import User
 
 router = APIRouter()
 
-# Temporary in-memory job storage
+# Temporary in-memory job storage.
 jobs = {}
 
 UPLOAD_DIR = Path(settings.storage_dir) / "uploads"
@@ -86,7 +89,15 @@ def process_generation_job(job_id: str, image_path: Path):
 async def create_job(
     request: CreateJobRequest,
     background_tasks: BackgroundTasks,
+    current_user: User = Depends(get_current_user),
 ):
+    # Confirm that this upload belongs to the logged-in user.
+    if uploads.get(request.upload_id) != current_user.id:
+        raise HTTPException(
+            status_code=404,
+            detail="Uploaded image not found for this account.",
+        )
+
     matching_files = [
         path
         for path in UPLOAD_DIR.glob(f"{request.upload_id}.*")
@@ -106,6 +117,7 @@ async def create_job(
         "job_id": job_id,
         "upload_id": request.upload_id,
         "filename": request.filename,
+        "user_id": current_user.id,
         "status": "queued",
         "progress": 0,
         "stage": "Waiting for processing",
@@ -127,10 +139,13 @@ async def create_job(
 
 
 @router.get("/jobs/{job_id}", response_model=JobResponse)
-async def get_job(job_id: str):
+async def get_job(
+    job_id: str,
+    current_user: User = Depends(get_current_user),
+):
     job = jobs.get(job_id)
 
-    if job is None:
+    if job is None or job["user_id"] != current_user.id:
         raise HTTPException(
             status_code=404,
             detail="Generation job not found",
@@ -140,11 +155,14 @@ async def get_job(job_id: str):
 
 
 @router.get("/jobs/{job_id}/download/{model_format}")
-async def download_model(job_id: str, model_format: str):
-
+async def download_model(
+    job_id: str,
+    model_format: str,
+    current_user: User = Depends(get_current_user),
+):
     job = jobs.get(job_id)
 
-    if job is None:
+    if job is None or job["user_id"] != current_user.id:
         raise HTTPException(
             status_code=404,
             detail="Generation job not found",

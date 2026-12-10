@@ -1,3 +1,4 @@
+import { getToken } from "../services/auth";
 import {
   Component,
   Suspense,
@@ -190,7 +191,25 @@ function Scene({
   onSceneFrame,
   sceneLayers,
 }) {
-  const { scene } = useGLTF(url);
+  const { scene } = useGLTF(
+    url,
+    true,
+    true,
+    (loader) => {
+      const target = new URL(url, window.location.origin);
+      const token = getToken();
+
+      const protectedModel =
+        target.origin === window.location.origin &&
+        target.pathname.startsWith("/api/jobs/");
+
+      loader.setRequestHeader(
+        protectedModel && token
+          ? { Authorization: `Bearer ${token}` }
+          : {}
+      );
+    }
+  );
 
   const group = useRef();
   const controls = useRef();
@@ -1265,14 +1284,7 @@ export default function ModelViewer({
             preserveDrawingBuffer: true,
           }}
         >
-            <color
-  attach="background"
-  args={[
-    workspacePreferences.theme === "light"
-      ? "#f5f0e8"
-      : "#191510"
-  ]}
-/>
+              <color attach="background" args={["#191510"]} />
           {settings.orthographic ? (
             <OrthographicCamera makeDefault position={[4, 3, 5]} zoom={100} />
           ) : (
