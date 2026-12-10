@@ -80,49 +80,35 @@ const MODULES = [
     id: "voice",
     name: "Voice",
     title: "Voice Commands",
-    description: "Interact using natural speech",
+    description: "Control models using voice",
     icon: Mic,
   },
   {
     id: "grab",
     name: "Grab",
     title: "Virtual Manipulation",
-    description: "Grab and move model components",
+    description: "Move model components",
     icon: Move3D,
-  },
-  {
-    id: "drawing",
-    name: "Draw",
-    title: "Spatial Annotations",
-    description: "Draw directly in 3D space",
-    icon: Pencil,
   },
   {
     id: "editing",
     name: "Edit",
     title: "Model Editing",
-    description: "Transform and customize components",
+    description: "Transform and customize models",
     icon: SlidersHorizontal,
   },
   {
     id: "lighting",
     name: "Lighting",
     title: "Lighting Studio",
-    description: "Create cinematic lighting",
+    description: "Adjust scene lighting",
     icon: Lightbulb,
-  },
-  {
-    id: "collaboration",
-    name: "Crew",
-    title: "Collaboration",
-    description: "Work together in shared rooms",
-    icon: Users,
   },
   {
     id: "history",
     name: "History",
     title: "Scene History",
-    description: "Manage saved scene versions",
+    description: "Manage saved model versions",
     icon: History,
   },
 ];
@@ -481,7 +467,7 @@ function EmptyViewport({ preferences, onUpload, onGenerate }) {
   return (
     <div className="mxw-empty-viewport">
       <CinematicBackground
-        theme="dark"
+        theme={preferences.theme}
         quality={
           preferences.performance ? "low" : preferences.backgroundQuality
         }
@@ -1369,27 +1355,7 @@ export default function StudioWorkspace({
             );
           })}
 
-          <div className="mx-rail-divider" />
-
-          <button
-            type="button"
-            className="mx-rail-button"
-            aria-label="Keyboard shortcuts"
-            onClick={() => setShortcutsOpen(true)}
-          >
-            <Keyboard size={20} />
-            <small>Keys</small>
-          </button>
-
-          <button
-            type="button"
-            className="mx-rail-button"
-            aria-label="Workspace settings"
-            onClick={() => setSettingsOpen(true)}
-          >
-            <Settings2 size={20} />
-            <small>Settings</small>
-          </button>
+         
         </nav>
 
         {/* ===========================================

@@ -269,8 +269,8 @@ export default function GestureAcademy() {
 
           <div className="mxga-viewport">
 
-            <Canvas camera={{ position: [4, 3, 6], fov: 45 }}>
-              <color attach="background" args={["#141412"]} />
+            <Canvas gl={{ alpha: true, antialias: true }} camera={{ position: [4, 3, 6], fov: 45 }}>
+              
 
               <ambientLight intensity={1.4} />
 

@@ -3,9 +3,9 @@
 .mxga {
   --gold: #d5bd8b;
   --gold-light: #f0dfbb;
-  --background: #121210;
+  --background: rgba(214, 166, 106, 0.035);
   --surface: #1b1a17;
-  --border: rgba(213, 189, 139, 0.15);
+  --border: rgba(214, 166, 106, 0.17);
   --text: #f3f0e9;
   --muted: #aaa69d;
 
@@ -119,7 +119,7 @@
   gap: 17px;
   padding: 20px;
   min-width: 0;
-  background: linear-gradient(135deg, #211f1a, #191916);
+  background: rgba(214, 166, 106, 0.035);
   border: 1px solid var(--border);
   border-radius: 15px;
   transition: transform 0.3s, border-color 0.3s;
@@ -164,7 +164,7 @@
   padding: 20px;
   border-radius: 20px;
   border: 1px solid var(--border);
-  background: linear-gradient(150deg, #211f1b, #181816);
+  background: rgba(214, 166, 106, 0.035);
   box-shadow: 0 15px 40px #00000025;
   transition: border-color 0.35s, box-shadow 0.35s;
 }
@@ -226,7 +226,7 @@
   height: 410px;
   min-height: 300px;
   overflow: hidden;
-  background: #141412;
+  background: rgba(214, 166, 106, 0.035);
   border: 1px solid #ffffff0b;
   border-radius: 13px;
 }
@@ -257,7 +257,7 @@
   align-items: center;
   gap: 9px;
   padding: 9px 13px;
-  background: #1d1c18e8;
+  background: rgba(214, 166, 106, 0.035);
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--gold-light);
@@ -294,7 +294,7 @@
   overflow: hidden;
   background:
     radial-gradient(circle, #d5bd8b08, transparent 70%),
-    #11110f;
+    rgba(214, 166, 106, 0.035);
   border-radius: 13px;
   border: 1px solid var(--border);
 }
@@ -484,7 +484,7 @@
   text-align: left;
   min-width: 0;
   padding: 19px;
-  background: linear-gradient(150deg, #211f1a, #191916);
+  background: rgba(214, 166, 106, 0.035);
   border: 1px solid var(--border);
   border-radius: 15px;
   color: var(--text);
@@ -503,7 +503,7 @@
 
 .mxga-lesson.selected {
   border-color: var(--gold);
-  background: linear-gradient(145deg, #302a20, #1c1b17);
+  background: linear-gradient(145deg, rgba(214, 166, 106, 0.035), rgba(214, 166, 106, 0.035));
 }
 
 .mxga-lesson-icon {
@@ -651,4 +651,21 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+
+/* MORPHIX TRANSPARENT VIEWPORT */
+
+.mxga-viewport {
+    background: rgba(214, 166, 106, 0.025) !important;
+    border-color: rgba(214, 166, 106, 0.17) !important;
+    box-shadow: none !important;
+}
+
+.mxga-viewport canvas {
+    background: transparent !important;
+}
+
+.mxga-viewport > div {
+    background-color: transparent !important;
 }

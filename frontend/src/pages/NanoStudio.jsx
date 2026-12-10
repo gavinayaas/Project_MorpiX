@@ -357,7 +357,7 @@ function Bond({
           />
 
           <meshStandardMaterial
-            color="#94a3b8"
+            color="#f7d9a0"
             metalness={0.35}
             roughness={0.35}
             wireframe={wireframe}
@@ -407,7 +407,7 @@ function AtomMesh({
           wireframe={mode === "wireframe"}
           emissive={
             selected
-              ? "#ff6508"
+              ? "#d6a66a"
               : "#000000"
           }
           emissiveIntensity={
@@ -430,7 +430,7 @@ function AtomMesh({
           />
 
           <meshBasicMaterial
-            color="#ff6508"
+            color="#d6a66a"
           />
         </mesh>
       )}
@@ -856,20 +856,21 @@ export default function NanoStudio() {
                 far: 100,
               }}
               dpr={[1, 1.5]}
-              gl={{ antialias: true }}
+             gl={{
+  antialias: true,
+  alpha: true,
+}}
               onPointerMissed={() =>
                 setSelected(null)
               }
             >
 
-              <color
-                attach="background"
-                args={[
-                  settings.dark
-                    ? "#101722"
-                    : "#f3f6fa",
-                ]}
-              />
+             {settings.dark && (
+  <color
+    attach="background"
+    args={["#110d0a"]}
+  />
+)}
 
               <ambientLight intensity={1.1} />
 
@@ -906,12 +907,12 @@ export default function NanoStudio() {
                   cellSize={0.5}
                   cellThickness={0.6}
                   cellColor={
-                    settings.dark
-                      ? "#334155"
-                      : "#d3dbe5"
-                  }
+  settings.dark
+    ? "#38291d"
+    : "#59432d"
+}
                   sectionSize={2}
-                  sectionColor="#ff914d"
+                  sectionColor="#d6a66a"
                   sectionThickness={1}
                   fadeDistance={18}
                   fadeStrength={1}

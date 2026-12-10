@@ -5,7 +5,7 @@
   --cl-light: #f0dfbb;
   --cl-text: #f3f0e9;
   --cl-muted: #aaa69d;
-  --cl-border: rgba(213,189,139,.17);
+  --cl-border: rgba(214, 166, 106, 0.17);
 
   width: 100%;
   min-width: 0;
@@ -84,7 +84,7 @@
   padding: 12px 14px;
   border: 1px solid var(--cl-border);
   border-radius: 9px;
-  background: #11110f;
+  background: rgba(214, 166, 106, 0.035);
   color: var(--cl-text);
   font-size: 13px;
   outline: none;
@@ -184,7 +184,7 @@
   padding: 20px;
   border: 1px solid var(--cl-border);
   border-radius: 15px;
-  background: linear-gradient(135deg,#211f1a,#191916);
+  background: rgba(214, 166, 106, 0.035);
   transition: transform .35s,border-color .35s;
 }
 
@@ -219,7 +219,7 @@
   padding: 20px;
   border: 1px solid var(--cl-border);
   border-radius: 18px;
-  background: linear-gradient(145deg,#211f1b,#181816);
+  background: rgba(214, 166, 106, 0.035);
   box-shadow: 0 15px 40px #00000025;
   transition: border-color .35s;
 }
@@ -271,12 +271,7 @@
   border: 1px solid var(--cl-border);
   border-radius: 22px;
   background:
-    radial-gradient(
-      ellipse at 50% 30%,
-      #d5bd8b18,
-      transparent 65%
-    ),
-    linear-gradient(145deg,#211f1a,#11110f);
+    rgba(214, 166, 106, 0.035);
 }
 
 .mxcl-hero-orbit {
@@ -382,7 +377,7 @@
   margin-bottom: 22px;
   border: 1px solid var(--cl-border);
   border-radius: 17px;
-  background: linear-gradient(120deg,#29251c,#191916);
+  background: linear-gradient(120deg,rgba(214, 166, 106, 0.035),rgba(214, 166, 106, 0.035));
 }
 
 .mxcl-room h2 {
@@ -501,7 +496,7 @@
   overflow: hidden;
   border: 1px solid var(--cl-border);
   border-radius: 12px;
-  background: #11110f;
+  background: rgba(214, 166, 106, 0.035);
 }
 
 .mxcl-viewport canvas {
@@ -713,7 +708,7 @@
   padding: 12px;
   border: 1px solid var(--cl-border);
   border-radius: 10px;
-  background: #141411;
+  background: rgba(214, 166, 106, 0.035);
   animation: clEnter .35s ease both;
 }
 
@@ -768,7 +763,7 @@
   margin-top: 20px;
   border: 1px solid var(--cl-border);
   border-radius: 10px;
-  background: #11110f;
+  background: rgba(214, 166, 106, 0.035);
 }
 
 .mxcl-chat > p {

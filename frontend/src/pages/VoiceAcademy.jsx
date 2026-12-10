@@ -667,14 +667,11 @@ export default function VoiceAcademy() {
 
           <div className="mxva-viewport">
 
-            <Canvas camera={{
+            <Canvas gl={{ alpha: true, antialias: true }} camera={{
               position: [5, 3.5, 7],
               fov: 45
             }}>
-              <color
-                attach="background"
-                args={["#141412"]}
-              />
+              
 
               <ambientLight intensity={1.6} />
 
