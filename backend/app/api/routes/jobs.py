@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from app.core.config import settings
-from app.services.triposr_service import generate_3d_models
+from app.services.reconstruction_service import generate_3d_models
 from app.api.routes.auth import get_current_user
 from app.api.routes.upload import uploads
 from app.db.models import User
@@ -55,7 +55,7 @@ def process_generation_job(job_id: str, image_path: Path):
         job.update({
             "status": "processing",
             "progress": 10,
-            "stage": "Connecting to TripoSR",
+            "stage": "Connecting to AI reconstruction engine",
         })
 
         job["progress"] = 30
@@ -66,7 +66,7 @@ def process_generation_job(job_id: str, image_path: Path):
         job.update({
             "status": "completed",
             "progress": 100,
-            "stage": "3D model generation completed",
+            "stage": f"3D model generated using {result.get('engine', 'AI')}",
             "glb_download_url": f"/api/jobs/{job_id}/download/glb",
             "obj_download_url": f"/api/jobs/{job_id}/download/obj",
             "error": None,

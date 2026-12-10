@@ -37,3 +37,7 @@ pwdlib==0.4.2
 pycparser==3.12
 PyJWT==2.15.1
 SQLAlchemy==2.1.10
+psycopg[binary]
+trimesh==5.2.4
+numpy==2.5.5
+rembg[cpu]==2.0.91
