@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 
 import "../styles/WorkspacePremium.css";
+import { logout } from "../services/auth";
 const groups = [
   {
     name: "Create",
@@ -79,6 +80,22 @@ export default function WorkspaceLayout({ children }) {
   const [open, setOpen] = useState(null);
   const [search, setSearch] = useState("");
   const [mobile, setMobile] = useState(false);
+
+  const savedUser =
+    localStorage.getItem("morphixUser") ||
+    sessionStorage.getItem("morphixUser");
+
+  let currentUser = null;
+  try {
+    currentUser = savedUser ? JSON.parse(savedUser) : null;
+  } catch {
+    currentUser = null;
+  }
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
 
   useEffect(() => {
     setOpen(null);
@@ -231,8 +248,8 @@ export default function WorkspaceLayout({ children }) {
               onClick={() => toggle("profile")}
               aria-label="Profile menu"
             >
-              <span className="cg-avatar">M</span>
-              <span className="cg-profile-name">Creator</span>
+              <span className="cg-avatar">{currentUser?.name?.charAt(0)?.toUpperCase() || "M"}</span>
+              <span className="cg-profile-name">{currentUser?.name || "Creator"}</span>
               <ChevronDown size={13} />
             </button>
 
@@ -252,10 +269,14 @@ export default function WorkspaceLayout({ children }) {
                   Settings
                 </Link>
 
-                <Link to="/" className="cg-menu-link">
+                <button
+                  type="button"
+                  className="cg-menu-link"
+                  onClick={handleLogout}
+                >
                   <LogOut size={17} />
-                  Return to home
-                </Link>
+                  Logout
+                </button>
               </div>
             )}
           </div>

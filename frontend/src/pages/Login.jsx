@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Mail,
   LockKeyhole,
@@ -11,8 +11,10 @@ import {
 } from "lucide-react";
 
 import AuthLayout from "../components/AuthLayout";
+import { loginUser, saveSession } from "../services/auth";
 
 export default function Login() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -20,7 +22,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
     setMessage("");
@@ -35,9 +37,13 @@ export default function Login() {
       return;
     }
 
-    setMessage(
-      "Validation successful. Authentication backend is not connected yet.",
-    );
+    try {
+      const data = await loginUser(email, password);
+      saveSession(data, remember);
+      navigate("/app/dashboard");
+    } catch (err) {
+      setError(err.message || "Login failed. Please try again.");
+    }
   };
 
   return (
