@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from app.core.config import settings
-from app.services.reconstruction_service import generate_3d_models
+from app.services.generation_router import generate_model
 from app.api.routes.auth import get_current_user
 from app.api.routes.upload import uploads
 from app.db.models import User
@@ -26,11 +26,14 @@ ALLOWED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 
 
 class CreateJobRequest(BaseModel):
+    mode: Literal["auto", "fast", "quality", "scene"] = "fast"
     filename: str = Field(min_length=1, max_length=255)
     upload_id: str = Field(min_length=1, max_length=100)
 
 
 class JobResponse(BaseModel):
+    engine: str | None = None
+    warnings: list[str] = Field(default_factory=list)
     job_id: str
     upload_id: str
     filename: str
@@ -43,7 +46,11 @@ class JobResponse(BaseModel):
     error: str | None = None
 
 
-def process_generation_job(job_id: str, image_path: Path):
+def process_generation_job(
+    job_id: str,
+    image_path: Path,
+    mode: str = "fast"
+):
     """Run TripoSR generation in the background."""
 
     job = jobs.get(job_id)
@@ -61,7 +68,19 @@ def process_generation_job(job_id: str, image_path: Path):
         job["progress"] = 30
         job["stage"] = "Preprocessing image"
 
-        result = generate_3d_models(image_path, job_id)
+        def update_progress(value, stage):
+            job["progress"] = value
+            job["stage"] = stage
+
+        result = generate_model(
+            image_path,
+            job_id,
+            mode=mode,
+            progress=update_progress
+        )
+
+        job["engine"] = result.get("engine")
+        job["warnings"] = result.get("warnings", [])
 
         job.update({
             "status": "completed",
@@ -133,6 +152,7 @@ async def create_job(
         process_generation_job,
         job_id,
         matching_files[0],
+        request.mode,
     )
 
     return job

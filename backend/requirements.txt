@@ -41,3 +41,4 @@ psycopg[binary]
 trimesh==5.2.4
 numpy==2.5.5
 rembg[cpu]==2.0.91
+wsproto

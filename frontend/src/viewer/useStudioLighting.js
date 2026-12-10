@@ -47,26 +47,26 @@ export const DEFAULT_LIGHTING_SETTINGS = {
 
   ambientEnabled: true,
   ambientColor: "#ffffff",
-  ambientIntensity: 0.45,
+  ambientIntensity: 0.30,
 
   hemisphereEnabled: true,
-  hemisphereSkyColor: "#dceaff",
-  hemisphereGroundColor: "#776655",
-  hemisphereIntensity: 0.35,
+  hemisphereSkyColor: "#ffffff",
+  hemisphereGroundColor: "#777777",
+  hemisphereIntensity: 0.30,
 
   keyEnabled: true,
-  keyColor: "#fff4e8",
-  keyIntensity: 3,
+  keyColor: "#ffffff",
+  keyIntensity: 1.40,
   keyPosition: [4, 6, 5],
 
   fillEnabled: true,
-  fillColor: "#dceaff",
-  fillIntensity: 1.5,
+  fillColor: "#ffffff",
+  fillIntensity: 0.45,
   fillPosition: [-5, 3, 2],
 
   rimEnabled: true,
-  rimColor: "#ffb578",
-  rimIntensity: 2.5,
+  rimColor: "#ffffff",
+  rimIntensity: 0.35,
   rimPosition: [0, 4, -5],
 
   pointEnabled: false,
@@ -78,7 +78,7 @@ export const DEFAULT_LIGHTING_SETTINGS = {
 
   environmentEnabled: true,
   environmentPreset: "studio",
-  environmentIntensity: 0.8,
+  environmentIntensity: 0.45,
   environmentRotation: 0,
   environmentBackground: false,
   environmentBlur: 0.25,
@@ -90,17 +90,17 @@ export const DEFAULT_LIGHTING_SETTINGS = {
   shadowRadius: 3,
 
   groundEnabled: true,
-  groundColor: "#e9edf3",
-  groundOpacity: 0.35,
+  groundColor: "#777777",
+  groundOpacity: 0.15,
   groundSize: 20,
   groundHeight: -0.01,
 
   backgroundMode: "solid",
-  backgroundColor: "#f4f6f9",
+  backgroundColor: "#181818",
   backgroundGradientStart: "#ffffff",
   backgroundGradientEnd: "#dce3ed",
 
-  exposure: 1,
+  exposure: 0.85,
   toneMapping: "aces",
 
   animatedLighting: false,
@@ -123,14 +123,14 @@ export const LIGHTING_PRESETS = [
     colors: ["#ffffff", "#dceaff", "#ffb578"],
 
     settings: {
-      ambientIntensity: 0.45,
-      keyIntensity: 3,
-      fillIntensity: 1.5,
-      rimIntensity: 2.5,
+      ambientIntensity: 0.30,
+      keyIntensity: 1.40,
+      fillIntensity: 0.45,
+      rimIntensity: 0.35,
       environmentPreset: "studio",
-      environmentIntensity: 0.8,
-      backgroundColor: "#f4f6f9",
-      exposure: 1,
+      environmentIntensity: 0.45,
+      backgroundColor: "#181818",
+      exposure: 0.85,
     },
   },
 

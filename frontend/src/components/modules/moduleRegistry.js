@@ -9,7 +9,6 @@ export const moduleRegistry={
   inspector:lazy(()=>import('../../pages/DeepInspector.jsx')),
   gesture:lazy(()=>import('../../pages/GestureAcademy.jsx')),
   voice:lazy(()=>import('../../pages/VoiceAcademy.jsx')),
-  lighting:lazy(()=>import('../../pages/LightingStudio.jsx')),
   rooms:lazy(()=>import('../../pages/CrewRooms.jsx')),
   collaboration:lazy(()=>import('../../pages/CollaborationTools.jsx')),
   history:lazy(()=>import('../../pages/SceneHistory.jsx')),

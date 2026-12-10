@@ -35,7 +35,7 @@ export async function request(path, options = {}) {
 export const modelUrl = (path) =>
   path ? new URL(path, window.location.origin).href : null;
 
-export async function generate(image, signal) {
+export async function generate(image, signal, mode = "fast") {
   const body = new FormData();
   body.append("file", image);
 
@@ -53,6 +53,7 @@ export async function generate(image, signal) {
     body: JSON.stringify({
       filename: image.name,
       upload_id: upload.upload_id,
+      mode,
     }),
     signal,
   });
@@ -69,7 +70,17 @@ export const status = (id, signal) =>
     { signal }
   );
 
-export const generatedModelUrl = (job) =>
-  job?.glb_download_url
-    ? modelUrl(job.glb_download_url)
-    : null;
+export const generatedModelUrl = (job) => {
+  if (!job?.glb_download_url) return null;
+
+  const url = new URL(
+    job.glb_download_url,
+    window.location.origin
+  );
+
+  if (url.pathname.startsWith("/api/jobs/")) {
+    return window.location.origin + url.pathname + url.search;
+  }
+
+  return url.href;
+};

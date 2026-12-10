@@ -61,6 +61,16 @@ export default function CrewRooms() {
   } = crew;
 
   const [name, setName] = useState("");
+  const [nameConfirmed, setNameConfirmed] = useState(false);
+
+  function confirmName(event) {
+    event.preventDefault();
+
+    if (!name.trim()) return;
+
+    setName(name.trim());
+    setNameConfirmed(true);
+  }
   const [roomName, setRoomName] = useState("");
   const [code, setCode] = useState(
     params.get("room") || ""
@@ -218,19 +228,44 @@ export default function CrewRooms() {
               <span className="mxcr-kicker">
                 YOUR CREATIVE IDENTITY
               </span>
-
               <h3>Display name</h3>
             </div>
 
-            <input
-              value={name}
-              maxLength={50}
-              onChange={event =>
-                setName(event.target.value)
-              }
-              placeholder="Enter your name"
-              aria-label="Display name"
-            />
+            <form
+              className="mxcr-name-form"
+              onSubmit={confirmName}
+            >
+              <div className="mxcr-name-input-row">
+                <input
+                  value={name}
+                  maxLength={50}
+                  onChange={event => {
+                    setName(event.target.value);
+                    setNameConfirmed(false);
+                  }}
+                  placeholder="Enter your name"
+                  aria-label="Display name"
+                />
+
+                <button
+                  type="submit"
+                  className={`mxcr-confirm-name ${
+                    nameConfirmed ? "confirmed" : ""
+                  }`}
+                  disabled={!name.trim()}
+                >
+                  <Check size={17} />
+                  {nameConfirmed ? "Confirmed" : "Confirm"}
+                </button>
+              </div>
+
+              {nameConfirmed && (
+                <span className="mxcr-name-success">
+                  <Shield size={14} />
+                  Display name confirmed. Ready to connect.
+                </span>
+              )}
+            </form>
 
           </section>
 
