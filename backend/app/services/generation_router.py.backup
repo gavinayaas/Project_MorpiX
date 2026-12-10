@@ -1,0 +1,140 @@
+import logging
+from pathlib import Path
+
+from app.services.advanced_generation import (
+    generate_advanced_model,
+)
+
+from app.services.triposr_service import (
+    generate_3d_models,
+)
+
+from app.services.scene_builder import (
+    generate_scene,
+)
+
+logger = logging.getLogger("morphix.generation")
+
+
+def generate_model(
+    image_path,
+    job_id,
+    mode="auto",
+    progress_callback=None,
+    progress=None,
+):
+
+    if progress_callback is None:
+        progress_callback = progress
+
+    image_path = Path(image_path)
+
+    if not image_path.is_file():
+        raise FileNotFoundError(
+            "Source image not found."
+        )
+
+    mode = str(mode or "auto").strip().lower()
+
+
+    print(
+        f"[MorphiX] Actual generation mode: {mode}",
+        flush=True,
+    )
+
+
+    def update(percent, message):
+
+        logger.info(
+            "[%s] %s%% - %s",
+            job_id,
+            percent,
+            message,
+        )
+
+        if progress_callback:
+            progress_callback(percent, message)
+
+    if mode not in {
+        "auto",
+        "fast",
+        "quality",
+        "scene",
+    }:
+
+        raise ValueError(
+            f"Unsupported generation mode: {mode}"
+        )
+
+    update(5, "Initializing generation engine")
+
+    if mode == "scene":
+
+        update(
+            10,
+            "Detecting objects in source image",
+        )
+
+        return generate_scene(
+            image_path,
+            job_id,
+        )
+
+    if mode == "quality":
+
+        update(
+            10,
+            "Initializing Hunyuan3D 2.1",
+        )
+
+        return generate_advanced_model(
+            image_path=image_path,
+            job_id=job_id,
+            mode="quality",
+            progress_callback=progress_callback,
+        )
+
+    if mode == "fast":
+
+        update(
+            10,
+            "Initializing Stable Fast 3D",
+        )
+
+        return generate_advanced_model(
+            image_path=image_path,
+            job_id=job_id,
+            mode="fast",
+            progress_callback=progress_callback,
+        )
+
+    try:
+
+        update(
+            10,
+            "Selecting Stable Fast 3D",
+        )
+
+        return generate_advanced_model(
+            image_path=image_path,
+            job_id=job_id,
+            mode="fast",
+            progress_callback=progress_callback,
+        )
+
+    except Exception:
+
+        logger.exception(
+            "Stable Fast 3D failed for job %s",
+            job_id,
+        )
+
+        update(
+            10,
+            "Advanced engine unavailable. Using TripoSR fallback",
+        )
+
+        raise RuntimeError(
+            "Advanced generation failed. "
+            "TripoSR fallback disabled to preserve quality."
+        )

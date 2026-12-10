@@ -37,3 +37,5 @@ pwdlib==0.4.2
 pycparser==3.12
 PyJWT==2.15.1
 SQLAlchemy==2.1.10
+trimesh==5.2.3
+numpy==2.5.5

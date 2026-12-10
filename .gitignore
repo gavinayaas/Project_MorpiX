@@ -33,3 +33,44 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Local AI engine and model weights
+backend/external/TripoSR/
+*.ckpt
+*.safetensors
+*.pth
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+.env.local
+
+# Local AI dependencies
+backend/external/
+
+# Generated models and runtime data
+backend/storage/models/
+backend/storage/uploads/
+backend/storage/geometry_cache/
+
+# AI weights
+*.ckpt
+*.safetensors
+*.pth
+*.onnx
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+.env.local
