@@ -93,3 +93,27 @@ class SceneVersion(Base):
             "asset_id",
         ),
     )
+
+
+class GeneratedProject(Base):
+    __tablename__ = "generated_projects"
+
+    id = Column(String(36), primary_key=True)
+
+    user_id = Column(
+        String(36),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+
+    filename = Column(String(255), nullable=False)
+    engine = Column(String(100), nullable=True)
+    payload = Column(JSON, nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+        index=True,
+    )

@@ -25,6 +25,7 @@ import {
 
 import DashboardScene from "../components/DashboardScene";
 import "../styles/Dashboard.css";
+import ProjectGallery from "../components/ProjectGallery";
 
 // ============================================
 // CREATION TOOLS
@@ -382,31 +383,7 @@ export default function Dashboard() {
             </Link>
           </div>
 
-          <div className="mxdb-empty-project">
-            <div className="mxdb-folder-visual">
-              <div className="mxdb-folder-orbit" />
-
-              <FolderOpen
-                size={37}
-                strokeWidth={1.2}
-              />
-            </div>
-
-            <h3>
-              Ready for your next idea?
-            </h3>
-
-            <p>
-              Create something new or continue
-              working on your existing models.
-            </p>
-
-            <Link to="/app/models">
-              View my models
-
-              <ArrowRight size={15} />
-            </Link>
-          </div>
+          <ProjectGallery layout="carousel" />
         </Reveal>
 
         {/* QUICK ACCESS */}
