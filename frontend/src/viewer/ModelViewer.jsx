@@ -88,7 +88,7 @@ import "./viewer.css";
 
 import useSceneHistory from "./useSceneHistory";
 import SceneHistoryController from "./SceneHistoryController";
-import { getToken } from "../services/auth";
+
 import { getActiveModel } from "../services/activeModel";
 
 /* =========================================
