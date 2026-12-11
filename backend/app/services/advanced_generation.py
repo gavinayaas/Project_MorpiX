@@ -156,13 +156,13 @@ def generate_sf3d(image_path):
             str(image_path)
         ),
 
-        foreground_ratio=0.90,
+        foreground_ratio=0.85,
 
-        remesh_option="Triangle",
+        remesh_option="None",
 
-        vertex_count=18000,
+        vertex_count=-1,
 
-        texture_size=2048,
+        texture_size=1024,
 
         api_name=os.getenv(
             "SF3D_API_NAME",
