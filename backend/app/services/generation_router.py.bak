@@ -1,0 +1,121 @@
+import tempfile
+import logging
+from pathlib import Path
+
+from app.services.triposr_service import generate_3d_models
+
+from app.services.hunyuan_service import (
+    generate_quality_model,
+    quality_engine_available
+)
+
+from app.services.segmentation_service import segment_image
+from app.services.scene_builder import generate_scene
+
+logger = logging.getLogger("morphix.router")
+
+
+def generate_model(
+    image_path,
+    job_id,
+    mode="auto",
+    progress=None
+):
+
+    image_path = Path(image_path)
+
+    if mode not in {
+        "auto", "fast", "quality", "scene"
+    }:
+        raise ValueError("Unsupported generation mode")
+
+    def update(value, stage):
+        logger.info("%s: %s", job_id, stage)
+
+        if progress:
+            progress(value, stage)
+
+    if mode == "fast":
+
+        update(20, "Fast generation using TripoSR")
+
+        result = generate_3d_models(
+            image_path,
+            job_id
+        )
+
+        result["engine"] = "TripoSR"
+
+        return result
+
+    if mode == "quality":
+
+        update(20, "High-quality GPU reconstruction")
+
+        result = generate_quality_model(
+            image_path,
+            job_id
+        )
+
+        result["engine"] = "Hunyuan3D"
+
+        return result
+
+    with tempfile.TemporaryDirectory(
+        prefix="morphix-detection-"
+    ) as directory:
+
+        update(10, "Detecting source image objects")
+
+        objects = segment_image(
+            image_path,
+            directory
+        )
+
+        if mode == "scene" or len(objects) >= 3:
+
+            update(
+                20,
+                f"Preparing {len(objects)} scene objects"
+            )
+
+            result = generate_scene(
+                image_path,
+                job_id,
+                objects=objects,
+                progress=progress
+            )
+
+            result["engine"] = "SAM + TripoSR"
+
+            return result
+
+        if quality_engine_available():
+
+            update(
+                25,
+                "Automatic mode selected Hunyuan3D"
+            )
+
+            result = generate_quality_model(
+                image_path,
+                job_id
+            )
+
+            result["engine"] = "Hunyuan3D"
+
+            return result
+
+        update(
+            25,
+            "Automatic mode selected TripoSR"
+        )
+
+        result = generate_3d_models(
+            image_path,
+            job_id
+        )
+
+        result["engine"] = "TripoSR"
+
+        return result

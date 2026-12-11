@@ -2378,3 +2378,62 @@ dialog.mxw-settings-dialog::backdrop {
 .mx-workspace .mxw-model-viewport {
     transition: background .4s ease, border-color .4s ease;
 }
+
+
+
+
+/* MORPHIX INDEPENDENT INSPECTOR SCROLL */
+
+@media (min-width: 1024px) {
+
+    .mx-workspace .mx-studio-layout {
+        align-items: start !important;
+        overflow: visible !important;
+    }
+
+    .mx-workspace .mx-studio-main {
+        min-width: 0 !important;
+        overflow: visible !important;
+    }
+
+    .mx-workspace .mx-studio-inspector {
+        display: flex !important;
+        flex-direction: column !important;
+        height: clamp(320px, 55dvh, 650px) !important;
+        max-height: clamp(320px, 55dvh, 650px) !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+        align-self: start !important;
+    }
+
+    .mx-workspace .mxw-inspector-header {
+        flex: 0 0 auto !important;
+        background: transparent !important;
+    }
+
+    .mx-workspace .mxw-module-panel:not([hidden]) {
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        height: 0 !important;
+        max-height: 100% !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain !important;
+        scrollbar-width: thin;
+        scrollbar-color: #b88d56 transparent;
+        padding-right: 10px;
+    }
+
+    .mx-workspace .mxw-module-panel[hidden] {
+        display: none !important;
+    }
+
+    .mx-workspace .mxw-module-panel::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .mx-workspace .mxw-module-panel::-webkit-scrollbar-thumb {
+        background: #967043;
+        border-radius: 20px;
+    }
+}

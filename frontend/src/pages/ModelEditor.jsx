@@ -20,7 +20,10 @@ export default function ModelEditor() {
     <section className="mx-studio-page">
       <ModelViewer
         initialModule="editing"
-        modelUrl={activeModel}
+        modelUrl={
+          new URLSearchParams(window.location.search).get("model")
+          || activeModel
+        }
         onGenerate={() => navigate("/app/creation")}
         onError={(e) =>
           setError(String(e?.message || e))
