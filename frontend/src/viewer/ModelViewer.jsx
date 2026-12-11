@@ -1292,9 +1292,8 @@ export default function ModelViewer({
         showParticipantCount={true}
       />
 
-      <Boundary key={String(modelUrl) + reset} onError={onError}>
+      <Boundary key={String(modelUrl)} onError={onError}>
         <Canvas
-          key={reset}
           shadows={
             performanceProfile.shadows && lighting.settings.shadowsEnabled
           }
