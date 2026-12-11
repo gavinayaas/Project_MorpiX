@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
-
+import { getToken } from "../services/auth";
 /* =========================================
    MORPHIX — SCENE VERSION CONTROL ENGINE
 ========================================= */
@@ -1125,6 +1125,46 @@ export function useSceneHistory({
         }
 
         persistVersions(next);
+        // Save the actual scene snapshot to the Neon database
+        const token = getToken();
+
+        if (token) {
+           fetch("/api/scene-history/", {
+            method: "POST",
+            headers: {
+               "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+             body: JSON.stringify({
+              project_id: contextRef.current.projectId,
+              asset_id: contextRef.current.assetId,
+              name: version.name,
+              description: version.description,
+              version_type: version.type,
+              author: version.author,
+              snapshot: version.snapshot,
+            }),
+           })
+           .then(async (response) => {
+              if (!response.ok) {
+                 const data = await response.json();
+                 throw new Error(data.detail || "Cloud save failed.");
+          }
+
+      return response.json();
+    })
+    .then(() => {
+      setStatus("saved");
+      setError("");
+      console.log("Scene version saved to Neon successfully.");
+    })
+    .catch((error) => {
+      setError(`Cloud save failed: ${error.message}`);
+      console.error(error);
+    });
+} else {
+  setError("Please log in to save scene versions to the cloud.");
+}
 
         setStatus(type === "automatic" ? "auto-saved" : "saved");
 
@@ -1375,6 +1415,63 @@ export function useSceneHistory({
     },
     [captureCurrentScene, applySnapshot, selectVersion, updateStackCounts],
   );
+  
+  const restoreCloudVersion = useCallback(
+    async (version) => {
+      if (
+        !settingsRef.current.enabled ||
+        restoringRef.current ||
+        !version?.snapshot ||
+        !validateSceneSnapshot(version.snapshot)
+      ) {
+        setError("Invalid or unavailable cloud version.");
+        return false;
+      }
+
+      let current;
+
+      try {
+        current = captureCurrentScene();
+      } catch (exception) {
+        setError(exception.message);
+        return false;
+      }
+
+      const result = await applySnapshot(version.snapshot);
+
+      if (!result.success) return false;
+
+      if (current) {
+        undoStackRef.current.push({
+          id: createId(),
+          label: `Before restoring ${version.name || "cloud version"}`,
+          snapshot: current,
+          timestamp: Date.now(),
+        });
+
+        undoStackRef.current = undoStackRef.current.slice(
+          -settingsRef.current.maxUndoSteps,
+        );
+      }
+
+      redoStackRef.current = [];
+      selectVersion(null);
+      updateStackCounts();
+
+      try {
+        contextRef.current.onVersionRestored?.(version, result);
+      } catch {
+        setWarnings((previous) => [
+          ...previous,
+          "Restore notification callback failed.",
+        ]);
+      }
+
+      return result;
+    },
+    [captureCurrentScene, applySnapshot, selectVersion, updateStackCounts],
+  );
+
 
   /* =======================================
      UNDO
@@ -2142,6 +2239,8 @@ export function useSceneHistory({
     saveVersion,
 
     restoreVersion,
+
+    restoreCloudVersion,
 
     recordCheckpoint,
 

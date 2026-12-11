@@ -8,6 +8,7 @@ from app.api.routes.health import router as health_router
 from app.api.routes.upload import router as upload_router
 from app.api.routes.jobs import router as jobs_router
 from app.api.routes.auth import router as auth_router
+from app.api.routes.scene_history import router as scene_history_router
 from app.api.routes.crew import router as crew_router
 
 # Create database tables.
@@ -34,6 +35,11 @@ app.include_router(health_router, prefix="/api", tags=["Health"])
 app.include_router(upload_router, prefix="/api", tags=["Image Upload"])
 app.include_router(jobs_router, prefix="/api", tags=["Generation Jobs"])
 app.include_router(auth_router, prefix="/api", tags=["Authentication"])
+app.include_router(
+    scene_history_router,
+    prefix="/api",
+    tags=["Scene History"],
+)
 app.include_router(crew_router, prefix="/api", tags=["Crew Rooms"])
 
 
