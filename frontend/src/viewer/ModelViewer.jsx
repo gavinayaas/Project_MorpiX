@@ -90,10 +90,7 @@ import "./viewer.css";
 
 import useSceneHistory from "./useSceneHistory";
 import SceneHistoryController from "./SceneHistoryController";
-<<<<<<< HEAD
 
-=======
->>>>>>> origin/member-3
 import { getActiveModel } from "../services/activeModel";
 
 /* =========================================
