@@ -1,3 +1,5 @@
+import { MeshBasicMaterial } from "three";
+import ModelLoading from "./ModelLoading";
 import { getToken } from "../services/auth";
 import {
   Component,
@@ -327,6 +329,59 @@ function Scene({
     });
   }, [original, settings.explode]);
 
+
+
+
+  /* MORPHIX GREY STRUCTURAL WIREFRAME */
+
+  useEffect(() => {
+    if (settings.mode !== "wireframe") return;
+
+    const saved = [];
+
+    copy.traverse((object) => {
+      if (!object.isMesh || !object.geometry) return;
+      if (object.userData?.inspectionHelper) return;
+
+      object.geometry.computeBoundingBox();
+
+      const size = object.geometry.boundingBox
+        .getSize(new Vector3());
+
+      const dimensions = [size.x, size.y, size.z]
+        .sort((a, b) => a - b);
+
+      const isPlane =
+        dimensions[2] > 0 &&
+        dimensions[0] / dimensions[2] < 0.025;
+
+      const greyMaterial = new MeshBasicMaterial({
+        color: isPlane ? 0x353535 : 0x909090,
+        wireframe: !isPlane,
+        transparent: !isPlane,
+        opacity: isPlane ? 1 : 0.65,
+        toneMapped: false,
+        depthTest: true,
+        depthWrite: true,
+      });
+
+      saved.push({
+        object,
+        material: object.material,
+        replacement: greyMaterial,
+      });
+
+      object.material = greyMaterial;
+    });
+
+    return () => {
+      saved.forEach((entry) => {
+        entry.object.material = entry.material;
+        entry.replacement.dispose();
+      });
+    };
+  }, [copy, settings.mode]);
+
   /* Materials and visualization */
 
   useEffect(() => {
@@ -335,7 +390,9 @@ function Scene({
 
       materials.forEach(
         ({ material, color, emissive, opacity, transparent, wireframe }) => {
-          material.wireframe = settings.mode === "wireframe" || wireframe;
+          material.wireframe = wireframe;
+
+
 
           material.transparent = settings.mode === "xray" || transparent;
 
@@ -1853,7 +1910,15 @@ export default function ModelViewer({
         projectName="MorphiX Studio"
         modelName={localModelName || (modelUrl ? "Active Model" : "")}
         modelInfo={info}
-        viewport={viewport}
+        viewport={
+          <div className="mx-loading-viewport">
+            {viewport}
+
+            {modelUrl && !model && (
+              <ModelLoading />
+            )}
+          </div>
+        }
         panels={workspacePanels}
         controls={{
           select: settings.transform === "none",
