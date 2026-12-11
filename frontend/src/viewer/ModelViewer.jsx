@@ -1,3 +1,4 @@
+import { getToken } from "../services/auth";
 import {
   Component,
   Suspense,
@@ -192,7 +193,23 @@ function Scene({
   onSceneFrame,
   sceneLayers,
 }) {
-  const { scene } = useGLTF(url);
+  const { scene } = useGLTF(url, true, true, (loader) => {
+    const token = getToken();
+
+    const target = new URL(url, window.location.href);
+
+    const isProtectedModel =
+      target.origin === window.location.origin &&
+      target.pathname.startsWith("/api/");
+
+    loader.setWithCredentials(isProtectedModel);
+
+    loader.setRequestHeader(
+      isProtectedModel && token
+        ? { Authorization: `Bearer ${token}` }
+        : {}
+    );
+  });
 
   const group = useRef();
   const controls = useRef();
@@ -212,6 +229,36 @@ function Scene({
       object.material = Array.isArray(object.material)
         ? object.material.map((material) => material.clone())
         : object.material.clone();
+
+      // MorphiX balanced material rendering
+      const surfaceMaterials = Array.isArray(object.material)
+        ? object.material
+        : [object.material];
+
+      surfaceMaterials.forEach((material) => {
+        if (material.isMeshStandardMaterial ||
+            material.isMeshPhysicalMaterial) {
+
+          material.metalness = 0.05;
+          material.roughness = 0.65;
+
+          material.metalnessMap = null;
+          material.roughnessMap = null;
+
+          material.envMapIntensity = 0.35;
+
+          if (object.geometry.attributes.color) {
+            material.vertexColors = true;
+            material.color.set(0xffffff);
+            material.metalness = 0.02;
+            material.roughness = 0.70;
+            material.envMapIntensity = 0.30;
+          }
+
+          material.needsUpdate = true;
+        }
+      });
+
     });
 
     return model;
@@ -1331,14 +1378,7 @@ export default function ModelViewer({
             preserveDrawingBuffer: true,
           }}
         >
-            <color
-  attach="background"
-  args={[
-    workspacePreferences.theme === "light"
-      ? "#f5f0e8"
-      : "#191510"
-  ]}
-/>
+              <color attach="background" args={["#191510"]} />
           {settings.orthographic ? (
             <OrthographicCamera makeDefault position={[4, 3, 5]} zoom={100} />
           ) : (

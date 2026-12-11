@@ -963,3 +963,96 @@
     transition: none !important;
   }
 }
+
+/* MORPHIX CREW IDENTITY CONFIRMATION */
+
+.mxcr-name-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mxcr-name-input-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.mxcr-name-input-row input {
+    flex: 1;
+    min-width: 0;
+    transition: all .3s ease;
+}
+
+.mxcr-confirm-name {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 22px;
+    border: 1px solid rgba(214,166,106,.45);
+    border-radius: 12px;
+    background: linear-gradient(
+        135deg,
+        #f7d9a0,
+        #d6a66a
+    );
+    color: #110d0a;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.mxcr-confirm-name:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(214,166,106,.18);
+}
+
+.mxcr-confirm-name:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.mxcr-confirm-name.confirmed {
+    background: rgba(214,166,106,.08);
+    border-color: rgba(214,166,106,.5);
+    color: #f7d9a0;
+}
+
+.mxcr-name-success {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #d6a66a;
+    font-size: 12px;
+    animation: mxcrNameReveal .35s ease both;
+}
+
+@keyframes mxcrNameReveal {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .mxcr-name-input-row {
+        flex-wrap: wrap;
+    }
+
+    .mxcr-name-input-row input {
+        flex-basis: 100%;
+    }
+
+    .mxcr-confirm-name {
+        width: 100%;
+    }
+}

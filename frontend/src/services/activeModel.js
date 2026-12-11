@@ -1,9 +1,22 @@
-
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { getToken } from "./auth";
 
 const STORAGE_KEY = "morphix-active-model";
+
+function isProtectedModel(url) {
+  try {
+    const parsed = new URL(url, window.location.origin);
+
+    return (
+      parsed.origin === window.location.origin &&
+      parsed.pathname.startsWith("/api/jobs/") &&
+      parsed.pathname.includes("/download/")
+    );
+  } catch {
+    return false;
+  }
+}
 
 export function saveActiveModel(url) {
   if (!url || url.startsWith("blob:")) return;
@@ -35,11 +48,15 @@ export function getActiveModel() {
 }
 
 export function clearActiveModel() {
-  sessionStorage.removeItem(STORAGE_KEY);
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Storage unavailable.
+  }
 }
 
 export function useActiveModel(defaultModel) {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
 
   const requestedModel = params.get("model");
 
@@ -48,63 +65,103 @@ export function useActiveModel(defaultModel) {
     getActiveModel() ||
     defaultModel;
 
-  const [model, setModel] = useState(sourceModel);
+  const [model, setModel] = useState(() =>
+    isProtectedModel(sourceModel)
+      ? defaultModel
+      : sourceModel
+  );
 
   useEffect(() => {
     let cancelled = false;
     let blobUrl = null;
 
-    if (requestedModel) {
-      saveActiveModel(requestedModel);
-    }
-
-    setModel(sourceModel);
+    const controller = new AbortController();
 
     const loadModel = async () => {
+      if (!sourceModel) {
+        setModel(defaultModel);
+        return;
+      }
+
+      if (!isProtectedModel(sourceModel)) {
+        setModel(sourceModel);
+
+        if (requestedModel) {
+          saveActiveModel(requestedModel);
+        }
+
+        return;
+      }
+
+      setModel(defaultModel);
+
       try {
+        const token = getToken();
+
+        if (!token) {
+          throw new Error("Authentication required.");
+        }
+
         const parsed = new URL(
           sourceModel,
           window.location.origin
         );
 
-        // Only generated API models need JWT authentication.
-        if (
-          parsed.origin !== window.location.origin ||
-          !parsed.pathname.startsWith("/api/jobs/") ||
-          !parsed.pathname.includes("/download/")
-        ) {
-          return;
-        }
-
-        const token = getToken();
-
-        if (!token) {
-          throw new Error("Please log in to access this model.");
-        }
-
         const response = await fetch(parsed.href, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
+          signal: controller.signal,
         });
 
         if (!response.ok) {
-          throw new Error(
-            `Model download failed (${response.status}).`
+          const error = new Error(
+            `Model download failed (${response.status})`
           );
+
+          error.status = response.status;
+
+          throw error;
         }
 
         const blob = await response.blob();
+
+        if (cancelled) return;
+
         blobUrl = URL.createObjectURL(blob);
 
-        if (!cancelled) {
-          setModel(blobUrl);
-        } else {
-          URL.revokeObjectURL(blobUrl);
-        }
+        saveActiveModel(sourceModel);
+
+        setModel(blobUrl);
+
       } catch (error) {
-        if (!cancelled) {
-          console.error("Authenticated model loading failed:", error);
+        if (cancelled || error.name === "AbortError") {
+          return;
+        }
+
+        console.warn(
+          "Model unavailable. Loading default model.",
+          error.message
+        );
+
+        setModel(defaultModel);
+
+        if (
+          [401, 403, 404, 410].includes(error.status) ||
+          !getToken()
+        ) {
+          clearActiveModel();
+
+          if (requestedModel) {
+            setParams(
+              (previous) => {
+                const next = new URLSearchParams(previous);
+                next.delete("model");
+                return next;
+              },
+              { replace: true }
+            );
+          }
         }
       }
     };
@@ -114,11 +171,14 @@ export function useActiveModel(defaultModel) {
     return () => {
       cancelled = true;
 
+      controller.abort();
+
       if (blobUrl) {
         URL.revokeObjectURL(blobUrl);
       }
     };
-  }, [sourceModel, requestedModel]);
+
+  }, [sourceModel, requestedModel, defaultModel, setParams]);
 
   return model;
 }

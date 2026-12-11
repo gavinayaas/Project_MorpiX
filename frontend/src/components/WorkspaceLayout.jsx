@@ -49,7 +49,6 @@ const groups = [
       ["library", "Model Library", Library],
       ["nano", "Nano Technology", Atom],
       ["inspector", "Deep 3D Inspector", Scan],
-      ["lighting", "Smart Lighting", Sun],
     ],
   },
   {
