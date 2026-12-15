@@ -12,7 +12,8 @@ from app.core.config import settings
 from app.services.generation_router import generate_model
 from app.api.routes.auth import get_current_user
 from app.api.routes.upload import uploads
-from app.db.models import User
+from app.db.models import User, GeneratedProject
+from app.db.database import SessionLocal
 
 router = APIRouter()
 
@@ -44,6 +45,77 @@ class JobResponse(BaseModel):
     glb_download_url: str | None = None
     obj_download_url: str | None = None
     error: str | None = None
+
+
+
+def persist_generated_project(job):
+    with SessionLocal() as db:
+        record = db.get(GeneratedProject, job["job_id"])
+
+        if record is None:
+            record = GeneratedProject(
+                id=job["job_id"],
+                user_id=job["user_id"],
+                filename=job["filename"],
+                engine=job.get("engine"),
+                payload=dict(job),
+                created_at=datetime.fromisoformat(
+                    job["created_at"]
+                ),
+            )
+            db.add(record)
+        else:
+            record.payload = dict(job)
+            record.engine = job.get("engine")
+
+        db.commit()
+
+
+def find_owned_job(job_id, user_id):
+    job = jobs.get(job_id)
+
+    if job is not None:
+        return job if job["user_id"] == user_id else None
+
+    with SessionLocal() as db:
+        record = db.query(GeneratedProject).filter(
+            GeneratedProject.id == job_id,
+            GeneratedProject.user_id == user_id,
+        ).first()
+
+        return dict(record.payload) if record else None
+
+
+@router.get("/jobs", response_model=list[JobResponse])
+def list_generated_projects(
+    current_user: User = Depends(get_current_user),
+):
+    with SessionLocal() as db:
+        records = db.query(GeneratedProject).filter(
+            GeneratedProject.user_id == current_user.id
+        ).order_by(
+            GeneratedProject.created_at.desc()
+        ).all()
+
+        projects = {
+            record.id: dict(record.payload)
+            for record in records
+            if (MODELS_DIR / f"{record.id}.glb").is_file()
+        }
+
+    for job_id, job in list(jobs.items()):
+        if (
+            job.get("user_id") == current_user.id
+            and job.get("status") == "completed"
+            and (MODELS_DIR / f"{job_id}.glb").is_file()
+        ):
+            projects[job_id] = dict(job)
+
+    return sorted(
+        projects.values(),
+        key=lambda job: job["created_at"],
+        reverse=True,
+    )
 
 
 def process_generation_job(
@@ -82,6 +154,9 @@ def process_generation_job(
         job["engine"] = result.get("engine")
         job["warnings"] = result.get("warnings", [])
 
+        if not (MODELS_DIR / f"{job_id}.glb").is_file():
+            raise RuntimeError("Generated GLB file not found")
+
         job.update({
             "status": "completed",
             "progress": 100,
@@ -90,6 +165,8 @@ def process_generation_job(
             "obj_download_url": f"/api/jobs/{job_id}/download/obj",
             "error": None,
         })
+
+        persist_generated_project(job)
 
     except Exception as exc:
         job.update({
@@ -163,9 +240,9 @@ async def get_job(
     job_id: str,
     current_user: User = Depends(get_current_user),
 ):
-    job = jobs.get(job_id)
+    job = find_owned_job(job_id, current_user.id)
 
-    if job is None or job["user_id"] != current_user.id:
+    if job is None:
         raise HTTPException(
             status_code=404,
             detail="Generation job not found",
@@ -180,9 +257,9 @@ async def download_model(
     model_format: str,
     current_user: User = Depends(get_current_user),
 ):
-    job = jobs.get(job_id)
+    job = find_owned_job(job_id, current_user.id)
 
-    if job is None or job["user_id"] != current_user.id:
+    if job is None:
         raise HTTPException(
             status_code=404,
             detail="Generation job not found",
@@ -220,3 +297,41 @@ async def download_model(
         filename=f"{job_id}{extension}",
         media_type="application/octet-stream",
     )
+
+
+@router.delete("/jobs/{job_id}")
+def delete_generated_project(
+    job_id: str,
+    current_user: User = Depends(get_current_user),
+):
+    job = find_owned_job(job_id, current_user.id)
+
+    if job is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Project not found",
+        )
+
+    if job["status"] != "completed":
+        raise HTTPException(
+            status_code=409,
+            detail="Only completed projects can be deleted",
+        )
+
+    with SessionLocal() as db:
+        record = db.query(GeneratedProject).filter(
+            GeneratedProject.id == job_id,
+            GeneratedProject.user_id == current_user.id,
+        ).first()
+
+        if record:
+            db.delete(record)
+
+        db.commit()
+
+    jobs.pop(job_id, None)
+
+    return {
+        "success": True,
+        "message": "Project deleted successfully",
+    }

@@ -1,3 +1,4 @@
+from app.services.silver_material import apply_silver_material
 import hashlib
 import os
 import shutil
@@ -135,17 +136,11 @@ def generate_hybrid_model(
 
         validate_glb(geometry)
 
-        update(75, "Reconstructing surface colours")
+        update(75, "Applying default silver material")
 
         coloured = directory / "coloured.glb"
 
-        project_texture(
-            mesh_path=geometry,
-            image_path=image,
-            output_path=coloured,
-            yaw=45,
-            pitch=20,
-        )
+        apply_silver_material(geometry, coloured)
 
         update(90, "Refining surface materials")
 
@@ -154,8 +149,7 @@ def generate_hybrid_model(
         refine_glb_materials(
             coloured,
             refined,
-            metallic=0.05,
-            roughness=0.65,
+            metallic=0.25, roughness=0.55,
         )
 
         scene = validate_glb(refined)
